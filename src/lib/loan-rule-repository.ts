@@ -1,4 +1,4 @@
-import { getPgPool } from "./postgres";
+import { ensureSchemaOnce, getPgPool } from "./postgres";
 import { assertNoOverlappingInterestRule } from "./loan-interest-rule-service";
 import { assertNoOverlappingLtvRule } from "./loan-ltv-rule-service";
 import { DurationUnit, InterestType, RuleStatus, type LoanInterestRule, type LoanLtvRule } from "./loan-types";
@@ -70,6 +70,7 @@ function serializeLtvRule(row: LtvRuleRow): SerializedLoanLtvRule {
 
 export async function ensureLoanRuleTables() {
   const pool = getPgPool();
+  await ensureSchemaOnce("loan_rules", async () => {
   await pool.query(`
     create table if not exists loan_interest_rules (
       id serial primary key,
@@ -104,6 +105,7 @@ export async function ensureLoanRuleTables() {
     create index if not exists loan_ltv_rules_active_lookup_idx
     on loan_ltv_rules (status, minimum_property_value, maximum_property_value)
   `);
+  });
   return pool;
 }
 

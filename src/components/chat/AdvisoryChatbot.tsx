@@ -219,16 +219,10 @@ export function AdvisoryChatbot() {
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsOpen(true)}
           suppressHydrationWarning
-          className="focus-ring group relative flex items-center gap-2 sm:gap-3 rounded-full border border-white/20 [html.light_&]:border-[#D8D3C8] bg-black/85 [html.light_&]:bg-white/95 p-1.5 sm:px-4 sm:py-3 text-white [html.light_&]:text-[#181818] shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(225,18,45,0.25)] [html.light_&]:shadow-[0_10px_25px_rgba(0,0,0,0.1),0_0_15px_rgba(225,18,45,0.1)] backdrop-blur-2xl transition-all duration-300 hover:border-legacy-red/60 hover:shadow-[0_0_35px_rgba(225,18,45,0.4)]"
+          className="focus-ring group relative flex items-center gap-2 sm:gap-2.5 rounded-full border border-white/20 [html.light_&]:border-[#D8D3C8] bg-black/85 [html.light_&]:bg-white p-1.5 sm:px-3 sm:py-2 text-white [html.light_&]:text-[#181818] shadow-[0_4px_14px_rgba(0,0,0,0.12)] transition-colors duration-200 hover:border-legacy-red/60"
           aria-label="Open Client Assistant Chatbot"
         >
-          {/* Status Glow Dot */}
-          <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 ml-1 sm:ml-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
-          </span>
-
-          <div className="grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full bg-gradient-to-br from-legacy-deepRed to-legacy-red text-white shadow-[0_0_12px_rgba(225,18,45,0.5)] shrink-0">
+          <div className="grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full bg-legacy-red text-white shrink-0">
             <MessageSquare size={14} className="sm:hidden" />
             <MessageSquare size={16} className="hidden sm:block" />
           </div>

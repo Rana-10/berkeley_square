@@ -1,5 +1,8 @@
 import { randomUUID } from "crypto";
-import { getPgPool } from "@/lib/postgres";
+import { buildLoanApplicationSnapshot } from "@/lib/loan-application-snapshot";
+import { listLtvRules } from "@/lib/loan-rule-repository";
+import { RuleStatus } from "@/lib/loan-types";
+import { ensureSchemaOnce, getPgPool } from "@/lib/postgres";
 import type { LoanApplicationInput } from "@/lib/validation";
 
 export type LoanApplicationRecord = {
@@ -24,8 +27,9 @@ function applicantName(application: LoanApplicationInput) {
   return [applicant.firstName, applicant.lastName].filter(Boolean).join(" ") || null;
 }
 
-async function ensureLoanApplicationTable() {
+export async function ensureLoanApplicationTable() {
   const pool = getPgPool();
+  await ensureSchemaOnce("loan_application", async () => {
   await pool.query(`
     create table if not exists loan_application (
       id serial primary key,
@@ -57,6 +61,7 @@ async function ensureLoanApplicationTable() {
       add column if not exists total_repayment_snapshot numeric(14,2) null,
       add column if not exists total_interest_snapshot numeric(14,2) null
   `);
+  });
   return pool;
 }
 
@@ -65,6 +70,11 @@ export async function createLoanApplication(application: LoanApplicationInput) {
   const reference = `BSQ-LOAN-${randomUUID().slice(0, 8).toUpperCase()}`;
   const applicant = primaryApplicant(application);
   const pool = await ensureLoanApplicationTable();
+  const ltvRules = await listLtvRules(RuleStatus.ACTIVE).catch((error) => {
+    console.error("Unable to load LTV rules for the application snapshot", error);
+    return [];
+  });
+  const snapshot = buildLoanApplicationSnapshot(application.securityInformation, ltvRules);
 
   await pool.query(
     `
@@ -77,9 +87,14 @@ export async function createLoanApplication(application: LoanApplicationInput) {
         net_amount,
         security_country,
         application_data,
-        received_at
+        received_at,
+        property_value_snapshot,
+        requested_loan_amount_snapshot,
+        maximum_loan_amount_snapshot,
+        ltv_percentage_snapshot,
+        ltv_rule_id
       )
-      values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9)
+      values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, $11, $12, $13, $14)
     `,
     [
       reference,
@@ -91,6 +106,11 @@ export async function createLoanApplication(application: LoanApplicationInput) {
       application.securityInformation.address.country || null,
       JSON.stringify(application),
       receivedAt,
+      snapshot.propertyValue,
+      snapshot.requestedLoanAmount,
+      snapshot.maximumLoanAmount,
+      snapshot.ltvPercentage,
+      snapshot.ltvRuleId,
     ],
   );
 

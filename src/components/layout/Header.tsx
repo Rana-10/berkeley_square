@@ -71,10 +71,15 @@ export function Header() {
           {/* Brand Logo with BSQ Emblem */}
           <Link
             href="/"
-            className="focus-ring group flex items-center shrink-0"
+            className="focus-ring group relative isolate flex items-center shrink-0"
             onClick={() => setOpen(false)}
             suppressHydrationWarning
           >
+            {/* Soft light glow so the black logo stays readable over dark parts of the hero video */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-20 -inset-y-10 -z-10 bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.78)_38%,rgba(255,255,255,0.42)_66%,rgba(255,255,255,0.12)_86%,rgba(255,255,255,0)_100%)]"
+            />
             <BSQLogo variant="horizontal" theme={theme} size="lg" priority />
           </Link>
 

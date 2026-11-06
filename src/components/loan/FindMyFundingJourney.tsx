@@ -113,7 +113,7 @@ const questions: Question[] = [
       {
         id: "portfolio",
         label: "Multi-Unit Property Portfolio",
-        sublabel: "Cross-collateralized portfolio of residential or commercial properties",
+        sublabel: "Cross-collateralised portfolio of residential or commercial properties",
         icon: Layers
       }
     ]
@@ -171,7 +171,7 @@ const questions: Question[] = [
       {
         id: "pipeline",
         label: "Flexible Pipeline (1 to 3 Months)",
-        sublabel: "Forward funding, planning gain structuring, or auction catalog preparation",
+        sublabel: "Forward funding, planning gain structuring, or auction catalogue preparation",
         icon: Compass
       }
     ]
@@ -236,7 +236,7 @@ function computeMatchedFacility(answers: Record<string, string>): MatchedFacilit
       indicativeRate: "From 0.65% per month",
       speed: "Drawdown in 5–8 business days",
       structure: "First legal charge, 100% rolled-up interest (zero monthly servicing), search indemnity enabled.",
-      whyMatched: "Configured for your tight auction deadline, utilizing pre-instructed RICS surveyors and dual-representation legal counsel.",
+      whyMatched: "Configured for your tight auction deadline, using pre-instructed RICS surveyors and dual-representation legal counsel.",
       highlights: [
         "Binding Facility Agreement issued in 48 hours",
         "No early repayment penalties on selected lines",

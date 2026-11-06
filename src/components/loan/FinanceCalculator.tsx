@@ -42,7 +42,7 @@ export function FinanceCalculator() {
   const [calculation, setCalculation] = useState<LoanCalculationResponse | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [calculationError, setCalculationError] = useState<string | null>(null);
-  const displayedLtv = calculation?.ltvPercentage ?? (value > 0 ? Math.round((loan / value) * 100) : 0);
+  const requestedLtv = value > 0 ? Math.round((loan / value) * 100) : 0;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -140,11 +140,11 @@ export function FinanceCalculator() {
 
         <div className="lg:col-span-5 lg:col-start-8">
           <p className="text-sm text-theme-muted">Indicative loan-to-value</p>
-          <p className="display mt-1 text-6xl text-theme-primary">{displayedLtv}%</p>
+          <p className="display mt-1 text-6xl text-theme-primary">{requestedLtv}%</p>
           <div className="mt-5 h-0.5 bg-theme-border" aria-hidden="true">
             <div
               className="h-full bg-legacy-red transition-[width] duration-300 ease-out"
-              style={{ width: `${Math.min(displayedLtv, 100)}%` }}
+              style={{ width: `${Math.min(requestedLtv, 100)}%` }}
             />
           </div>
 
@@ -161,6 +161,7 @@ export function FinanceCalculator() {
             </ResultRow>
             {calculation && (
               <>
+                <ResultRow label="Maximum LTV">{calculation.ltvPercentage}%</ResultRow>
                 <ResultRow label="Maximum loan">{formatCurrency(calculation.maximumLoanAmount)}</ResultRow>
                 <ResultRow
                   label="Eligibility"
@@ -181,11 +182,7 @@ export function FinanceCalculator() {
           <div className="min-h-5 border-t border-theme-border pt-3 text-xs text-theme-muted">
             {isCalculating && "Calculating with current lending rules..."}
             {!isCalculating && calculationError && (
-              <span className="text-legacy-red">
-                {calculationError === "NO_APPLICABLE_LTV_RULE" || calculationError === "NO_APPLICABLE_INTEREST_RULE"
-                  ? "Calculator rules are not configured yet."
-                  : calculationError}
-              </span>
+              <span>Indicative rates are not available online for these figures. Speak with the team for terms.</span>
             )}
             {!isCalculating && calculation?.reason === "REQUESTED_LOAN_EXCEEDS_MAXIMUM_LTV" && (
               <span className="text-legacy-red">Requested loan exceeds the configured maximum LTV.</span>

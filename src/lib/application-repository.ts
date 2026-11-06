@@ -15,6 +15,11 @@ export async function createApplication(input: ApplicationInput) {
   return repository.save(application);
 }
 
+export async function setApplicationConfirmationEmailId(id: number, confirmationEmailId: string) {
+  const dataSource = await initializePropertyDataSource();
+  await dataSource.getRepository(Application).update(id, { confirmation_email_id: confirmationEmailId });
+}
+
 export async function findApplications() {
   const dataSource = await initializePropertyDataSource();
   return dataSource.getRepository(Application).find({

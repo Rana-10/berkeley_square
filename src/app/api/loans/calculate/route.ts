@@ -4,10 +4,14 @@ import { calculateLoan } from "@/lib/loan-calculation-service";
 import { loanCalculationRequestSchema } from "@/lib/loan-calculation-validation";
 import { listInterestRules, listLtvRules } from "@/lib/loan-rule-repository";
 import { RuleStatus } from "@/lib/loan-types";
+import { CALCULATOR_LIMIT, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request, "loan-calculator", CALCULATOR_LIMIT);
+  if (limited) return limited;
+
   const body = await request.json().catch(() => null);
   const parsed = loanCalculationRequestSchema.safeParse(body);
 

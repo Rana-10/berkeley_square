@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { createAppointmentPdf } from "@/lib/appointment-pdf";
-import { getPgPool } from "@/lib/postgres";
+import { ensureAppointmentTable } from "@/lib/appointment-repository";
 
 export const runtime = "nodejs";
 
@@ -18,7 +18,7 @@ export async function GET(_request: Request, context: RouteContext) {
   }
 
   try {
-    const pool = getPgPool();
+    const pool = await ensureAppointmentTable();
     const result = await pool.query<{
       id: number;
       reference: string;

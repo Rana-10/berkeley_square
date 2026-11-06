@@ -111,6 +111,9 @@ function convertPropertyItemToReadModel(item: PropertyItem, index: number): Prop
 }
 
 function getFallbackProperties(market: PropertyMarketOption = "All"): PropertyReadModel[] {
+  // Sample listings are for local development only. A live site shows its empty state instead.
+  if (process.env.NODE_ENV === "production") return [];
+
   const items = propertiesStore.getAll();
   const models = items.map(convertPropertyItemToReadModel);
   if (market === "All") return models;

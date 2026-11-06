@@ -2,7 +2,7 @@ import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { ADMIN_SESSION_COOKIE } from "@/lib/admin-auth-constants";
-import { getPgPool } from "@/lib/postgres";
+import { ensureSchemaOnce, getPgPool } from "@/lib/postgres";
 
 type AdminUserRecord = {
   id: number;
@@ -29,16 +29,18 @@ function getJwtSecret() {
 
 export async function ensureAdminUserTable() {
   const pool = getPgPool();
-  await pool.query(`
-    create table if not exists admin_user (
-      id serial primary key,
-      email varchar unique not null,
-      password_hash varchar not null,
-      role varchar not null default 'admin',
-      created_at timestamp not null default now(),
-      updated_at timestamp not null default now()
-    )
-  `);
+  await ensureSchemaOnce("admin_user", async () => {
+    await pool.query(`
+      create table if not exists admin_user (
+        id serial primary key,
+        email varchar unique not null,
+        password_hash varchar not null,
+        role varchar not null default 'admin',
+        created_at timestamp not null default now(),
+        updated_at timestamp not null default now()
+      )
+    `);
+  });
   return pool;
 }
 

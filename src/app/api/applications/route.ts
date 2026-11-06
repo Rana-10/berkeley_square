@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
-import { createApplication } from "@/lib/application-repository";
+import { createApplication, setApplicationConfirmationEmailId } from "@/lib/application-repository";
 import { applicationInputSchema } from "@/lib/application-validation";
+import { notifySubmission } from "@/lib/email";
+import { FORM_SUBMISSION_LIMIT, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request, "applications", FORM_SUBMISSION_LIMIT);
+  if (limited) return limited;
+
   const body = await request.json().catch(() => null);
   const parsed = applicationInputSchema.safeParse(body);
 
@@ -17,6 +22,26 @@ export async function POST(request: Request) {
 
   try {
     const application = await createApplication(parsed.data);
+    const applicantName = `${application.guest_first_name} ${application.guest_last_name}`;
+
+    const confirmationEmailId = await notifySubmission({
+      kind: "property application",
+      reference: `APP-${application.id}`,
+      applicantName,
+      applicantEmail: application.guest_email,
+      details: [
+        ["Applicant", applicantName],
+        ["Email", application.guest_email],
+        ["Phone", application.guest_phone_number],
+        ["Property ID", String(application.property_id)],
+      ],
+    });
+    if (confirmationEmailId) {
+      await setApplicationConfirmationEmailId(application.id, confirmationEmailId).catch((error) => {
+        console.error("Unable to record the confirmation email id", error);
+      });
+    }
+
     return NextResponse.json(
       {
         id: application.id,

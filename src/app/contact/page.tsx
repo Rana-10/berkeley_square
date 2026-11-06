@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Building2, CalendarCheck, Globe2, Mail, MapPi
 import { TiltCard } from "@/components/animations/TiltCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
+import { ClickToLoadMap } from "@/components/ui/ClickToLoadMap";
 import { company } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -152,12 +153,10 @@ export default function ContactPage() {
           {/* Right Column: Live Map & Consultation */}
           <div className="flex flex-col gap-4">
             <div className="relative overflow-hidden rounded-3xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-black/60 [html.light_&]:bg-white shadow-2xl backdrop-blur-xl aspect-square md:aspect-auto md:h-full min-h-[420px]">
-              <iframe
-                id="map"
+              <ClickToLoadMap
                 title="Berkeley Square House Location Map"
                 src={company.mapEmbed}
                 className="h-full w-full border-0 grayscale contrast-125 opacity-80"
-                loading="lazy"
               />
               
               {/* Floating Google Maps Action Pill */}

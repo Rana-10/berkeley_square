@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
-import { appointmentSchema } from "@/lib/validation";
-import { getPgPool } from "@/lib/postgres";
 import { randomUUID } from "crypto";
+import { ensureAppointmentTable } from "@/lib/appointment-repository";
+import { notifySubmission } from "@/lib/email";
+import { FORM_SUBMISSION_LIMIT, rateLimit } from "@/lib/rate-limit";
+import { appointmentSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request, "appointment", FORM_SUBMISSION_LIMIT);
+  if (limited) return limited;
+
   try {
     const body = await request.json();
     const parsed = appointmentSchema.safeParse(body);
@@ -17,7 +22,7 @@ export async function POST(request: Request) {
 
     const receivedAt = new Date();
     const reference = `BSQ-APT-${randomUUID().slice(0, 8).toUpperCase()}`;
-    const pool = getPgPool();
+    const pool = await ensureAppointmentTable();
 
     await pool.query(
       `
@@ -33,6 +38,19 @@ export async function POST(request: Request) {
         receivedAt,
       ],
     );
+
+    await notifySubmission({
+      kind: "appointment request",
+      reference,
+      applicantName: parsed.data.name,
+      applicantEmail: parsed.data.email,
+      details: [
+        ["Name", parsed.data.name],
+        ["Email", parsed.data.email],
+        ["Phone", parsed.data.phone],
+        ["Service", parsed.data.service],
+      ],
+    });
 
     return NextResponse.json({
       reference,

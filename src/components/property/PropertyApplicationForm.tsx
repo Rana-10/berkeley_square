@@ -2,63 +2,56 @@
 
 import { useState } from "react";
 import { Send } from "lucide-react";
-import { lookupPostcodeAddresses, type ResolvedAddressOption } from "@/lib/address-lookup";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
 export function PropertyApplicationForm({ propertyId }: { propertyId: number }) {
   const [formState, setFormState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
-  const [postcode, setPostcode] = useState("");
-  const [addresses, setAddresses] = useState<ResolvedAddressOption[]>([]);
-  const [selectedAddressId, setSelectedAddressId] = useState("");
-  const [currentAddress, setCurrentAddress] = useState("");
-
-  const handlePostcodeChange = (val: string) => {
-    setPostcode(val);
-    if (val.trim().length >= 2) {
-      setAddresses(lookupPostcodeAddresses(val.trim()));
-    } else {
-      setAddresses([]);
-    }
-  };
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // React clears event.currentTarget once the handler yields, so keep the form for after the await
+    const form = event.currentTarget;
     setFormState("submitting");
     setMessage("");
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
+    const documentUrls = String(formData.get("guest_document_upload_urls") ?? "")
+      .split(/\s+/)
+      .filter(Boolean);
 
-    const response = await fetch("/api/applications", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        property_id: propertyId,
-        guest_first_name: formData.get("guest_first_name"),
-        guest_last_name: formData.get("guest_last_name"),
-        guest_email: formData.get("guest_email"),
-        guest_phone_number: formData.get("guest_phone_number"),
-        guest_current_address: formData.get("guest_current_address"),
-        message_from_applicant: formData.get("message_from_applicant"),
-      }),
-    });
+    try {
+      const response = await fetch("/api/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          property_id: propertyId,
+          guest_first_name: formData.get("guest_first_name"),
+          guest_last_name: formData.get("guest_last_name"),
+          guest_email: formData.get("guest_email"),
+          guest_phone_number: formData.get("guest_phone_number"),
+          guest_current_address: formData.get("guest_current_address"),
+          message_from_applicant: formData.get("message_from_applicant"),
+          guest_document_upload_urls: documentUrls.length > 0 ? documentUrls : null,
+        }),
+      });
 
-    const body = (await response.json().catch(() => null)) as { error?: string } | null;
+      const body = (await response.json().catch(() => null)) as { error?: string } | null;
 
-    if (!response.ok) {
+      if (!response.ok) {
+        setFormState("error");
+        setMessage(body?.error ?? "Unable to submit your application.");
+        return;
+      }
+
+      form.reset();
+      setFormState("success");
+      setMessage("Application received. A member of the team will review it shortly.");
+    } catch {
       setFormState("error");
-      setMessage(body?.error ?? "Unable to submit your application.");
-      return;
+      setMessage("Unable to reach the server. Please check your connection and try again.");
     }
-
-    event.currentTarget.reset();
-    setPostcode("");
-    setAddresses([]);
-    setSelectedAddressId("");
-    setCurrentAddress("");
-    setFormState("success");
-    setMessage("Application received. A member of the team will review it shortly.");
   }
 
   return (
@@ -69,64 +62,22 @@ export function PropertyApplicationForm({ propertyId }: { propertyId: number }) 
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Input name="guest_first_name" placeholder="First name" required />
-        <Input name="guest_last_name" placeholder="Last name" required />
-        <Input name="guest_email" placeholder="Email" required type="email" />
-        <Input name="guest_phone_number" placeholder="Phone number" required />
+        <Input name="guest_first_name" placeholder="First name" aria-label="First name" autoComplete="given-name" required />
+        <Input name="guest_last_name" placeholder="Last name" aria-label="Last name" autoComplete="family-name" required />
+        <Input name="guest_email" placeholder="Email" aria-label="Email" autoComplete="email" required type="email" />
+        <Input name="guest_phone_number" placeholder="Phone number" aria-label="Phone number" autoComplete="tel" required type="tel" />
       </div>
 
-      <div className="mt-3 rounded-xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-black/30 [html.light_&]:bg-[#FAF8F5] p-3.5">
-        <label className="text-xs font-semibold uppercase tracking-wider text-white/70 [html.light_&]:text-[#2A2927]">
-          Postcode Address Finder (Optional)
-        </label>
-        <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
-          <input
-            type="text"
-            value={postcode}
-            onChange={(e) => handlePostcodeChange(e.target.value)}
-            placeholder="Enter postcode (e.g. W1J 6BD)"
-            className="focus-ring flex-1 rounded-xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-white/5 [html.light_&]:bg-white px-4 py-2.5 text-sm text-white [html.light_&]:text-[#121316] placeholder:text-slate-500 [html.light_&]:placeholder:text-[#9E9B94] uppercase"
-          />
-        </div>
-        {addresses.length > 0 && (
-          <div className="mt-2.5 grid gap-1 animate-in fade-in duration-200">
-            <label className="text-xs font-semibold text-legacy-red">
-              Select street address:
-            </label>
-            <select
-              value={selectedAddressId}
-              onChange={(e) => {
-                const id = e.target.value;
-                setSelectedAddressId(id);
-                const found = addresses.find((a) => a.id === id);
-                if (found) {
-                  setCurrentAddress(`${found.address.line1}, ${found.address.town}, ${found.address.postcode}`);
-                }
-              }}
-              className="focus-ring rounded-xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-black/80 [html.light_&]:bg-white px-3 py-2.5 text-sm text-white [html.light_&]:text-[#121316]"
-            >
-              <option value="">-- Select street address from list --</option>
-              {addresses.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-      </div>
-
+      <Textarea name="guest_current_address" placeholder="Current address, including postcode" aria-label="Current address" autoComplete="street-address" required />
+      <Textarea name="message_from_applicant" placeholder="Message to landlord/admin" aria-label="Message" />
       <Textarea
-        name="guest_current_address"
-        value={currentAddress}
-        onChange={(e) => setCurrentAddress(e.target.value)}
-        placeholder="Current address"
-        required
+        name="guest_document_upload_urls"
+        placeholder="Links to supporting documents (optional, one per line)"
+        aria-label="Links to supporting documents"
       />
-      <Textarea name="message_from_applicant" placeholder="Message to landlord/admin" />
 
       {message && (
-        <p className={formState === "error" ? "mt-4 text-sm text-red-300" : "mt-4 text-sm text-emerald-300"}>
+        <p role="status" className={formState === "error" ? "mt-4 text-sm text-red-700" : "mt-4 text-sm text-emerald-700"}>
           {message}
         </p>
       )}
@@ -156,7 +107,7 @@ function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
       {...props}
-      rows={4}
+      rows={3}
       className="focus-ring mt-3 w-full rounded-xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-white/5 [html.light_&]:bg-white px-4 py-3 text-sm text-white [html.light_&]:text-[#121316] placeholder:text-slate-500 [html.light_&]:placeholder:text-[#9E9B94]"
     />
   );

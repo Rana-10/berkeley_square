@@ -63,7 +63,7 @@ export function BeforeAfterSlider() {
       <SectionIntro
         eyebrow="Strategic Refurbishment"
         title="From potential to completed detail."
-        description="Drag the slider to compare structural refurbishment and high-specification architectural delivery across our managed assets."
+        description="Drag the slider to see an illustrative example of structural refurbishment and high-specification architectural delivery."
       />
 
       <div

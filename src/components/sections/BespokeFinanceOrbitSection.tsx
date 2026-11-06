@@ -50,7 +50,7 @@ const bespokeSolutions = [
   {
     id: "mezzanine",
     title: "Mezzanine & Equity Stretcher",
-    badge: "Capital Optimization",
+    badge: "Capital Optimisation",
     icon: Coins,
     facilitySize: "£500k – £10,000,000",
     ltv: "Up to 90% Loan-to-Cost",

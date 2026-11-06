@@ -8,7 +8,6 @@ import { PersistentGetFundedButton } from "@/components/layout/PersistentGetFund
 export function SiteChrome() {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
-  const isExcludedPage = pathname === "/about" || pathname === "/construction";
 
   if (isAdmin) return null;
 
@@ -16,7 +15,7 @@ export function SiteChrome() {
     <>
       <PersistentGetFundedButton />
       <AdvisoryChatbot />
-      {!isExcludedPage && <Footer />}
+      <Footer />
     </>
   );
 }

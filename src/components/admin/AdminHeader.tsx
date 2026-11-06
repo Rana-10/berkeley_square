@@ -17,7 +17,7 @@ import {
   User,
   X
 } from "lucide-react";
-import type { AdminNotification } from "@/data/applications-store";
+import type { AdminNotification } from "@/lib/admin-notifications";
 import { cn } from "@/lib/utils";
 
 interface AdminHeaderProps {

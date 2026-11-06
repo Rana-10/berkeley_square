@@ -59,7 +59,7 @@ const coreServices = [
       "Strategic advisory, yield benchmarking, asset repositioning, and capital enhancement for single and multi-market prime real estate holdings.",
     capabilities: [
       "Cross-border multi-asset performance reviews",
-      "Yield optimization & void period reduction",
+      "Yield optimisation & void period reduction",
       "Value-add refurbishment & repositioning strategies",
       "Long-term capital creation & structured exit planning"
     ]
@@ -79,7 +79,7 @@ const managementPhases = [
   },
   {
     phase: "Phase 03",
-    title: "Capital Growth & Optimization",
+    title: "Capital Growth & Optimisation",
     text: "Targeted capital expenditure, periodic refurbishment, rent reviews, and long-term asset value enhancement."
   }
 ];
