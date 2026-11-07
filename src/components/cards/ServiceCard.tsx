@@ -20,7 +20,7 @@ export function ServiceGroupSection({ group }: { group: ServiceGroup }) {
         </div>
         <Link
           href={group.href}
-          className="focus-ring group inline-flex items-center gap-2 py-1 text-sm font-semibold text-legacy-red transition-all duration-300 hover:text-white [html.light_&]:hover:text-black"
+          className="focus-ring group inline-flex min-h-[44px] items-center gap-2 py-1 text-sm font-semibold text-legacy-red transition-all duration-300 hover:text-white [html.light_&]:hover:text-black"
         >
           View division overview <ArrowRight size={16} className="transition-transform group-hover:translate-x-1.5" />
         </Link>
@@ -31,7 +31,7 @@ export function ServiceGroupSection({ group }: { group: ServiceGroup }) {
           <TiltCard key={service.title} className="flex h-full flex-col justify-between p-6">
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-widest text-white/40 [html.light_&]:text-[#8E8B85]">
+                <span className="text-xs font-bold uppercase tracking-widest text-white/40 [html.light_&]:text-[#6B6863]">
                   0{idx + 1}
                 </span>
                 <Sparkles size={14} className="text-legacy-red/80" />

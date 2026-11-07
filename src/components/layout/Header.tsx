@@ -33,6 +33,16 @@ export function Header() {
     setOpen(false);
   }, [pathname]);
 
+  // The Escape key closes the menu (tablets and phones with keyboards)
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   // Lock body scroll when mobile menu is active
   useEffect(() => {
     if (open) {
@@ -152,7 +162,7 @@ export function Header() {
             <button
               suppressHydrationWarning
               className={cn(
-                "focus-ring inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-all duration-200 active:scale-95",
+                "focus-ring inline-flex h-[44px] w-[44px] items-center justify-center rounded-lg border transition-all duration-200 active:scale-95",
                 isLight
                   ? "bg-white text-[#181818] border-[#E4DFD4] shadow-sm hover:bg-[#FAF8F5]"
                   : "bg-white/10 text-white border-white/20 hover:bg-white/20"
@@ -162,9 +172,9 @@ export function Header() {
               aria-expanded={open}
             >
               {open ? (
-                <X size={16} className={isLight ? "text-[#181818]" : "text-white"} />
+                <X size={20} className={isLight ? "text-[#181818]" : "text-white"} />
               ) : (
-                <Menu size={16} className={isLight ? "text-[#181818]" : "text-white"} />
+                <Menu size={20} className={isLight ? "text-[#181818]" : "text-white"} />
               )}
             </button>
           </div>
@@ -196,7 +206,7 @@ export function Header() {
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
               className={cn(
-                "fixed inset-x-3 top-[80px] sm:top-[98px] z-50 max-w-md mx-auto rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl min-[1140px]:hidden overflow-y-auto max-h-[calc(100vh-110px)] border",
+                "fixed inset-x-3 top-[80px] sm:top-[98px] z-50 max-w-md mx-auto rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl min-[1140px]:hidden overflow-y-auto overscroll-contain max-h-[calc(100vh-110px)] supports-[height:100dvh]:max-h-[calc(100dvh-110px)] border",
                 isLight
                   ? "bg-[#FAF8F5] border-[#E4DFD4] shadow-[0_20px_50px_rgba(24,24,24,0.12)] text-[#181818]"
                   : "bg-black/95 border-white/20 text-white"
@@ -210,7 +220,7 @@ export function Header() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "focus-ring flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold tracking-wide transition-colors",
+                        "focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold tracking-wide transition-colors",
                         isLight
                           ? isActive
                             ? "bg-legacy-red/10 text-[#181818]"
@@ -232,7 +242,7 @@ export function Header() {
                     href="/appointment"
                     variant="secondary"
                     className={cn(
-                      "w-full justify-center text-[11px] font-bold uppercase",
+                      "min-h-[44px] w-full justify-center text-[11px] font-bold uppercase",
                       isLight
                         ? "!border-[#D8D2C8] !bg-none !bg-[#ECE7DE] !text-[#181818] shadow-[0_4px_12px_rgba(24,24,24,0.08)] hover:!bg-[#E4DFD4]"
                         : ""
@@ -243,7 +253,7 @@ export function Header() {
                   </ButtonLink>
                   <ButtonLink
                     href="/loan-application"
-                    className="w-full justify-center text-[11px] font-bold uppercase shadow-[0_0_12px_rgba(225,18,45,0.35)]"
+                    className="min-h-[44px] w-full justify-center text-[11px] font-bold uppercase shadow-[0_0_12px_rgba(225,18,45,0.35)]"
                     onClick={() => setOpen(false)}
                   >
                     Get Funded <ArrowUpRight size={13} />
@@ -251,17 +261,17 @@ export function Header() {
                 </div>
 
                 {/* Direct Mayfair Concierge Contacts in Mobile Drawer */}
-                <div className={cn("mt-3 pt-3 border-t flex items-center justify-between text-[10px]", isLight ? "border-[#E4DFD4] text-[#666460]" : "border-white/10 text-white/50")}>
+                <div className={cn("mt-3 pt-1 border-t flex items-center justify-between text-xs", isLight ? "border-[#E4DFD4] text-[#666460]" : "border-white/10 text-white/50")}>
                   <a
                     href="tel:+447930472993"
-                    className={cn("flex items-center gap-1.5 transition-colors", isLight ? "hover:text-[#181818]" : "hover:text-white")}
+                    className={cn("flex min-h-[44px] items-center gap-1.5 transition-colors", isLight ? "hover:text-[#181818]" : "hover:text-white")}
                   >
                     <Phone size={11} className="text-legacy-red" />
                     <span>+44 7930 472993</span>
                   </a>
                   <a
                     href="mailto:Info@bsqcap.com"
-                    className={cn("flex items-center gap-1.5 transition-colors", isLight ? "hover:text-[#181818]" : "hover:text-white")}
+                    className={cn("flex min-h-[44px] items-center gap-1.5 transition-colors", isLight ? "hover:text-[#181818]" : "hover:text-white")}
                   >
                     <Mail size={11} className="text-legacy-red" />
                     <span>Mayfair HQ</span>

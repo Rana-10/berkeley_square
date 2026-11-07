@@ -32,7 +32,7 @@ export function RelatedProperties({ currentPropertyId, allProperties, category }
 
         <Link
           href="/property"
-          className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-legacy-red hover:text-red-400 transition-colors"
+          className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-legacy-red hover:text-red-400 [html.light_&]:text-red-700 transition-colors"
         >
           <span>View All Listings</span>
           <ArrowRight size={14} />

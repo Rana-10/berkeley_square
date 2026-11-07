@@ -74,7 +74,7 @@ export function CookieConsentBanner() {
                 <Cookie size={15} />
               </div>
               <p className="text-[11px] sm:text-xs text-slate-300 [html.light_&]:text-[#4A4844] leading-snug">
-                We use cookies to make our platform function properly and analyze traffic. Control via browser settings. See our{" "}
+                We use cookies to make our platform function properly and analyse traffic. Control via browser settings. See our{" "}
                 <Link href="/cookies" onClick={() => setShow(false)} className="text-legacy-red underline font-semibold hover:text-white [html.light_&]:hover:text-black transition-colors">
                   Cookie Policy
                 </Link>{" "}
@@ -90,21 +90,21 @@ export function CookieConsentBanner() {
               <button
                 type="button"
                 onClick={handleAccept}
-                className="flex-1 sm:flex-initial rounded-full bg-gradient-to-r from-legacy-deepRed to-legacy-red px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(225,18,45,0.4)] transition-all hover:scale-105 active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-full bg-gradient-to-r from-legacy-deepRed to-legacy-red px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(225,18,45,0.4)] transition-all hover:scale-105 active:scale-[0.98] whitespace-nowrap"
               >
                 Accept All
               </button>
               <button
                 type="button"
                 onClick={handleEssentialOnly}
-                className="flex-1 sm:flex-initial rounded-full border border-white/15 [html.light_&]:border-[#D8D3C8] bg-white/5 [html.light_&]:bg-[#F7F5F2] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 [html.light_&]:text-[#222222] transition-all hover:bg-white/10 [html.light_&]:hover:bg-[#ECE7DE] hover:text-white [html.light_&]:hover:text-black active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-full border border-white/15 [html.light_&]:border-[#D8D3C8] bg-white/5 [html.light_&]:bg-[#F7F5F2] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 [html.light_&]:text-[#222222] transition-all hover:bg-white/10 [html.light_&]:hover:bg-[#ECE7DE] hover:text-white [html.light_&]:hover:text-black active:scale-[0.98] whitespace-nowrap"
               >
                 Essential
               </button>
               <button
                 type="button"
                 onClick={handleEssentialOnly}
-                className="grid h-7 w-7 place-items-center rounded-full text-slate-400 [html.light_&]:text-[#666460] hover:bg-white/10 [html.light_&]:hover:bg-black/5 hover:text-white [html.light_&]:hover:text-black transition-colors ml-1"
+                className="grid h-11 w-11 [@media(pointer:fine)]:h-7 [@media(pointer:fine)]:w-7 shrink-0 place-items-center rounded-full text-slate-400 [html.light_&]:text-[#666460] hover:bg-white/10 [html.light_&]:hover:bg-black/5 hover:text-white [html.light_&]:hover:text-black transition-colors"
                 aria-label="Dismiss cookie notice"
               >
                 <X size={14} />

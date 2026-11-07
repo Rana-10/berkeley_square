@@ -134,7 +134,7 @@ export function HeroSection() {
   const textOpacity = useTransform(smoothProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={containerRef} className="relative bg-background h-screen w-full overflow-hidden select-none">
+    <section ref={containerRef} className="hero-viewport relative bg-background w-full overflow-hidden select-none">
       {/* Full-bleed video background container */}
       <motion.div
         style={{ scale: videoScale }}
@@ -184,19 +184,22 @@ export function HeroSection() {
           y: textY,
           opacity: textOpacity
         }}
-        className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center select-none pointer-events-none"
+        className="absolute inset-0 z-30 flex flex-col items-center px-6 pt-[76px] sm:pt-[92px] pb-8 [@media(max-height:480px)]:pb-3 text-center select-none pointer-events-none"
       >
-        <h1
-          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white max-w-5xl tracking-tight leading-[1.1] drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)] font-bold"
-          style={{
-            letterSpacing: "-0.03em"
-          }}
-        >
-          Your Global Partner in Real Estate & Finance.
-        </h1>
+        {/* Headline and controls share one column, so they cannot overlap however short the screen is */}
+        <div className="flex min-h-0 w-full flex-1 items-center justify-center pb-3">
+          <h1
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl [@media(max-height:480px)]:text-3xl text-white max-w-5xl tracking-tight leading-[1.1] drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)] font-bold"
+            style={{
+              letterSpacing: "-0.03em"
+            }}
+          >
+            Your Global Partner in Real Estate & Finance.
+          </h1>
+        </div>
 
         {/* Minimal John Taylor Scroll Cue & Interactive Video Pagination Dots */}
-        <div className="absolute bottom-8 flex flex-col items-center gap-3 text-white/80 pointer-events-auto">
+        <div className="flex shrink-0 flex-col items-center gap-3 text-white/80 pointer-events-auto">
           {/* Interactive Video Switcher Dots */}
           <div className="flex items-center bg-black/40 backdrop-blur-md px-1.5 rounded-full border border-white/20 shadow-lg">
             {HERO_VIDEOS.map((vid, idx) => (
@@ -204,7 +207,7 @@ export function HeroSection() {
                 key={vid.id}
                 type="button"
                 onClick={() => setActiveVideoIndex(idx)}
-                className="group flex h-9 min-w-[30px] items-center justify-center"
+                className="group flex h-[44px] min-w-[40px] items-center justify-center"
                 title={vid.label}
                 aria-label={`Switch to: ${vid.label}`}
               >
@@ -219,10 +222,10 @@ export function HeroSection() {
             ))}
           </div>
 
-          <span className="text-[10px] tracking-[0.3em] uppercase font-mono text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+          <span className="[@media(max-height:480px)]:hidden text-[10px] tracking-[0.3em] uppercase font-mono text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
             Scroll to explore
           </span>
-          <div className="h-6 w-px bg-gradient-to-b from-white/80 to-transparent animate-pulse" />
+          <div className="[@media(max-height:480px)]:hidden h-6 w-px bg-gradient-to-b from-white/80 to-transparent animate-pulse" />
         </div>
       </motion.div>
     </section>

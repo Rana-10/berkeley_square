@@ -336,7 +336,7 @@ export function LoanRulesManager() {
               <RuleInput label="Maximum loan" value={interestForm.maximumLoanAmount} max="500000000" placeholder="No cap" onChange={(value) => setInterestForm((prev) => ({ ...prev, maximumLoanAmount: value }))} />
               <RuleInput label="Minimum duration" value={interestForm.minimumDuration} max="120" onChange={(value) => setInterestForm((prev) => ({ ...prev, minimumDuration: value }))} />
               <RuleInput label="Maximum duration" value={interestForm.maximumDuration} max="120" placeholder="No cap" onChange={(value) => setInterestForm((prev) => ({ ...prev, maximumDuration: value }))} />
-              <RuleInput label="Interest rate" value={interestForm.interestRate} max="100" onChange={(value) => setInterestForm((prev) => ({ ...prev, interestRate: value }))} />
+              <RuleInput label="Annual interest rate (%)" value={interestForm.interestRate} max="100" onChange={(value) => setInterestForm((prev) => ({ ...prev, interestRate: value }))} />
               <RuleSelect label="Duration unit" value={interestForm.durationUnit} options={["MONTHS", "YEARS"]} onChange={(value) => setInterestForm((prev) => ({ ...prev, durationUnit: value as DurationUnit }))} />
               <RuleSelect label="Interest type" value={interestForm.interestType} options={["REDUCING_BALANCE", "FLAT_RATE"]} onChange={(value) => setInterestForm((prev) => ({ ...prev, interestType: value as InterestType }))} />
               <RuleSelect label="Status" value={interestForm.status} options={["ACTIVE", "INACTIVE", "ARCHIVED"]} onChange={(value) => setInterestForm((prev) => ({ ...prev, status: value as RuleStatus }))} />
@@ -345,7 +345,7 @@ export function LoanRulesManager() {
           </form>
 
           <RulesTable
-            columns={["Loan Amount Range", "Duration", "Interest Rate", "Interest Type", "Status", "Actions"]}
+            columns={["Loan Amount Range", "Duration", "Annual Interest Rate", "Interest Type", "Status", "Actions"]}
             isLoading={isLoading}
             emptyLabel="No interest rules configured."
           >

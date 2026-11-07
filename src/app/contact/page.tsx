@@ -30,7 +30,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <main className="pt-32 select-none [html.light_&]:bg-[#F7F5F2] min-h-screen">
+    <main className="pt-32 [html.light_&]:bg-[#F7F5F2] min-h-screen">
       <section className="container pb-24">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 [html.light_&]:border-[#E4DFD4] pb-8 lg:flex-row lg:items-end">
@@ -110,7 +110,7 @@ export default function ContactPage() {
                   href={company.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 py-1.5 font-mono text-[10px] uppercase font-bold text-legacy-red hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 py-3 font-mono text-[10px] uppercase font-bold text-legacy-red hover:underline"
                 >
                   <span>Open in Google Maps</span>
                   <ArrowUpRight size={12} />
@@ -126,8 +126,8 @@ export default function ContactPage() {
                 <p className="mt-1 text-xs leading-relaxed text-slate-300 [html.light_&]:text-[#4A4844]">
                   {company.registeredAddress}
                 </p>
-                <span className="mt-3 inline-block font-mono text-[10px] uppercase text-white/50 [html.light_&]:text-[#888580]">
-                  Company No. & Statutory Filing
+                <span className="mt-3 inline-block font-mono text-[10px] uppercase text-white/50 [html.light_&]:text-[#666460]">
+                  Company No. {company.companyNumber}
                 </span>
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function ContactPage() {
 
           {/* Right Column: Live Map & Consultation */}
           <div className="flex flex-col gap-4">
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-black/60 [html.light_&]:bg-white shadow-2xl backdrop-blur-xl aspect-square md:aspect-auto md:h-full min-h-[420px]">
+            <div className="relative overflow-hidden rounded-3xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-black/60 [html.light_&]:bg-white shadow-2xl backdrop-blur-xl h-[420px] md:h-full md:min-h-[420px]">
               <ClickToLoadMap
                 title="Berkeley Square House Location Map"
                 src={company.mapEmbed}
@@ -160,9 +160,9 @@ export default function ContactPage() {
               />
               
               {/* Floating Google Maps Action Pill */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/20 [html.light_&]:border-[#D8D3C8] bg-black/80 [html.light_&]:bg-white/95 p-3 backdrop-blur-xl shadow-2xl [html.light_&]:shadow-lg">
-                <div className="flex items-center gap-2.5">
-                  <div className="grid h-8 w-8 place-items-center rounded-lg bg-legacy-red/20 text-legacy-red">
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/20 [html.light_&]:border-[#D8D3C8] bg-black/80 [html.light_&]:bg-white/95 p-3 backdrop-blur-xl shadow-2xl [html.light_&]:shadow-lg">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-legacy-red/20 text-legacy-red">
                     <MapPin size={16} />
                   </div>
                   <div>
@@ -175,7 +175,7 @@ export default function ContactPage() {
                   href={company.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring inline-flex items-center gap-1.5 rounded-xl bg-legacy-red px-3.5 py-2 text-xs font-bold text-white shadow-[0_0_15px_rgba(225,18,45,0.4)] transition-transform hover:scale-105"
+                  className="focus-ring inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-legacy-red px-3.5 py-2 text-xs font-bold text-white shadow-[0_0_15px_rgba(225,18,45,0.4)] transition-transform hover:scale-105"
                 >
                   <span>View on Maps</span>
                   <ArrowUpRight size={13} />

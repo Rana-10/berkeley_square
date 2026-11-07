@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const serviceOptions = [
   "Finance",
   "Property",
-  "Construction",
+  "Asset & Portfolio Management",
   "General consultation"
 ];
 
@@ -28,7 +28,7 @@ function Field({ label, name, register, type = "text", error }: { label: string;
         className="focus-ring min-h-12 rounded-xl border border-white/15 bg-black/40 px-4 text-base text-white placeholder:text-slate-500 [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-white [html.light_&]:text-[#121316] [html.light_&]:placeholder:text-[#9E9B94]"
         aria-invalid={Boolean(error)}
       />
-      {error ? <span className="text-sm font-normal text-red-400">{error}</span> : null}
+      {error ? <span className="text-sm font-normal text-red-400 [html.light_&]:text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -97,10 +97,10 @@ export function AppointmentForm() {
             </option>
           ))}
         </select>
-        {errors.service ? <span className="text-sm font-normal text-red-400">{errors.service.message}</span> : null}
+        {errors.service ? <span className="text-sm font-normal text-red-400 [html.light_&]:text-red-700">{errors.service.message}</span> : null}
       </label>
 
-      {error ? <p className="text-sm text-red-400">{error}</p> : null}
+      {error ? <p className="text-sm text-red-400 [html.light_&]:text-red-700">{error}</p> : null}
 
       <Button type="submit" disabled={submitting} className="w-full justify-center py-4 text-base">
         {submitting ? "Sending…" : "Book Appointment"} <CalendarCheck size={18} />

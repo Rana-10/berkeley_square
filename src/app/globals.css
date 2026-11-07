@@ -118,6 +118,32 @@ html.dark {
 html {
   scroll-behavior: smooth;
   font-size: 14.5px;
+  /* Stops iPhones enlarging text when turned to landscape */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* iPhones zoom the whole page when a field below 16px is focused */
+@media (max-width: 1139px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Keeps a focused field clear of the fixed header when the browser scrolls to it */
+input,
+select,
+textarea {
+  scroll-margin-block: 96px;
+}
+
+/* Hero fills the visible screen, not the area behind the phone browser's toolbars */
+.hero-viewport {
+  height: 100vh;
+  height: 100svh;
+  min-height: 300px;
 }
 
 @media (min-width: 768px) {
@@ -405,6 +431,12 @@ html.skip-site-loader .site-loader {
   display: none;
 }
 
+/* Slightly deeper red for small text on the cream background */
+html.light .eyebrow,
+html.light .text-legacy-red {
+  color: var(--accent-red-hover);
+}
+
 html.light .site-loader {
   background: var(--bg-page);
 }
@@ -505,6 +537,8 @@ html.light .range-track {
 }
 
 .range-input {
+  /* Lets a vertical swipe starting on a slider still scroll the page */
+  touch-action: pan-y;
   position: absolute;
   inset: -12px 0 0;
   width: 100%;
@@ -537,6 +571,18 @@ html.light .range-track {
   border: 2px solid rgba(255, 255, 255, 0.85);
   background: #e1122d;
   box-shadow: 0 0 0 4px rgba(225, 18, 45, 0.18), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+@media (pointer: coarse) {
+  .range-input::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .range-input::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 .compare-handle {

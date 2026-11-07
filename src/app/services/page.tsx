@@ -5,7 +5,7 @@ import { serviceGroups } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Loan, property, and construction services from Berkeley Square Capital."
+  description: "Loan, property, and asset & portfolio management services from Berkeley Square Capital."
 };
 
 export default function ServicesPage() {

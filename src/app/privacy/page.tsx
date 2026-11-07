@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         {/* Back Link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white [html.light_&]:text-[#666460] [html.light_&]:hover:text-[#181818] transition-colors mb-8"
+          className="inline-flex min-h-[44px] items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white [html.light_&]:text-[#666460] [html.light_&]:hover:text-[#181818] transition-colors mb-8"
         >
           <ArrowLeft size={14} /> Back to Homepage
         </Link>
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
             <p>
               If you have any questions about this notice or how your personal information is handled, please contact our Data Governance Officer:
             </p>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 font-mono text-xs text-slate-300 space-y-1.5">
+            <div className="rounded-2xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.03] p-5 font-mono text-xs text-slate-300 [html.light_&]:text-[#3D3A36] space-y-1.5">
               <p><strong className="text-white [html.light_&]:text-[#181818]">Entity:</strong> {company.legalName}</p>
               <p><strong className="text-white [html.light_&]:text-[#181818]">Trading HQ:</strong> {company.tradingAddress}</p>
               <p><strong className="text-white [html.light_&]:text-[#181818]">Registered Address:</strong> {company.registeredAddress}</p>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
               <span className="text-legacy-red">03.</span> Information We Collect
             </h2>
             <p>We may collect and process the following categories of personal data:</p>
-            <ul className="list-disc list-inside space-y-2 text-slate-300 pl-2">
+            <ul className="list-disc list-inside space-y-2 text-slate-300 [html.light_&]:text-[#3D3A36] pl-2">
               <li><strong className="text-white [html.light_&]:text-[#181818]">Identity Data:</strong> Full legal name, title, date of birth, proof of identity (passport, driver&apos;s licence).</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Contact Data:</strong> Residential address, corporate registered address, email address, and telephone numbers.</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Financial & Property Data:</strong> Loan requirements, property valuations, asset/liability statements, proof of funds, source of wealth, and project specifications submitted via our 3-step loan application.</li>
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
               <span className="text-legacy-red">04.</span> Lawful Basis for Processing
             </h2>
             <p>We process your personal data under the following legal bases under UK GDPR Article 6:</p>
-            <ul className="list-disc list-inside space-y-2 text-slate-300 pl-2">
+            <ul className="list-disc list-inside space-y-2 text-slate-300 [html.light_&]:text-[#3D3A36] pl-2">
               <li><strong className="text-white [html.light_&]:text-[#181818]">Contractual Necessity:</strong> To assess loan eligibility, formulate indicative term sheets, and coordinate transaction structuring requested by you.</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Legal & Regulatory Compliance:</strong> To satisfy statutory anti-money laundering (AML), Know Your Customer (KYC), and counter-terrorist financing obligations.</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Legitimate Interests:</strong> To operate, secure, and enhance our digital advisory platform and manage corporate communications.</li>
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
             <p>
               We treat all client financial affairs with absolute discretion. We do not sell or lease personal data. Personal information is only disclosed to trusted third parties when strictly necessary to execute your transaction:
             </p>
-            <ul className="list-disc list-inside space-y-2 text-slate-300 pl-2">
+            <ul className="list-disc list-inside space-y-2 text-slate-300 [html.light_&]:text-[#3D3A36] pl-2">
               <li>Authorized institutional lenders, debt funds, and private family offices reviewing your facility.</li>
               <li>RICS-qualified chartered surveyors and independent asset valuers.</li>
               <li>Solicitors, legal counsel, and title conveyance partners coordinating transaction closing.</li>
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
               <span className="text-legacy-red">08.</span> Your Statutory Rights
             </h2>
             <p>Under UK data protection law, you have the right to:</p>
-            <ul className="list-disc list-inside space-y-2 text-slate-300 pl-2">
+            <ul className="list-disc list-inside space-y-2 text-slate-300 [html.light_&]:text-[#3D3A36] pl-2">
               <li>Request access to the personal data we hold about you (Subject Access Request).</li>
               <li>Request correction of inaccurate or incomplete information.</li>
               <li>Request erasure of personal data where retention is no longer legally mandated.</li>
@@ -160,7 +160,7 @@ export default function PrivacyPage() {
             <div className="pt-2">
               <Link
                 href="/cookies"
-                className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-legacy-red hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-legacy-red hover:underline"
               >
                 View Detailed Cookie Policy &amp; Preferences &rarr;
               </Link>

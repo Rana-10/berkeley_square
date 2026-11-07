@@ -1,6 +1,7 @@
 import { DivisionCards } from "@/components/cards/DivisionCard";
 import { TenDayCompletionTimeline } from "@/components/sections/TenDayCompletionTimeline";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { HomeFinanceHighlights } from "@/components/sections/HomeFinanceHighlights";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { TargetClientsSection } from "@/components/sections/TargetClientsSection";
@@ -30,6 +31,9 @@ export default function HomePage() {
           <DivisionCards />
         </div>
       </section>
+
+      {/* Finance headline terms */}
+      <HomeFinanceHighlights />
 
       {/* 3. Primary Target Client Profiles (Subtle Warm Cream with Red Accents) */}
       <TargetClientsSection />

@@ -168,7 +168,7 @@ export default function AboutPage() {
           <SectionIntro
             eyebrow="Integrated Specialist Divisions"
             title="Covering every stage of the property & funding lifecycle."
-            description="We operate as a fully integrated group with specialist divisions delivering agility, transparency, and personal service."
+            description="Our specialist teams provide finance, property transactions and asset management services."
           />
           <div className="mt-12 border-t border-theme-primary">
             {divisionDetails.map((division) => (

@@ -27,6 +27,7 @@ import {
 export const company = {
   name: "Berkeley Square Capital",
   legalName: "BERKELEY SQUARE CAPITAL (LONDON) LTD",
+  companyNumber: "09543407",
   shortName: "BSQ",
   tagline: "Your Global Partner in Real Estate & Finance",
   brandPillars: "Fast. Trusted. Bespoke.",
@@ -96,9 +97,9 @@ export const clientJourney = [
     step: 2,
     title: "Strategy & Proposal",
     icon: Layers,
-    timeframe: "2–7 Business Days",
+    timeframe: "24–48 Hours",
     summary:
-      "We shape a tailored plan, sourcing suitable properties where needed, and send a clear proposal setting out structure, costs and timings.",
+      "We shape a tailored plan, sourcing suitable properties where needed, and issue indicative terms within 24–48 hours, setting out structure, costs and timings.",
     actions: ["Off-market sourcing (if required)", "Transparent term sheet", "Full fee & cost breakdown"]
   },
   {
@@ -114,9 +115,9 @@ export const clientJourney = [
     step: 4,
     title: "Completion",
     icon: Landmark,
-    timeframe: "From 7 Days",
+    timeframe: "14 Days",
     summary:
-      "Funds are released and the purchase or refinance completes. Bridging can complete in as little as 7 days; acquisitions typically take 2–8 weeks.",
+      "Funds are released and the purchase or refinance completes. Bridging can complete in 14 days; acquisitions typically take 2–8 weeks.",
     actions: ["Funds drawdown & transfer", "Legal completion & registry", "Asset handover & transition"]
   },
   {
@@ -128,17 +129,6 @@ export const clientJourney = [
       "After completion we continue to support you with rental management, refinancing and portfolio advice.",
     actions: ["Portfolio performance monitoring", "Refinancing & exit execution", "Long-term wealth enhancement"]
   }
-];
-
-export const typicalServiceTimeframes = [
-  { service: "Initial Response", time: "Within 24 Hours", note: "Direct response from an advisory partner" },
-  { service: "Initial Consultation", time: "1–3 Business Days", note: "Arranged via telephone, video, or in-person Mayfair" },
-  { service: "Indicative Funding Proposal", time: "2–5 Business Days", note: "Subject to receipt of required transaction information" },
-  { service: "Agreement in Principle (AIP)", time: "3–7 Business Days", note: "Where applicable following financial assessment" },
-  { service: "Due Diligence & Documentation", time: "1–3 Weeks", note: "Depending on transaction and legal structure complexity" },
-  { service: "Bridging Finance Completion", time: "7–21 Days", note: "Where documentation is in place (subject to due diligence)" },
-  { service: "Property Acquisition Completion", time: "2–8 Weeks", note: "Depending on legal processes, funding, and asset nature" },
-  { service: "Post-Completion Support", time: "Ongoing Lifecycle", note: "Property management, refinancing & portfolio advisory" }
 ];
 
 export const coreValues = [

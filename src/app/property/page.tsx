@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PropertyListingsHub } from "@/components/property/PropertyListingsHub";
+import { DashList, EditorialRow } from "@/components/ui/Editorial";
 import { ShimmerCard } from "@/components/ui/ShimmerCard";
+
+const propertyServices = [
+  {
+    title: "Rental & Management",
+    items: ["Tenant sourcing", "Rental administration", "Maintenance coordination", "Property management"]
+  },
+  {
+    title: "Sale & Acquisition",
+    items: ["Property sourcing", "Purchase support", "Marketing", "Sales coordination"]
+  }
+];
 
 export const metadata: Metadata = {
   title: "Property Sourcing & Prime Listings",
@@ -10,9 +22,25 @@ export const metadata: Metadata = {
 
 export default function PropertyPage() {
   return (
-    <main className="pt-28 min-h-screen [html.light_&]:bg-[#F7F5F2]">
+    <main className="pt-32 sm:pt-40 min-h-screen [html.light_&]:bg-[#F7F5F2]">
       <section className="container pb-24">
-        {/* Prime Listings Hub starting directly from Verified Property Portfolio */}
+        <header className="max-w-4xl">
+          <p className="eyebrow mb-5">Property Services</p>
+          <h1 className="display text-4xl leading-[1.1] text-theme-primary sm:text-5xl lg:text-6xl">Property Transactions</h1>
+        </header>
+
+        {/* Service sections */}
+        <div className="mt-12 mb-20 border-t border-theme-primary lg:mb-28">
+          {propertyServices.map((service) => (
+            <EditorialRow
+              key={service.title}
+              intro={<h2 className="display text-2xl leading-tight text-theme-primary sm:text-3xl">{service.title}</h2>}
+              details={<DashList items={service.items} />}
+            />
+          ))}
+        </div>
+
+        {/* Listings, added by the client through the admin area */}
         <PropertyListingsHub />
 
         {/* Feature Brief with Shimmering Glass Panels */}

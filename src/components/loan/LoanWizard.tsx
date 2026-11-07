@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CheckCircle2, Edit3, FileText, Home, LockKeyhole, User } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { defaultApplication } from "@/components/loan/defaults";
 import { CurrencyField, Field, SelectField, TextArea } from "@/components/loan/FormFields";
@@ -26,10 +26,14 @@ export function LoanWizard() {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResult | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const firstRender = useRef(true);
 
   const form = useForm<LoanApplication>({
     resolver: zodResolver(loanApplicationSchema),
-    mode: "onBlur",
+    // Checked on Continue, not on leaving a field: an error appearing on blur moved the button mid-tap, so the tap missed
+    mode: "onSubmit",
     defaultValues: defaultApplication
   });
   const { register, control, handleSubmit, setValue, formState: { errors } } = form;
@@ -42,20 +46,51 @@ export function LoanWizard() {
 
   const progress = useMemo(() => Math.round(((step + 1) / steps.length) * 100), [step]);
 
-  function next() {
+  // Each new step opens at its heading, not wherever the previous step was scrolled to
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    formRef.current?.scrollIntoView({ block: "start" });
+  }, [step]);
+
+  // Checks the current step before moving on, so a mistake is shown beside its field
+  async function next() {
+    const section = step === 0 ? "personalInformation" : step === 1 ? "securityInformation" : null;
+    if (section && !(await form.trigger(section))) {
+      // Takes the visitor to the first field with a problem, once its error has rendered
+      window.setTimeout(() => {
+        const field = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+        if (!field) return;
+        field.focus({ preventScroll: true });
+        // Positioned explicitly, because Safari can otherwise leave the field under the fixed header
+        window.scrollTo({ top: window.scrollY + field.getBoundingClientRect().top - 120, behavior: "auto" });
+      }, 50);
+      return;
+    }
     setStep((current) => Math.min(current + 1, steps.length - 1));
+  }
+
+  // Safety net: a problem found at submit returns the visitor to the step that holds it
+  function onInvalid(invalid: typeof errors) {
+    if (invalid.personalInformation) setStep(0);
+    else if (invalid.securityInformation) setStep(1);
   }
 
   async function onSubmit(data: LoanApplication) {
     if (step < steps.length - 1) {
-      next();
+      await next();
       return;
     }
 
     setSubmitting(true);
+    setSubmitError(null);
     try {
       const response = await loanApplicationService.submitApplication(data);
       setResult(response);
+    } catch {
+      setSubmitError("We could not send your application. Please try again, or contact our team directly.");
     } finally {
       setSubmitting(false);
     }
@@ -87,14 +122,16 @@ export function LoanWizard() {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      ref={formRef}
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
       onKeyDown={(e) => {
-        if (e.key === "Enter" && step < steps.length - 1) {
+        // Enter moves on from a single-line field only: it must still add a line in Notes and press a focused button
+        if (e.key === "Enter" && step < steps.length - 1 && e.target instanceof HTMLInputElement) {
           e.preventDefault();
-          next();
+          void next();
         }
       }}
-      className="mx-auto grid max-w-4xl gap-6"
+      className="mx-auto grid max-w-4xl scroll-mt-24 gap-6"
     >
       <div className="surface p-5 md:p-6 [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] [html.light_&]:shadow-[0_10px_30px_rgba(24,24,24,0.04)]">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
@@ -153,6 +190,7 @@ export function LoanWizard() {
                 <Field
                   label="Phone number"
                   name="personalInformation.phone"
+                  type="tel"
                   register={register}
                   required={false}
                   error={errors.personalInformation?.phone?.message}
@@ -189,7 +227,7 @@ export function LoanWizard() {
                     })}
                   </div>
                   {errors.securityInformation?.transactionType?.message ? (
-                    <span className="text-sm text-red-400">{errors.securityInformation.transactionType.message}</span>
+                    <span className="text-sm text-red-400 [html.light_&]:text-red-700">{errors.securityInformation.transactionType.message}</span>
                   ) : null}
                 </div>
 
@@ -250,6 +288,7 @@ export function LoanWizard() {
                     required={false}
                     error={errors.securityInformation?.loanAmountRequired?.message}
                     maxLabel="£100,000,000"
+                    hint="Online applications accept up to £100,000,000. For larger facilities, please contact our team."
                   />
                   <SelectField
                     label="Property use"
@@ -416,7 +455,7 @@ export function LoanWizard() {
                     <span>I confirm the information provided is accurate to the best of my knowledge.</span>
                   </label>
                   {errors.declaration?.confirmation?.message ? (
-                    <span className="text-sm text-red-400">{errors.declaration.confirmation.message}</span>
+                    <span className="text-sm text-red-400 [html.light_&]:text-red-700">{errors.declaration.confirmation.message}</span>
                   ) : null}
                 </div>
               </div>
@@ -425,7 +464,10 @@ export function LoanWizard() {
         </AnimatePresence>
       </section>
 
-      <div className="flex flex-col justify-between gap-3 border-t border-legacy-border [html.light_&]:border-[#E4DFD4] pt-6 sm:flex-row">
+      {submitError ? <p role="alert" className="text-sm text-red-400 [html.light_&]:text-red-700">{submitError}</p> : null}
+
+      {/* On phones the main action comes first and both buttons run full width */}
+      <div className="flex flex-col-reverse justify-between gap-3 border-t border-legacy-border [html.light_&]:border-[#E4DFD4] pt-6 sm:flex-row">
         {step > 0 ? (
           <button
             type="button"
@@ -438,11 +480,11 @@ export function LoanWizard() {
           <div className="hidden sm:block" />
         )}
         {step < steps.length - 1 ? (
-          <Button type="button" onClick={next}>
+          <Button type="button" onClick={() => void next()} className="w-full justify-center sm:w-auto">
             Continue <ArrowRight size={18} />
           </Button>
         ) : (
-          <Button type="submit" disabled={submitting}>
+          <Button type="submit" disabled={submitting} className="w-full justify-center sm:w-auto">
             {submitting ? "Submitting..." : "Submit Application"}
           </Button>
         )}

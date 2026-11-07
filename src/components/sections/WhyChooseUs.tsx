@@ -37,9 +37,9 @@ export function WhyChooseUs() {
                 className="group border-b border-[#C4D1DC] py-7 [html.dark_&]:border-white/15"
               >
                 <div className="flex items-center gap-4">
-                  <span className="font-mono text-[10px] tracking-[.16em] text-[#39749F] [html.dark_&]:text-[#78B6DE]">0{index + 1}</span>
-                  <Icon size={17} className="text-[#39749F] [html.dark_&]:text-[#78B6DE]" strokeWidth={1.6} />
-                  <h3 className="display text-lg font-semibold leading-snug text-[#172D40] transition-colors group-hover:text-[#39749F] [html.dark_&]:text-white [html.dark_&]:group-hover:text-[#78B6DE] sm:text-xl">
+                  <span className="font-mono text-[10px] tracking-[.16em] text-[#2E6690] [html.dark_&]:text-[#78B6DE]">0{index + 1}</span>
+                  <Icon size={17} className="text-[#2E6690] [html.dark_&]:text-[#78B6DE]" strokeWidth={1.6} />
+                  <h3 className="display text-lg font-semibold leading-snug text-[#172D40] transition-colors group-hover:text-[#2E6690] [html.dark_&]:text-white [html.dark_&]:group-hover:text-[#78B6DE] sm:text-xl">
                     {diff.title}
                   </h3>
                 </div>

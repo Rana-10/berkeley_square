@@ -23,13 +23,13 @@ const display = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Berkeley Square Capital | Finance, Property & Construction",
+    default: "Berkeley Square Capital | Finance, Property and Asset & Portfolio Management",
     template: "%s | Berkeley Square Capital"
   },
-  description: "Premium UK finance, property, and construction services with a modern customer application experience.",
+  description: "Premium UK finance, property, and asset & portfolio management services with a modern customer application experience.",
   openGraph: {
     title: "Berkeley Square Capital",
-    description: "Finance, property, and construction expertise under one premium brand.",
+    description: "Finance, property, and asset & portfolio management expertise under one premium brand.",
     type: "website"
   },
   icons: {

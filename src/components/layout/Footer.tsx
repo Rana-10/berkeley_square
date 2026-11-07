@@ -31,7 +31,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 [html.light_&]:border-[#D8D3C8] bg-gradient-to-b from-[#18181D] via-[#121216] to-[#0D0D11] [html.light_&]:from-[#1F2024] [html.light_&]:via-[#16171A] [html.light_&]:to-[#111114] pt-20 pb-12 select-none text-slate-300" suppressHydrationWarning>
+    <footer className="relative overflow-hidden border-t border-white/10 [html.light_&]:border-[#D8D3C8] bg-gradient-to-b from-[#18181D] via-[#121216] to-[#0D0D11] [html.light_&]:from-[#1F2024] [html.light_&]:via-[#16171A] [html.light_&]:to-[#111114] pt-20 pb-24 lg:pb-12 text-slate-300" suppressHydrationWarning>
       {/* Top Hairline Metallic Silver Laser Stream */}
       <div
         aria-hidden="true"
@@ -74,7 +74,7 @@ export function Footer() {
                   href={company.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white hover:underline transition-colors block text-slate-300"
+                  className="hover:text-white hover:underline transition-colors block py-2 lg:py-0 text-slate-300"
                 >
                   {company.tradingAddress}
                 </a>
@@ -82,7 +82,7 @@ export function Footer() {
                   href={company.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 py-1.5 lg:py-0 text-[11px] font-bold text-legacy-red hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 py-3 lg:py-0 text-[11px] font-bold text-legacy-red hover:underline"
                 >
                   <span>Open in Google Maps</span>
                   <ArrowUpRight size={11} />
@@ -101,7 +101,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 border-t border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <Phone size={14} className="text-legacy-red shrink-0" />
-                <a href={`tel:${company.phone}`} className="inline-block py-1.5 lg:py-0 hover:text-white transition-colors text-slate-300 font-bold">
+                <a href={`tel:${company.phone}`} className="inline-block py-3 lg:py-0 hover:text-white transition-colors text-slate-300 font-bold">
                   {company.phoneDisplay}
                 </a>
               </div>
@@ -112,7 +112,7 @@ export function Footer() {
                   href={company.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-1.5 lg:py-0 hover:text-white transition-colors text-slate-300 font-bold"
+                  className="inline-block py-3 lg:py-0 hover:text-white transition-colors text-slate-300 font-bold"
                 >
                   WhatsApp: {company.phoneDisplay}
                 </a>
@@ -120,7 +120,7 @@ export function Footer() {
 
               <div className="flex items-center gap-2">
                 <Mail size={14} className="text-legacy-red shrink-0" />
-                <a href={`mailto:${company.email}`} className="inline-block py-1.5 lg:py-0 hover:text-white transition-colors text-slate-300 font-bold">
+                <a href={`mailto:${company.email}`} className="inline-block py-3 lg:py-0 hover:text-white transition-colors text-slate-300 font-bold">
                   {company.email}
                 </a>
               </div>
@@ -136,7 +136,7 @@ export function Footer() {
               <Link
                 key={division.name}
                 href={division.href}
-                className="group flex items-center justify-between py-1.5 lg:py-0 text-sm text-slate-300 transition-colors hover:text-white"
+                className="group flex items-center justify-between py-3 lg:py-0 text-sm text-slate-300 transition-colors hover:text-white"
               >
                 <span>{division.name}</span>
                 <ArrowUpRight size={14} className="text-legacy-red opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -169,7 +169,7 @@ export function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="py-1.5 lg:py-0 text-slate-400 transition-colors hover:text-white text-xs font-medium"
+                className="py-3 lg:py-0 text-slate-400 transition-colors hover:text-white text-xs font-medium"
               >
                 {link.label}
               </Link>
@@ -182,7 +182,7 @@ export function Footer() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="py-1.5 lg:py-0 text-slate-400 transition-colors hover:text-white text-xs font-medium flex items-center gap-1.5"
+                className="py-3 lg:py-0 text-slate-400 transition-colors hover:text-white text-xs font-medium flex items-center gap-1.5"
               >
                 <ShieldCheck size={12} className="text-legacy-red shrink-0" />
                 <span>{item.label}</span>
@@ -191,7 +191,7 @@ export function Footer() {
             <button
               type="button"
               onClick={handleOpenCookieSettings}
-              className="py-1.5 lg:py-0 text-left text-slate-400 transition-colors hover:text-white text-xs font-medium flex items-center gap-1.5"
+              className="py-3 lg:py-0 text-left text-slate-400 transition-colors hover:text-white text-xs font-medium flex items-center gap-1.5"
             >
               <Cookie size={12} className="text-legacy-red shrink-0" />
               <span>Cookie Settings & Preferences</span>
@@ -206,11 +206,11 @@ export function Footer() {
           <p>© 2026 {company.legalName}. All rights reserved.</p>
           <span className="hidden sm:inline text-white/20">|</span>
           <div className="flex items-center gap-3 font-mono text-[11px]">
-            <Link href="/privacy" className="py-1.5 md:py-0 hover:text-white transition-colors">Privacy Notice</Link>
+            <Link href="/privacy" className="py-3 md:py-0 hover:text-white transition-colors">Privacy Notice</Link>
             <span>·</span>
-            <Link href="/cookies" className="py-1.5 md:py-0 hover:text-white transition-colors">Cookie Policy</Link>
+            <Link href="/cookies" className="py-3 md:py-0 hover:text-white transition-colors">Cookie Policy</Link>
             <span>·</span>
-            <button type="button" onClick={handleOpenCookieSettings} className="py-1.5 md:py-0 hover:text-white transition-colors">Cookies</button>
+            <button type="button" onClick={handleOpenCookieSettings} className="py-3 md:py-0 hover:text-white transition-colors">Cookies</button>
           </div>
         </div>
 

@@ -28,7 +28,7 @@ const loanMetrics = [
   },
   {
     label: "Speed to Completion",
-    value: "From 7 days",
+    value: "14 days",
     caption: "Fast-track execution when timing is critical"
   }
 ];

@@ -114,7 +114,7 @@ export function PropertyListingsHub() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className={properties.length > 0 ? "flex items-center gap-3" : "hidden"}>
           <div className="hidden items-center gap-1 rounded-xl border border-white/15 bg-black/40 p-1 backdrop-blur-md [html.light_&]:border-black/10 [html.light_&]:bg-black/[0.04] sm:flex">
             <IconButton active={viewMode === "grid"} label="Grid view" onClick={() => setViewMode("grid")}>
               <LayoutGrid size={16} />
@@ -129,6 +129,7 @@ export function PropertyListingsHub() {
         </div>
       </div>
 
+      {properties.length > 0 && (
       <div className="mt-8 grid gap-5 rounded-2xl border border-white/10 bg-black/40 p-5 backdrop-blur-2xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
         <div className="flex flex-wrap gap-2">
           {propertyMarketOptions.map((market) => (
@@ -162,13 +163,18 @@ export function PropertyListingsHub() {
           </button>
         </div>
       </div>
+      )}
 
       {loading ? (
         <StatePanel title="Loading properties" text="Fetching the latest property records." />
       ) : error ? (
         <StatePanel title="Unable to load properties" text={error} />
       ) : paginatedProperties.length === 0 ? (
-        <StatePanel title="No properties found" text="No properties match the selected criteria. Please adjust your filters or contact our Mayfair desk for off-market opportunities." />
+        properties.length === 0 ? (
+          <StatePanel title="New listings coming soon" text="Please contact our Mayfair desk for off-market opportunities." />
+        ) : (
+          <StatePanel title="No properties found" text="No properties match the selected criteria. Please adjust your filters or contact our Mayfair desk for off-market opportunities." />
+        )
       ) : viewMode === "grid" ? (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {paginatedProperties.map((property) => (

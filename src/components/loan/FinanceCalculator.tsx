@@ -152,12 +152,12 @@ export function FinanceCalculator() {
             <ResultRow label="Loan required">{formatCurrency(loan)}</ResultRow>
             <ResultRow label="Property value">{formatCurrency(value)}</ResultRow>
             <ResultRow label="Proposed term">{term} months</ResultRow>
-            <ResultRow label="Interest rate">
+            <ResultRow label="Interest rate (annual)">
               {calculation?.eligible && calculation.interestRate !== undefined
-                ? `${calculation.interestRate}%`
+                ? `${calculation.interestRate}% a year`
                 : isCalculating
                   ? "Checking"
-                  : "Not available"}
+                  : "Contact us for indicative terms."}
             </ResultRow>
             {calculation && (
               <>
@@ -181,11 +181,8 @@ export function FinanceCalculator() {
           </dl>
           <div className="min-h-5 border-t border-theme-border pt-3 text-xs text-theme-muted">
             {isCalculating && "Calculating with current lending rules..."}
-            {!isCalculating && calculationError && (
-              <span>Indicative rates are not available online for these figures. Speak with the team for terms.</span>
-            )}
             {!isCalculating && calculation?.reason === "REQUESTED_LOAN_EXCEEDS_MAXIMUM_LTV" && (
-              <span className="text-legacy-red">Requested loan exceeds the configured maximum LTV.</span>
+              <span className="text-legacy-red">Requested loan exceeds the maximum LTV.</span>
             )}
           </div>
         </div>

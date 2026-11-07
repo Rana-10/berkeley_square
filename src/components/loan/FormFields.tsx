@@ -65,7 +65,7 @@ export function Field({
           aria-invalid={Boolean(error)}
         />
       </div>
-      {error ? <span className="text-sm font-normal text-red-400">{error}</span> : null}
+      {error ? <span className="text-sm font-normal text-red-400 [html.light_&]:text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -77,7 +77,8 @@ export function CurrencyField({
   required = false,
   error,
   placeholder = "e.g. 500,000",
-  maxLabel
+  maxLabel,
+  hint
 }: {
   label: string;
   name: Name;
@@ -86,6 +87,7 @@ export function CurrencyField({
   error?: string;
   placeholder?: string;
   maxLabel?: string;
+  hint?: string;
 }) {
   return (
     <label className="grid gap-2 text-sm sm:text-base text-white/90 [html.light_&]:text-[#121316] font-semibold">
@@ -107,12 +109,14 @@ export function CurrencyField({
         <input
           {...register(name)}
           type="text"
+          inputMode="numeric"
           placeholder={placeholder}
           className="focus-ring min-h-12 w-full rounded-xl border border-white/15 bg-black/40 pl-14 pr-4 text-base text-white transition-colors duration-200 placeholder:text-white/40 [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] [html.light_&]:text-[#121316] [html.light_&]:placeholder:text-[#9E9B94]"
           aria-invalid={Boolean(error)}
         />
       </div>
-      {error ? <span className="text-sm font-normal text-red-400">{error}</span> : null}
+      {hint ? <span className="text-sm font-normal text-theme-secondary">{hint}</span> : null}
+      {error ? <span className="text-sm font-normal text-red-400 [html.light_&]:text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -145,7 +149,7 @@ export function TextArea({
         className="focus-ring min-h-28 rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-base text-white transition-colors duration-200 placeholder:text-white/40 [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] [html.light_&]:text-[#121316] [html.light_&]:placeholder:text-[#9E9B94]"
         aria-invalid={Boolean(error)}
       />
-      {error ? <span className="text-sm font-normal text-red-400">{error}</span> : null}
+      {error ? <span className="text-sm font-normal text-red-400 [html.light_&]:text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -187,7 +191,7 @@ export function SelectField({
           );
         })}
       </select>
-      {error ? <span className="text-sm font-normal text-red-400">{error}</span> : null}
+      {error ? <span className="text-sm font-normal text-red-400 [html.light_&]:text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -325,7 +329,7 @@ function YesNoFieldView({
           );
         })}
       </div>
-      {error ? <span className="text-sm text-red-400">{error}</span> : null}
+      {error ? <span className="text-sm text-red-400 [html.light_&]:text-red-700">{error}</span> : null}
     </fieldset>
   );
 }
@@ -366,7 +370,7 @@ export function CheckboxGroup({
           </label>
         ))}
       </div>
-      {error ? <span className="text-sm text-red-400">{error}</span> : null}
+      {error ? <span className="text-sm text-red-400 [html.light_&]:text-red-700">{error}</span> : null}
     </fieldset>
   );
 }

@@ -40,7 +40,7 @@ export default function CookiesPage() {
         {/* Back Link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white [html.light_&]:text-[#666460] [html.light_&]:hover:text-[#181818] transition-colors mb-8"
+          className="inline-flex min-h-[44px] items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white [html.light_&]:text-[#666460] [html.light_&]:hover:text-[#181818] transition-colors mb-8"
         >
           <ArrowLeft size={14} /> Back to Homepage
         </Link>
@@ -167,10 +167,10 @@ export default function CookiesPage() {
               </a>.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4 text-[11px] text-slate-400 [html.light_&]:text-[#666460]">
-              <Link href="/privacy" className="hover:text-white [html.light_&]:hover:text-black underline">
+              <Link href="/privacy" className="inline-block py-3 hover:text-white [html.light_&]:hover:text-black underline">
                 Read Privacy Notice &rarr;
               </Link>
-              <Link href="/contact" className="hover:text-white [html.light_&]:hover:text-black underline">
+              <Link href="/contact" className="inline-block py-3 hover:text-white [html.light_&]:hover:text-black underline">
                 Contact Advisory Desk &rarr;
               </Link>
             </div>

@@ -59,20 +59,20 @@ export function TenDayCompletionTimeline() {
                   onClick={() => setActiveStep(idx)}
                   className={`group relative flex flex-col items-start border-b p-4 text-left transition-colors duration-300 last:col-span-2 sm:last:col-span-1 sm:border-b-0 ${
                     isSelected
-                      ? "border-[#78B6DE] bg-sky-400/[0.08] [html.light_&]:border-[#39749F] [html.light_&]:bg-sky-700/[0.05]"
+                      ? "border-[#78B6DE] bg-sky-400/[0.08] [html.light_&]:border-[#2E6690] [html.light_&]:bg-sky-700/[0.05]"
                       : isPassed
-                      ? "border-white/15 [html.light_&]:border-[#D8D3C8] hover:text-[#78B6DE] [html.light_&]:hover:text-[#39749F]"
-                      : "border-white/10 [html.light_&]:border-[#D8E3EC] hover:text-[#78B6DE] [html.light_&]:hover:text-[#39749F]"
+                      ? "border-white/15 [html.light_&]:border-[#D8D3C8] hover:text-[#78B6DE] [html.light_&]:hover:text-[#2E6690]"
+                      : "border-white/10 [html.light_&]:border-[#D8E3EC] hover:text-[#78B6DE] [html.light_&]:hover:text-[#2E6690]"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#78B6DE] [html.light_&]:text-[#39749F]">
+                    <span className="font-mono text-xs font-bold text-[#78B6DE] [html.light_&]:text-[#2E6690]">
                       0{stage.step}
                     </span>
                     <span
                       className={`h-2 w-2 rounded-full transition-all ${
                         isSelected
-                          ? "bg-[#78B6DE] shadow-[0_0_8px_#78B6DE] [html.light_&]:bg-[#39749F]"
+                          ? "bg-[#78B6DE] shadow-[0_0_8px_#78B6DE] [html.light_&]:bg-[#2E6690]"
                           : isPassed
                           ? "bg-white/40 [html.light_&]:bg-black/30"
                           : "bg-white/15 [html.light_&]:bg-black/10"
@@ -84,7 +84,7 @@ export function TenDayCompletionTimeline() {
                     {stage.title}
                   </p>
 
-                  <span className="mt-1 font-mono text-[10px] text-slate-400 [html.light_&]:text-[#666460] block truncate w-full">
+                  <span className="mt-1 font-mono text-[10px] text-slate-400 [html.light_&]:text-[#666460] block w-full">
                     {stage.timeframe}
                   </span>
                 </button>
@@ -109,11 +109,11 @@ export function TenDayCompletionTimeline() {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 [html.light_&]:border-[#D8E3EC] pb-6">
                     <div className="flex items-center gap-4">
-                  <div className="text-[#78B6DE] [html.light_&]:text-[#39749F]">
+                  <div className="text-[#78B6DE] [html.light_&]:text-[#2E6690]">
                         <Icon size={24} />
                       </div>
                       <div>
-                        <span className="font-mono text-xs text-[#78B6DE] [html.light_&]:text-[#39749F] font-bold uppercase tracking-wider">
+                        <span className="font-mono text-xs text-[#78B6DE] [html.light_&]:text-[#2E6690] font-bold uppercase tracking-wider">
                           Stage 0{currentStage.step} of 0{clientJourney.length}
                         </span>
                         <h3 className="display text-2xl sm:text-3xl md:text-4xl text-white [html.light_&]:text-[#181818] font-bold mt-0.5">
@@ -122,7 +122,7 @@ export function TenDayCompletionTimeline() {
                       </div>
                     </div>
 
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#78B6DE] [html.light_&]:text-[#39749F]">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#78B6DE] [html.light_&]:text-[#2E6690]">
                       {currentStage.timeframe}
                     </span>
                   </div>
@@ -140,7 +140,7 @@ export function TenDayCompletionTimeline() {
                           key={act}
                           className="flex items-start gap-2.5 border-b border-white/15 py-3 pr-4 text-sm text-slate-300 [html.light_&]:border-[#CFC5B8] [html.light_&]:text-[#4A4844] sm:border-b-0 sm:py-4 sm:pl-4 first:sm:pl-0"
                         >
-                      <CheckCircle2 size={14} className="text-[#78B6DE] [html.light_&]:text-[#39749F] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={14} className="text-[#78B6DE] [html.light_&]:text-[#2E6690] shrink-0 mt-0.5" />
                           <span>{act}</span>
                         </div>
                       ))}
@@ -153,7 +153,7 @@ export function TenDayCompletionTimeline() {
                   <button
                     disabled={activeStep === 0}
                     onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
-                    className="py-2 text-xs font-bold uppercase tracking-wider text-slate-400 [html.light_&]:text-[#666460] hover:text-white [html.light_&]:hover:text-black disabled:opacity-30 transition-colors"
+                    className="min-h-[44px] py-2 text-xs font-bold uppercase tracking-wider text-slate-400 [html.light_&]:text-[#666460] hover:text-white [html.light_&]:hover:text-black disabled:opacity-30 transition-colors"
                   >
                     ← Previous Stage
                   </button>
@@ -163,7 +163,7 @@ export function TenDayCompletionTimeline() {
                       <span
                         key={i}
                         className={`h-1.5 rounded-full transition-all ${
-                          activeStep === i ? "w-6 bg-[#78B6DE] [html.light_&]:bg-[#39749F]" : "w-1.5 bg-white/20 [html.light_&]:bg-black/20"
+                          activeStep === i ? "w-6 bg-[#78B6DE] [html.light_&]:bg-[#2E6690]" : "w-1.5 bg-white/20 [html.light_&]:bg-black/20"
                         }`}
                       />
                     ))}
@@ -172,7 +172,7 @@ export function TenDayCompletionTimeline() {
                   <button
                     disabled={activeStep === clientJourney.length - 1}
                     onClick={() => setActiveStep((prev) => Math.min(clientJourney.length - 1, prev + 1))}
-                    className="py-2 text-xs font-bold uppercase tracking-wider text-[#78B6DE] [html.light_&]:text-[#39749F] hover:text-white [html.light_&]:hover:text-black disabled:opacity-30 transition-colors"
+                    className="min-h-[44px] py-2 text-xs font-bold uppercase tracking-wider text-[#78B6DE] [html.light_&]:text-[#2E6690] hover:text-white [html.light_&]:hover:text-black disabled:opacity-30 transition-colors"
                   >
                     Next Stage →
                   </button>

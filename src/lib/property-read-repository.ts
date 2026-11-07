@@ -1,5 +1,3 @@
-import { propertiesStore } from "@/data/properties-store";
-import type { PropertyItem } from "@/data/properties";
 import { getPgPool } from "@/lib/postgres";
 import { propertyMarketAliases, type PropertyMarketOption } from "@/lib/property-markets";
 import { PropertyMediaType, PropertyStatus } from "@/schema/property.enums";
@@ -50,89 +48,6 @@ class PropertyNotFoundError extends Error {
   }
 }
 
-function convertPropertyItemToReadModel(item: PropertyItem, index: number): PropertyReadModel {
-  const numericId = parseInt(item.id.replace(/\D/g, ""), 10) || index + 1;
-  const statusMap: Record<string, PropertyStatus> = {
-    Available: PropertyStatus.AVAILABLE,
-    "Available for Sale": PropertyStatus.AVAILABLE_FOR_SALE,
-    "Available for Rent": PropertyStatus.AVAILABLE_FOR_RENT,
-    Sold: PropertyStatus.SOLD,
-    Rented: PropertyStatus.RENTED,
-    Draft: PropertyStatus.DRAFT,
-  };
-  const status = statusMap[item.status] ?? PropertyStatus.AVAILABLE;
-
-  const images =
-    item.gallery && item.gallery.length > 0
-      ? item.gallery
-      : item.featuredImage
-      ? [item.featuredImage]
-      : [];
-
-  const media: PropertyMediaReadModel[] = images.map((url, i) => ({
-    id: numericId * 100 + i,
-    property_id: numericId,
-    file_url: url,
-    type: PropertyMediaType.IMAGE,
-    display_order: i,
-  }));
-
-  return {
-    id: numericId,
-    title: item.title,
-    price: String(item.price),
-    currency: "GBP",
-    status,
-    property_type: item.category || "Prime Residential",
-    bedrooms: item.specs?.bedrooms ?? 0,
-    bathrooms: item.specs?.bathrooms ?? 0,
-    area: item.specs?.areaSqFt ?? 0,
-    full_description:
-      item.description ||
-      (Array.isArray(item.extendedOverview)
-        ? item.extendedOverview.join("\n")
-        : item.extendedOverview) ||
-      "",
-    amenities: item.amenities || [],
-    created_at: new Date(),
-    location: {
-      id: numericId,
-      property_id: numericId,
-      address_line_1: item.addressLine || item.location || "",
-      city: item.city || "London",
-      state_province: "",
-      postal_code: item.postcode || "",
-      country: "United Kingdom",
-      latitude: null,
-      longitude: null,
-    },
-    media,
-  };
-}
-
-function getFallbackProperties(market: PropertyMarketOption = "All"): PropertyReadModel[] {
-  // Sample listings are for local development only. A live site shows its empty state instead.
-  if (process.env.NODE_ENV === "production") return [];
-
-  const items = propertiesStore.getAll();
-  const models = items.map(convertPropertyItemToReadModel);
-  if (market === "All") return models;
-
-  const marketTerms = propertyMarketAliases[market].map((t) => t.toLowerCase());
-  return models.filter((p) => {
-    const loc = [
-      p.location?.address_line_1,
-      p.location?.city,
-      p.location?.postal_code,
-      p.location?.country,
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase();
-    return marketTerms.some((term) => loc.includes(term));
-  });
-}
-
 export async function findReadableProperties(market: PropertyMarketOption = "All") {
   try {
     const pool = getPgPool();
@@ -170,10 +85,10 @@ export async function findReadableProperties(market: PropertyMarketOption = "All
       }
     }
   } catch (error) {
-    console.warn("Database unavailable for property read; falling back to approved store.", error);
+    console.warn("Database unavailable for property read; returning no listings.", error);
   }
 
-  return getFallbackProperties(market);
+  return [];
 }
 
 export async function findReadablePropertyById(id: number) {
@@ -189,12 +104,7 @@ export async function findReadablePropertyById(id: number) {
       if (hydrated) return hydrated;
     }
   } catch (error) {
-    console.warn("Database unavailable for property read by ID; falling back to approved store.", error);
-  }
-
-  const fallback = getFallbackProperties("All").find((p) => p.id === id);
-  if (fallback) {
-    return fallback;
+    console.warn("Database unavailable for property read by ID.", error);
   }
 
   throw new PropertyNotFoundError();

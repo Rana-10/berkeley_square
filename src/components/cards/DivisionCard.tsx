@@ -6,13 +6,7 @@ import Link from "next/link";
 import { RevealGroup, RevealItem } from "@/components/animations/Reveal";
 import { divisions } from "@/data/company";
 
-function EditorialDivisionCard({
-  division,
-  index
-}: {
-  division: (typeof divisions)[0];
-  index: number;
-}) {
+function EditorialDivisionCard({ division }: { division: (typeof divisions)[0] }) {
   const Icon = division.icon;
 
   return (
@@ -31,26 +25,12 @@ function EditorialDivisionCard({
           className="object-cover opacity-80 saturate-[.9] transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-100 group-hover:saturate-100 [html.light_&]:opacity-95"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d12] via-transparent to-black/20 [html.light_&]:from-white [html.light_&]:via-transparent [html.light_&]:to-transparent" />
-        
-        {/* Monospace Index Overlay */}
-        <div className="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3 py-1 backdrop-blur-md [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-white/80">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-legacy-red">
-            0{index + 1}
-          </span>
-          <span className="h-2 w-px bg-white/20 [html.light_&]:bg-black/20" />
-          <span className="font-mono text-[9px] font-semibold tracking-wider text-white/80 [html.light_&]:text-[#181818]">
-            {division.badge}
-          </span>
-        </div>
       </div>
 
       {/* Editorial Text Content */}
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 [html.light_&]:text-[#666460]">
-              Division 0{index + 1}
-            </span>
+          <div className="mb-3 flex items-center">
             <div className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-colors duration-300 group-hover:border-legacy-red/40 group-hover:bg-legacy-red/10 group-hover:text-legacy-red [html.light_&]:border-[#E4DFD4] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]">
               <Icon size={15} />
             </div>
@@ -81,9 +61,9 @@ function EditorialDivisionCard({
 export function DivisionCards() {
   return (
     <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {divisions.map((division, index) => (
+      {divisions.map((division) => (
         <RevealItem key={division.name}>
-          <EditorialDivisionCard division={division} index={index} />
+          <EditorialDivisionCard division={division} />
         </RevealItem>
       ))}
     </RevealGroup>

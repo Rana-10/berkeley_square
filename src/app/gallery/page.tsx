@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Responsive gallery of premium property and construction imagery."
+  description: "Responsive gallery of premium property and asset & portfolio management imagery."
 };
 
 export default function GalleryPage() {
