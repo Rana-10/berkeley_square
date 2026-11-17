@@ -1,14 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, CalendarCheck, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, ChevronDown, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { BSQLogo } from "@/components/ui/BSQLogo";
 import { useTheme } from "@/components/theme/ThemeContext";
 import { cn } from "@/lib/utils";
+import { propertyJourneys } from "@/data/property-journeys";
+
+const PROPERTY_HREF = "/property";
+
+/** Property stays highlighted on its overview, listings, journeys and individual property pages */
+function isNavActive(pathname: string, href: string) {
+  if (href === PROPERTY_HREF) return pathname === href || pathname.startsWith(`${href}/`);
+  return pathname === href;
+}
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -104,17 +113,20 @@ export function Header() {
             suppressHydrationWarning
           >
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = isNavActive(pathname, item.href);
+              if (item.href === PROPERTY_HREF) {
+                return <DesktopPropertyMenu key={item.href} label={item.label} isActive={isActive} isLight={isLight} pathname={pathname} />;
+              }
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   suppressHydrationWarning
                   className={cn(
-                    "focus-ring relative rounded-full px-2.5 xl:px-3 py-1 text-[11px] xl:text-xs font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
+                    "focus-ring relative rounded-full px-2.5 xl:px-3 py-1 text-xs xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
                     isActive
                       ? isLight ? "text-[#181818]" : "text-white"
-                      : isLight ? "text-[#4A4844] hover:text-[#181818]" : "text-white/70 hover:text-white"
+                      : isLight ? "text-[#232220] hover:text-black" : "text-white/70 hover:text-white"
                   )}
                 >
                   {isActive && (
@@ -151,7 +163,7 @@ export function Header() {
             </ButtonLink>
             <ButtonLink
               href="/loan-application"
-              className="min-h-7.5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shadow-[0_0_12px_rgba(225,18,45,0.35)]"
+              className="min-h-7.5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap"
             >
               GET FUNDED <ArrowUpRight size={11} />
             </ButtonLink>
@@ -214,7 +226,19 @@ export function Header() {
             >
               <div className="grid gap-1">
                 {navItems.map((item) => {
-                  const isActive = pathname === item.href;
+                  const isActive = isNavActive(pathname, item.href);
+                  if (item.href === PROPERTY_HREF) {
+                    return (
+                      <MobilePropertyMenu
+                        key={item.href}
+                        label={item.label}
+                        isActive={isActive}
+                        isLight={isLight}
+                        pathname={pathname}
+                        onNavigate={() => setOpen(false)}
+                      />
+                    );
+                  }
                   return (
                     <Link
                       key={item.href}
@@ -224,7 +248,7 @@ export function Header() {
                         isLight
                           ? isActive
                             ? "bg-legacy-red/10 text-[#181818]"
-                            : "text-[#4A4844] hover:bg-[#ECE7DE]/60 hover:text-[#181818]"
+                            : "text-[#232220] hover:bg-[#ECE7DE]/60 hover:text-black"
                           : isActive
                             ? "bg-legacy-red/20 text-white"
                             : "text-white/80 hover:bg-white/5"
@@ -253,7 +277,7 @@ export function Header() {
                   </ButtonLink>
                   <ButtonLink
                     href="/loan-application"
-                    className="min-h-[44px] w-full justify-center text-[11px] font-bold uppercase shadow-[0_0_12px_rgba(225,18,45,0.35)]"
+                    className="min-h-[44px] w-full justify-center text-[11px] font-bold uppercase"
                     onClick={() => setOpen(false)}
                   >
                     Get Funded <ArrowUpRight size={13} />
@@ -283,5 +307,241 @@ export function Header() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+const activePillClass = (isLight: boolean) =>
+  cn(
+    "absolute inset-0 rounded-full border transition-all",
+    isLight
+      ? "border-legacy-red/30 bg-legacy-red/10 shadow-[0_0_6px_rgba(225,18,45,0.1)]"
+      : "border-legacy-red/40 bg-legacy-red/20 shadow-[0_0_10px_rgba(225,18,45,0.25)]"
+  );
+
+/**
+ * Desktop Property item: the word links to the overview, and the menu of journeys opens on hover,
+ * on keyboard focus of the arrow, or by tapping the arrow on touch screens.
+ */
+function DesktopPropertyMenu({ label, isActive, isLight, pathname }: { label: string; isActive: boolean; isLight: boolean; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  // True while the menu is open only because the mouse is over it
+  const openedByHover = useRef(false);
+  const menuId = useId();
+
+  // A new page closes the menu
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) openedByHover.current = false;
+  }, [open]);
+
+  // Tapping or clicking anywhere else closes it; Escape closes it and returns focus to the arrow
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  // Hover only applies to a mouse; a short delay lets the pointer cross the gap into the menu
+  const openOnHover = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    window.clearTimeout(closeTimer.current);
+    if (!open) openedByHover.current = true;
+    setOpen(true);
+  };
+  const closeOnLeave = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    closeTimer.current = window.setTimeout(() => {
+      openedByHover.current = false;
+      setOpen(false);
+    }, 150);
+  };
+
+  // A mouse click on the arrow keeps a hover-opened menu open instead of closing it straight away
+  const toggleMenu = () => {
+    if (openedByHover.current) {
+      openedByHover.current = false;
+      setOpen(true);
+      return;
+    }
+    setOpen((value) => !value);
+  };
+
+  return (
+    <div
+      ref={wrapperRef}
+      className="relative flex items-center rounded-full"
+      onPointerEnter={openOnHover}
+      onPointerLeave={closeOnLeave}
+      onBlur={(event) => {
+        if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      {isActive && <motion.span layoutId="activeNavPill" className={activePillClass(isLight)} transition={{ type: "spring", stiffness: 350, damping: 30 }} />}
+      <Link
+        href={PROPERTY_HREF}
+        className={cn(
+          "focus-ring relative z-10 flex items-center gap-1 rounded-full py-1 pl-2.5 pr-1 xl:pl-3 text-xs xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
+          isActive
+            ? isLight ? "text-[#181818]" : "text-white"
+            : isLight ? "text-[#232220] hover:text-black" : "text-white/70 hover:text-white"
+        )}
+      >
+        <span>{label}</span>
+      </Link>
+      <button
+        ref={toggleRef}
+        type="button"
+        aria-label={`${open ? "Hide" : "Show"} ${label.toLowerCase()} options`}
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={toggleMenu}
+        className={cn(
+          "focus-ring relative z-10 -ml-0.5 mr-1 grid h-6 w-6 place-items-center rounded-full transition-colors",
+          isLight ? "text-[#232220] hover:text-black" : "text-white/70 hover:text-white"
+        )}
+      >
+        <ChevronDown size={13} className={cn("transition-transform duration-200", open && "rotate-180")} />
+      </button>
+
+      {/* pt bridges the gap below the bar so the menu stays open while the pointer moves into it */}
+      <div className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id={menuId}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+          >
+            <ul
+              className={cn(
+                "w-60 overflow-hidden rounded-xl border py-1 shadow-[0_18px_40px_rgba(24,24,24,0.14)]",
+                isLight ? "border-[#E4DFD4] bg-[#FAF8F5]" : "border-white/15 bg-black/95"
+              )}
+            >
+              {propertyJourneys.map((journey) => {
+                const current = pathname === journey.href;
+                return (
+                  <li key={journey.href} className={cn("border-b last:border-b-0", isLight ? "border-[#ECE7DE]" : "border-white/10")}>
+                    <Link
+                      href={journey.href}
+                      aria-current={current ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "focus-ring block px-4 py-2.5 transition-colors",
+                        isLight ? "hover:bg-[#ECE7DE]/70" : "hover:bg-white/5",
+                        current && (isLight ? "bg-legacy-red/[0.07]" : "bg-legacy-red/20")
+                      )}
+                    >
+                      <span className={cn("block text-sm font-semibold", isLight ? "text-[#181818]" : "text-white")}>{journey.label}</span>
+                      <span className={cn("mt-0.5 block text-xs", isLight ? "text-[#666460]" : "text-white/60")}>{journey.menuDescription}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+/** Mobile Property row: the word links to the overview, the arrow expands the five journeys in place. */
+function MobilePropertyMenu({
+  label,
+  isActive,
+  isLight,
+  pathname,
+  onNavigate
+}: {
+  label: string;
+  isActive: boolean;
+  isLight: boolean;
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  // Starts open when the visitor is already somewhere in Property
+  const [expanded, setExpanded] = useState(isActive);
+  const listId = useId();
+
+  return (
+    <div>
+      <div
+        className={cn(
+          "flex items-center rounded-xl transition-colors",
+          isLight ? (isActive ? "bg-legacy-red/10" : "") : isActive ? "bg-legacy-red/20" : ""
+        )}
+      >
+        <Link
+          href={PROPERTY_HREF}
+          onClick={onNavigate}
+          className={cn(
+            "focus-ring flex min-h-[44px] flex-1 items-center rounded-xl px-3.5 py-2.5 text-sm font-semibold tracking-wide transition-colors",
+            isLight ? (isActive ? "text-[#181818]" : "text-[#232220] hover:text-black") : isActive ? "text-white" : "text-white/80"
+          )}
+        >
+          {label}
+        </Link>
+        <button
+          type="button"
+          aria-label={`${expanded ? "Hide" : "Show"} ${label.toLowerCase()} options`}
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={() => setExpanded((value) => !value)}
+          className={cn("focus-ring grid h-[44px] w-[44px] shrink-0 place-items-center rounded-xl", isLight ? "text-[#232220]" : "text-white/80")}
+        >
+          <ChevronDown size={18} className={cn("transition-transform duration-200", expanded && "rotate-180")} />
+        </button>
+      </div>
+
+      {expanded && (
+        <ul id={listId} className={cn("mb-1 ml-3.5 border-l pl-2", isLight ? "border-[#E4DFD4]" : "border-white/10")}>
+          {propertyJourneys.map((journey) => {
+            const current = pathname === journey.href;
+            return (
+              <li key={journey.href}>
+                <Link
+                  href={journey.href}
+                  aria-current={current ? "page" : undefined}
+                  onClick={onNavigate}
+                  className={cn(
+                    "focus-ring flex min-h-[44px] items-center rounded-lg px-3 text-sm transition-colors",
+                    isLight
+                      ? current ? "font-semibold text-[#181818] bg-legacy-red/[0.07]" : "text-[#232220] hover:bg-[#ECE7DE]/60 hover:text-black"
+                      : current ? "font-semibold text-white bg-legacy-red/20" : "text-white/75 hover:bg-white/5"
+                  )}
+                >
+                  {journey.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }

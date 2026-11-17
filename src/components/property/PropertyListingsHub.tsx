@@ -29,7 +29,25 @@ const fallbackImage =
 
 type SortMode = "created-desc" | "price-desc" | "price-asc" | "area-desc";
 
-export function PropertyListingsHub() {
+type PropertyListingsHubProps = {
+  /** Limits the list to one journey, e.g. properties for sale; every public listing when omitted */
+  statuses?: PropertyStatus[];
+  /** No heading or description, for pages whose own title already introduces the list */
+  hideIntro?: boolean;
+  heading?: string;
+  description?: string;
+  emptyTitle?: string;
+  emptyText?: string;
+};
+
+export function PropertyListingsHub({
+  statuses,
+  hideIntro = false,
+  heading = "Available Properties",
+  description = "Browse live property records, compare core specifications, and apply directly from each listing.",
+  emptyTitle = "New listings coming soon",
+  emptyText = "Please contact our Mayfair desk for off-market opportunities.",
+}: PropertyListingsHubProps = {}) {
   const listingsContainerRef = useRef<HTMLDivElement | null>(null);
   const [properties, setProperties] = useState<PropertyViewModel[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,11 +62,15 @@ export function PropertyListingsHub() {
     let active = true;
 
     setLoading(true);
+    // Everything is loaded once and the market is filtered in the browser, so choosing a market with
+    // no matches keeps the market buttons on screen and "All markets" can bring the list back
     propertyService
-      .getProperties(selectedMarket)
+      .getProperties()
       .then((items) => {
         if (!active) return;
-        setProperties(items.map(mapPropertyToViewModel));
+        const mapped = items.map(mapPropertyToViewModel);
+        // Only this journey's listings count, so its filters and empty state reflect what it can show
+        setProperties(statuses ? mapped.filter((item) => statuses.includes(item.status)) : mapped);
         setError(null);
       })
       .catch((loadError: unknown) => {
@@ -62,7 +84,9 @@ export function PropertyListingsHub() {
     return () => {
       active = false;
     };
-  }, [selectedMarket]);
+    // statuses comes from static page data, so it is stable for the life of the page
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -71,6 +95,7 @@ export function PropertyListingsHub() {
   const filteredProperties = useMemo(() => {
     const filtered = filterPropertyViewModels(properties, {
       market: selectedMarket,
+      statuses,
     });
 
     return filtered.sort((left, right) => {
@@ -79,7 +104,7 @@ export function PropertyListingsHub() {
       if (sortBy === "area-desc") return right.area - left.area;
       return new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime();
     });
-  }, [properties, selectedMarket, sortBy]);
+  }, [properties, selectedMarket, sortBy, statuses]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProperties.length / itemsPerPage));
   const paginatedProperties = useMemo(() => {
@@ -105,12 +130,12 @@ export function PropertyListingsHub() {
 
   return (
     <div ref={listingsContainerRef} className="select-none font-sans">
-      <div className="flex flex-col justify-between gap-6 border-b border-white/10 [html.light_&]:border-black/10 pb-8 lg:flex-row lg:items-end">
-        <div>
+      <div className={cn("flex flex-col justify-between gap-6 border-b border-white/10 [html.light_&]:border-black/10 pb-8 lg:flex-row lg:items-end", hideIntro && properties.length === 0 && "hidden")}>
+        <div className={hideIntro ? "hidden" : undefined}>
           <p className="eyebrow mb-2">Property Portfolio</p>
-          <h2 className="display text-4xl text-white [html.light_&]:text-[#121316] md:text-6xl">Available Properties</h2>
+          <h2 className="display text-4xl text-white [html.light_&]:text-[#121316] md:text-6xl">{heading}</h2>
           <p className="mt-4 max-w-2xl text-base text-slate-300 [html.light_&]:text-[#555d6b]">
-            Browse live property records, compare core specifications, and apply directly from each listing.
+            {description}
           </p>
         </div>
 
@@ -171,7 +196,7 @@ export function PropertyListingsHub() {
         <StatePanel title="Unable to load properties" text={error} />
       ) : paginatedProperties.length === 0 ? (
         properties.length === 0 ? (
-          <StatePanel title="New listings coming soon" text="Please contact our Mayfair desk for off-market opportunities." />
+          <StatePanel title={emptyTitle} text={emptyText} />
         ) : (
           <StatePanel title="No properties found" text="No properties match the selected criteria. Please adjust your filters or contact our Mayfair desk for off-market opportunities." />
         )
@@ -340,7 +365,7 @@ function IconButton({
       onClick={onClick}
       className={cn(
         "grid h-9 w-9 place-items-center rounded-lg transition-all",
-        active ? "bg-legacy-red text-white" : "text-slate-400 hover:text-white [html.light_&]:text-slate-600 [html.light_&]:hover:text-slate-950",
+        active ? "bg-button text-white" : "text-slate-400 hover:text-white [html.light_&]:text-slate-600 [html.light_&]:hover:text-slate-950",
       )}
       aria-label={label}
       title={label}
@@ -358,7 +383,7 @@ function FilterChip({ active, children, onClick }: { active: boolean; children: 
       className={cn(
         "rounded-full border px-3 py-1.5 text-xs font-semibold transition",
         active
-          ? "border-legacy-red bg-legacy-red/20 text-white [html.light_&]:bg-legacy-red [html.light_&]:text-white"
+          ? "border-button bg-button text-white"
           : "border-white/10 bg-white/[0.03] text-slate-300 hover:text-white [html.light_&]:border-black/10 [html.light_&]:bg-black/[0.03] [html.light_&]:text-[#555d6b] [html.light_&]:hover:text-slate-900",
       )}
     >
@@ -374,7 +399,7 @@ function CardLink({ children, href, primary = false }: { children: ReactNode; hr
       className={cn(
         "rounded-xl py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition",
         primary
-          ? "bg-legacy-red hover:bg-legacy-deepRed text-white"
+          ? "bg-button hover:bg-button-hover text-white"
           : "border border-white/15 bg-white/5 hover:border-legacy-red [html.light_&]:border-black/15 [html.light_&]:bg-black/[0.03] [html.light_&]:text-[#121316]",
       )}
     >
@@ -430,7 +455,7 @@ function Pagination({
             className={cn(
               "grid h-9 w-9 place-items-center rounded-xl text-xs font-bold",
               currentPage === page
-                ? "bg-legacy-red text-white"
+                ? "bg-button text-white"
                 : "border border-white/10 bg-white/5 text-slate-400 hover:text-white [html.light_&]:border-black/10 [html.light_&]:bg-black/[0.03] [html.light_&]:text-[#555d6b]",
             )}
           >

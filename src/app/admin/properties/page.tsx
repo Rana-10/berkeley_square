@@ -11,7 +11,7 @@ const blankForm = {
   title: "",
   price: "",
   currency: "GBP" as (typeof propertyCurrencies)[number],
-  status: PropertyStatus.AVAILABLE,
+  status: PropertyStatus.AVAILABLE_FOR_SALE,
   property_type: "Residential",
   bedrooms: "0",
   bathrooms: "0",
@@ -193,7 +193,7 @@ export default function AdminPropertiesPage() {
           />
           <Select
             label="Listing status"
-            help="Available appears as active. Draft is hidden from public listing results."
+            help="Available for Sale appears under Property > Buying; Available for Rent appears under Property > Renting. Available, Sold and Rented appear in All properties only. Draft is hidden from the public site."
             value={form.status}
             onChange={(value) => updateField("status", value)}
             options={Object.values(PropertyStatus)}

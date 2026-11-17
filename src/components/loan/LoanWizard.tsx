@@ -149,7 +149,7 @@ export function LoanWizard() {
 
         <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10 [html.light_&]:bg-black/10">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-legacy-deepRed to-legacy-red"
+            className="h-full rounded-full bg-button"
             animate={{ width: `${progress}%` }}
             transition={{ type: "spring", stiffness: 120, damping: 22 }}
           />
@@ -217,7 +217,7 @@ export function LoanWizard() {
                           className={cn(
                             "rounded-xl border px-4 py-3 text-left text-sm font-semibold transition",
                             isSelected
-                              ? "border-legacy-red bg-legacy-red text-white shadow-[0_0_16px_rgba(225,18,45,0.35)]"
+                              ? "border-button bg-button text-white"
                               : "border-legacy-border bg-black/50 text-white/70 hover:border-white/20 hover:text-white [html.light_&]:bg-white [html.light_&]:border-[#E4DFD4] [html.light_&]:text-[#2A2927] [html.light_&]:hover:bg-black/[0.04]"
                           )}
                         >

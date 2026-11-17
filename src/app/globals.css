@@ -12,6 +12,8 @@ html.light {
   --accent-red-deep: #70000d;
   --accent-red-bright: #ff2b4e;
   --accent-red-glow: rgba(225, 18, 45, 0.22);
+  --button-bg: #8b2e3a;
+  --button-bg-hover: #73242f;
 
   /* Backgrounds */
   --bg-page: #F7F5F2;
@@ -66,6 +68,8 @@ html.dark {
   --accent-red-deep: #70000d;
   --accent-red-bright: #ff2b4e;
   --accent-red-glow: rgba(225, 18, 45, 0.22);
+  --button-bg: #8b2e3a;
+  --button-bg-hover: #73242f;
 
   /* Backgrounds */
   --bg-page: #080808;

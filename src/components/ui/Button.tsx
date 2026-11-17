@@ -12,7 +12,7 @@ type ButtonProps = ComponentPropsWithoutRef<"button"> & {
 
 const styles = {
   primary:
-    "relative overflow-hidden rounded-full border border-red-500/40 bg-gradient-to-r from-legacy-deepRed via-legacy-red to-[#ff2b4e] text-white shadow-[0_0_25px_rgba(225,18,45,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] hover:shadow-[0_0_35px_rgba(225,18,45,0.55)] hover:border-red-400/70 active:scale-[0.98]",
+    "relative overflow-hidden rounded-full border border-button bg-button text-white shadow-[0_1px_2px_rgba(24,24,24,0.08)] hover:border-button-hover hover:bg-button-hover active:scale-[0.98]",
   secondary:
     "relative overflow-hidden rounded-full border border-white/15 bg-gradient-to-b from-white/[0.08] to-white/[0.02] text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur-xl hover:border-white/35 hover:bg-white/[0.12] hover:text-white active:scale-[0.98]",
   silver:

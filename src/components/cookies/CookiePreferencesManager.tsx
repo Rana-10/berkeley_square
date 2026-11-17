@@ -111,7 +111,7 @@ export function CookiePreferencesManager() {
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all active:scale-[0.98] ${
             status === "all"
               ? "bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.35)] ring-2 ring-emerald-400/50"
-              : "bg-gradient-to-r from-legacy-deepRed to-legacy-red text-white shadow-[0_0_15px_rgba(225,18,45,0.35)] hover:brightness-110"
+              : "bg-button text-white hover:bg-button-hover"
           }`}
         >
           <Check size={14} />

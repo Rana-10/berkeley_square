@@ -9,7 +9,7 @@ import { appointmentService, type Appointment, type AppointmentResult } from "@/
 import { appointmentSchema } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 
-const serviceOptions = [
+export const serviceOptions = [
   "Finance",
   "Property",
   "Asset & Portfolio Management",
@@ -33,14 +33,14 @@ function Field({ label, name, register, type = "text", error }: { label: string;
   );
 }
 
-export function AppointmentForm() {
+export function AppointmentForm({ defaultService = "" }: { defaultService?: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AppointmentResult | null>(null);
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm<Appointment>({
     resolver: zodResolver(appointmentSchema),
-    defaultValues: { name: "", email: "", phone: "", service: "" }
+    defaultValues: { name: "", email: "", phone: "", service: serviceOptions.includes(defaultService) ? defaultService : "" }
   });
 
   async function onSubmit(values: Appointment) {

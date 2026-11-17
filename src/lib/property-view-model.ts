@@ -25,6 +25,8 @@ export type PropertyViewModel = {
 
 export type PropertyFilters = {
   market: PropertyMarketOption;
+  /** Only these listing statuses, e.g. for sale or to rent; all public statuses when omitted */
+  statuses?: PropertyStatus[];
 };
 
 const currencyLocales: Record<string, string> = {
@@ -87,6 +89,7 @@ export function filterPropertyViewModels(
 
   return properties.filter((property) => {
     if (property.status === "Draft") return false;
+    if (filters.statuses && !filters.statuses.includes(property.status)) return false;
     if (filters.market === "All") return true;
 
     const locationText = [

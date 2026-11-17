@@ -83,7 +83,8 @@ export function AdvisoryChatbot() {
   const onFormPage =
     pathname === "/loan-application" ||
     pathname === "/appointment" ||
-    (pathname.startsWith("/property/") && pathname !== "/property/listings");
+    pathname === "/property/apply" ||
+    /^\/property\/\d+$/.test(pathname);
 
   const initialMessage: Message = {
     id: "welcome",
@@ -279,7 +280,7 @@ export function AdvisoryChatbot() {
           className={cn(onFormPage && "[@media(max-width:1139px)]:hidden", "select-none focus-ring group relative flex items-center gap-2 sm:gap-2.5 rounded-full border border-white/20 [html.light_&]:border-[#D8D3C8] bg-black/85 [html.light_&]:bg-white p-1.5 sm:px-3 sm:py-2 text-white [html.light_&]:text-[#181818] shadow-[0_4px_14px_rgba(0,0,0,0.12)] transition-colors duration-200 hover:border-legacy-red/60")}
           aria-label="Open Client Assistant Chatbot"
         >
-          <div className="grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full bg-legacy-red text-white shrink-0">
+          <div className="grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full bg-button text-white shrink-0">
             <MessageSquare size={14} className="sm:hidden" />
             <MessageSquare size={16} className="hidden sm:block" />
           </div>
@@ -370,7 +371,7 @@ export function AdvisoryChatbot() {
                         "max-w-[88%] sm:max-w-[85%] rounded-2xl p-3 sm:p-3.5 leading-relaxed",
                         isBot
                           ? "border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.05] [html.light_&]:bg-white text-slate-200 [html.light_&]:text-[#222222] rounded-tl-sm shadow-md"
-                          : "bg-gradient-to-r from-legacy-deepRed to-legacy-red text-white font-medium rounded-tr-sm shadow-[0_0_15px_rgba(225,18,45,0.3)]"
+                          : "bg-button text-white font-medium rounded-tr-sm"
                       )}
                     >
                       <p>{msg.text}</p>
@@ -458,7 +459,7 @@ export function AdvisoryChatbot() {
                   type="submit"
                   disabled={!inputValue.trim()}
                   aria-label="Send message"
-                  className="grid h-[44px] w-[44px] place-items-center rounded-xl bg-legacy-red text-white transition-opacity hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed shadow-[0_0_12px_rgba(225,18,45,0.4)] shrink-0"
+                  className="grid h-[44px] w-[44px] place-items-center rounded-xl bg-button text-white transition-colors hover:bg-button-hover disabled:opacity-30 disabled:cursor-not-allowed shrink-0"
                 >
                   <Send size={13} />
                 </button>

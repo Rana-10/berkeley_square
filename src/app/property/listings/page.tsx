@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Building2, Sparkles } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { PropertyJourneyNav } from "@/components/property/PropertyJourneyNav";
 import { PropertyListingsHub } from "@/components/property/PropertyListingsHub";
 
 export const metadata: Metadata = {
@@ -21,6 +22,8 @@ export default function PropertyListingsPage() {
             <ArrowLeft size={14} /> Back to Property Overview
           </Link>
         </div>
+
+        <PropertyJourneyNav className="mb-12" />
 
         {/* Listings Hub */}
         <PropertyListingsHub />

@@ -59,7 +59,7 @@ export function FundingCompletionsSection() {
                 onClick={() => setActiveCategory(cat)}
                 className={`focus-ring rounded-full px-4 py-2 text-xs sm:text-sm font-semibold tracking-wide transition-all ${
                   activeCategory === cat
-                    ? "border border-legacy-red/40 bg-legacy-red text-white shadow-[0_0_15px_rgba(225,18,45,0.4)]"
+                    ? "border border-button bg-button text-white"
                     : "text-slate-400 [html.light_&]:text-[#555d6b] hover:text-white [html.light_&]:hover:text-[#121316] [html.light_&]:hover:bg-white/80"
                 }`}
               >

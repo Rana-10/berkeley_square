@@ -85,7 +85,7 @@ export function PropertyApplicationForm({ propertyId }: { propertyId: number }) 
       <button
         type="submit"
         disabled={formState === "submitting"}
-        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-legacy-red px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-legacy-deepRed disabled:opacity-60"
+        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-button px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-button-hover disabled:opacity-60"
       >
         <Send size={15} />
         {formState === "submitting" ? "Submitting" : "Submit application"}

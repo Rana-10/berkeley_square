@@ -61,3 +61,25 @@ test("keeps draft property listings hidden from the public portfolio", () => {
     ["London"],
   );
 });
+
+test("limits listings to one journey's statuses, such as for sale or to rent", () => {
+  const properties = [
+    property({ city: "Sale", country: "United Kingdom", status: PropertyStatus.AVAILABLE_FOR_SALE }),
+    property({ city: "Rent", country: "United Kingdom", status: PropertyStatus.AVAILABLE_FOR_RENT }),
+    property({ city: "Sold", country: "United Kingdom", status: PropertyStatus.SOLD }),
+    property({ city: "Hidden", country: "United Kingdom", status: PropertyStatus.DRAFT }),
+  ];
+
+  assert.deepEqual(
+    filterPropertyViewModels(properties, { market: "All", statuses: [PropertyStatus.AVAILABLE_FOR_SALE] }).map((item) => item.city),
+    ["Sale"],
+  );
+  assert.deepEqual(
+    filterPropertyViewModels(properties, { market: "All", statuses: [PropertyStatus.AVAILABLE_FOR_RENT] }).map((item) => item.city),
+    ["Rent"],
+  );
+  assert.deepEqual(
+    filterPropertyViewModels(properties, { market: "All" }).map((item) => item.city),
+    ["Sale", "Rent", "Sold"],
+  );
+});

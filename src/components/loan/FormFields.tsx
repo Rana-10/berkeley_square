@@ -306,7 +306,7 @@ function YesNoFieldView({
               className={cn(
                 "group relative flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-xl border px-4 text-sm font-semibold capitalize transition-all duration-200 select-none",
                 isSelected
-                  ? "border-legacy-red bg-legacy-red text-white shadow-[0_0_16px_rgba(225,18,45,0.4)]"
+                  ? "border-button bg-button text-white"
                   : "border-legacy-border bg-black/40 text-white/70 hover:border-white/20 hover:bg-white/[0.04] hover:text-white [html.light_&]:bg-[#FAF8F5] [html.light_&]:border-[#E4DFD4] [html.light_&]:text-[#2A2927] [html.light_&]:hover:bg-black/[0.04]",
                 "focus:outline-none focus:ring-2 focus:ring-legacy-red"
               )}

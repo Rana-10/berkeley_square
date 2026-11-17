@@ -6,6 +6,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Softer burgundy used for every filled button, instead of the bright brand red
+        button: {
+          DEFAULT: "var(--button-bg)",
+          hover: "var(--button-bg-hover)"
+        },
         theme: {
           page: "var(--bg-page)",
           "page-alt": "var(--bg-page-alt)",

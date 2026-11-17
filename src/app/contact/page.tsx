@@ -175,7 +175,7 @@ export default function ContactPage() {
                   href={company.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-legacy-red px-3.5 py-2 text-xs font-bold text-white shadow-[0_0_15px_rgba(225,18,45,0.4)] transition-transform hover:scale-105"
+                  className="focus-ring inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-button px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-button-hover"
                 >
                   <span>View on Maps</span>
                   <ArrowUpRight size={13} />

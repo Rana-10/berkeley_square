@@ -90,7 +90,7 @@ export function CookieConsentBanner() {
               <button
                 type="button"
                 onClick={handleAccept}
-                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-full bg-gradient-to-r from-legacy-deepRed to-legacy-red px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(225,18,45,0.4)] transition-all hover:scale-105 active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-full bg-button px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-button-hover active:scale-[0.98] whitespace-nowrap"
               >
                 Accept All
               </button>

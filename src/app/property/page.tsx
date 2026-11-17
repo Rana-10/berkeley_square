@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PropertyJourneyNav } from "@/components/property/PropertyJourneyNav";
 import { PropertyListingsHub } from "@/components/property/PropertyListingsHub";
 import { DashList, EditorialRow } from "@/components/ui/Editorial";
 import { ShimmerCard } from "@/components/ui/ShimmerCard";
@@ -24,6 +25,8 @@ export default function PropertyPage() {
   return (
     <main className="pt-32 sm:pt-40 min-h-screen [html.light_&]:bg-[#F7F5F2]">
       <section className="container pb-24">
+        <PropertyJourneyNav className="mb-12 lg:mb-16" />
+
         <header className="max-w-4xl">
           <p className="eyebrow mb-5">Property Services</p>
           <h1 className="display text-4xl leading-[1.1] text-theme-primary sm:text-5xl lg:text-6xl">Property Transactions</h1>
