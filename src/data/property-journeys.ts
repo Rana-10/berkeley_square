@@ -80,7 +80,7 @@ export const propertyJourneys: PropertyJourney[] = [
       "Browse properties currently available to buy. If you cannot see the right property, tell us what you are looking for and we will search on your behalf.",
     metaTitle: "Properties for Sale",
     metaDescription: "Browse properties for sale through Berkeley Square Capital.",
-    statuses: [PropertyStatus.AVAILABLE_FOR_SALE],
+    statuses: [PropertyStatus.AVAILABLE, PropertyStatus.AVAILABLE_FOR_SALE],
     emptyTitle: "New properties for sale coming soon",
     emptyText: "Tell us what you are looking for and our team will be in touch with suitable opportunities, including off-market properties.",
     closing: {
