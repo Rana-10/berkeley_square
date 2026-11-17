@@ -22,39 +22,12 @@ import { PropertyMediaType, PropertyStatus } from "@/schema/property.enums";
 
 const propertyCurrencies = ["GBP", "EUR", "USD"] as const;
 
-const lettingServiceOptions = [
-  "None (Standard Sale)",
-  "Full Letting & Management",
-  "Tenant Sourcing Only",
-  "Rent Collection & Advisory",
-] as const;
-
-const tenancyTypeOptions = [
-  "Standard Long Let (12+ Months)",
-  "Short Let / Corporate Tenancy",
-  "Flexible / Multi-Tenant",
-] as const;
-
-const mortgageOptionValues = [
-  "Not Applicable / Cash Only",
-  "Mortgage Eligible (Up to 75% LTV)",
-  "Buy-to-Let Mortgage Available",
-  "Commercial / Mixed-Use Mortgage",
-  "Bridging & Fast Acquisition Available",
-  "Super-Prime Bespoke Facility",
-] as const;
-
 const blankForm = {
   title: "",
   price: "",
   currency: "GBP" as (typeof propertyCurrencies)[number],
   status: PropertyStatus.AVAILABLE_FOR_SALE,
   property_type: "Residential",
-  letting_service: "None (Standard Sale)",
-  tenancy_type: "Standard Long Let (12+ Months)",
-  mortgage_option: "Mortgage Eligible (Up to 75% LTV)",
-  indicative_ltv: "Up to 75% LTV",
-  indicative_rate: "from 0.55% pm",
   bedrooms: "0",
   bathrooms: "0",
   area: "0",
@@ -101,51 +74,17 @@ export default function AdminPropertiesPage() {
   function editProperty(property: PropertyResponse) {
     setEditingId(property.id);
 
-    // Extract structured letting and mortgage tags from amenities if present
-    let lettingService = "None (Standard Sale)";
-    let tenancyType = "Standard Long Let (12+ Months)";
-    let mortgageOption = "Mortgage Eligible (Up to 75% LTV)";
-    let indicativeLtv = "Up to 75% LTV";
-    let indicativeRate = "from 0.55% pm";
-
-    const standardAmenities: string[] = [];
-
-    (property.amenities || []).forEach((amenity) => {
-      if (amenity.startsWith("Letting: ")) {
-        lettingService = amenity.replace("Letting: ", "").trim();
-      } else if (amenity.startsWith("Tenancy: ")) {
-        tenancyType = amenity.replace("Tenancy: ", "").trim();
-      } else if (amenity.startsWith("Mortgage: ")) {
-        mortgageOption = amenity.replace("Mortgage: ", "").trim();
-      } else if (amenity.startsWith("LTV: ")) {
-        indicativeLtv = amenity.replace("LTV: ", "").trim();
-      } else if (amenity.startsWith("Rate: ")) {
-        indicativeRate = amenity.replace("Rate: ", "").trim();
-      } else {
-        standardAmenities.push(amenity);
-      }
-    });
-
-    if (property.status === PropertyStatus.AVAILABLE_FOR_RENT && lettingService === "None (Standard Sale)") {
-      lettingService = "Full Letting & Management";
-    }
-
     setForm({
       title: property.title,
       price: property.price,
       currency: property.currency ?? "GBP",
       status: property.status,
       property_type: property.property_type,
-      letting_service: lettingService,
-      tenancy_type: tenancyType,
-      mortgage_option: mortgageOption,
-      indicative_ltv: indicativeLtv,
-      indicative_rate: indicativeRate,
       bedrooms: String(property.bedrooms),
       bathrooms: String(property.bathrooms),
       area: String(property.area),
       full_description: property.full_description,
-      amenities: standardAmenities.join("\n"),
+      amenities: (property.amenities || []).join("\n"),
       address_line_1: property.location?.address_line_1 ?? "",
       city: property.location?.city ?? "",
       state_province: property.location?.state_province ?? "",
@@ -173,28 +112,10 @@ export default function AdminPropertiesPage() {
         })),
     ].filter((media) => media.file_url);
 
-    // Combine standard amenities with structured letting & mortgage options
     const parsedAmenities = form.amenities
       .split("\n")
       .map((item) => item.trim())
       .filter(Boolean);
-
-    if (form.letting_service && form.letting_service !== "None (Standard Sale)") {
-      parsedAmenities.push(`Letting: ${form.letting_service}`);
-      if (form.tenancy_type) {
-        parsedAmenities.push(`Tenancy: ${form.tenancy_type}`);
-      }
-    }
-
-    if (form.mortgage_option && form.mortgage_option !== "Not Applicable / Cash Only") {
-      parsedAmenities.push(`Mortgage: ${form.mortgage_option}`);
-      if (form.indicative_ltv) {
-        parsedAmenities.push(`LTV: ${form.indicative_ltv}`);
-      }
-      if (form.indicative_rate) {
-        parsedAmenities.push(`Rate: ${form.indicative_rate}`);
-      }
-    }
 
     const payload = {
       title: form.title,
@@ -278,18 +199,14 @@ export default function AdminPropertiesPage() {
   // Helper flags for properties
   function isLettingProperty(p: PropertyResponse) {
     return (
+      p.status === PropertyStatus.LETTING ||
       p.status === PropertyStatus.AVAILABLE_FOR_RENT ||
-      p.status === PropertyStatus.RENTED ||
-      p.amenities?.some((a) => a.toLowerCase().includes("letting") || a.toLowerCase().includes("tenancy"))
+      p.status === PropertyStatus.RENTED
     );
   }
 
   function isMortgageProperty(p: PropertyResponse) {
-    return (
-      p.amenities?.some((a) => a.toLowerCase().includes("mortgage") || a.toLowerCase().includes("ltv")) ||
-      p.status === PropertyStatus.AVAILABLE_FOR_SALE ||
-      p.status === PropertyStatus.AVAILABLE
-    );
+    return p.status === PropertyStatus.MORTGAGES;
   }
 
   const filteredProperties = useMemo(() => {
@@ -457,7 +374,7 @@ export default function AdminPropertiesPage() {
           />
           <Select
             label="Listing status"
-            help="Available for Sale powers Property > Buying; Available for Rent powers Property > Renting & Letting. Available, Sold and Rented appear in All Properties. Draft is hidden."
+            help="Select property desk or status: Available for Sale, Letting, Mortgages, Available for Rent, Sold, Rented, or Draft."
             value={form.status}
             onChange={(value) => updateField("status", value)}
             options={Object.values(PropertyStatus)}
@@ -495,58 +412,7 @@ export default function AdminPropertiesPage() {
           />
         </FormSection>
 
-        {/* 2. Letting & Tenancy Options (Requested by User) */}
-        <FormSection
-          title="Letting & Tenancy Options"
-          description="Configure letting management services, tenancy duration, and landlord options."
-          icon={<Key size={18} />}
-        >
-          <Select
-            label="Letting service option"
-            help="Choose the letting package associated with this listing."
-            value={form.letting_service}
-            onChange={(value) => updateField("letting_service", value)}
-            options={[...lettingServiceOptions]}
-          />
-          <Select
-            label="Tenancy duration type"
-            help="Specify tenancy terms available for prospective tenants."
-            value={form.tenancy_type}
-            onChange={(value) => updateField("tenancy_type", value)}
-            options={[...tenancyTypeOptions]}
-          />
-        </FormSection>
-
-        {/* 3. Mortgages & Financing Options (Requested by User) */}
-        <FormSection
-          title="Mortgages & Financing Options"
-          description="Configure mortgage eligibility, indicative loan-to-value, and debt structuring options."
-          icon={<Percent size={18} />}
-        >
-          <Select
-            label="Mortgage option"
-            help="Indicate mortgage eligibility or financing structure for this property."
-            value={form.mortgage_option}
-            onChange={(value) => updateField("mortgage_option", value)}
-            options={[...mortgageOptionValues]}
-          />
-          <AdminInput
-            label="Indicative LTV"
-            help="Loan-to-Value parameter (e.g. Up to 75% LTV)."
-            value={form.indicative_ltv}
-            onChange={(value) => updateField("indicative_ltv", value)}
-            placeholder="Up to 75% LTV"
-          />
-          <AdminInput
-            label="Indicative mortgage rate"
-            help="Target borrowing rate (e.g. from 0.55% pm or 3.85% fixed)."
-            value={form.indicative_rate}
-            onChange={(value) => updateField("indicative_rate", value)}
-            placeholder="from 0.55% pm"
-          />
-        </FormSection>
-
-        {/* 4. Description & Amenities */}
+        {/* 2. Description & Amenities */}
         <FormSection
           title="Description & Amenities"
           description="Detailed editorial property overview and bullet points shown on the detail page."
@@ -746,7 +612,7 @@ export default function AdminPropertiesPage() {
             }`}
           >
             <Key size={13} />
-            <span>Letting & Renting ({lettingCount})</span>
+            <span>Letting ({lettingCount})</span>
           </button>
           <button
             type="button"
@@ -758,7 +624,7 @@ export default function AdminPropertiesPage() {
             }`}
           >
             <Percent size={13} />
-            <span>Mortgage Eligible ({mortgageCount})</span>
+            <span>Mortgages ({mortgageCount})</span>
           </button>
         </div>
 

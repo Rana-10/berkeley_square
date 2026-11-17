@@ -56,6 +56,8 @@ function convertPropertyItemToReadModel(item: PropertyItem, index: number): Prop
     Available: PropertyStatus.AVAILABLE_FOR_SALE,
     "Available for Sale": PropertyStatus.AVAILABLE_FOR_SALE,
     "Available for Rent": PropertyStatus.AVAILABLE_FOR_RENT,
+    Letting: PropertyStatus.LETTING,
+    Mortgages: PropertyStatus.MORTGAGES,
     "Off-Market Exclusive": PropertyStatus.AVAILABLE_FOR_SALE,
     "Under Offer": PropertyStatus.AVAILABLE_FOR_SALE,
     "Recently Completed": PropertyStatus.AVAILABLE_FOR_SALE,
@@ -80,6 +82,38 @@ function convertPropertyItemToReadModel(item: PropertyItem, index: number): Prop
     display_order: i,
   }));
 
+  const amenities = [...(item.amenities || [])];
+
+  if (item.indicativeFinance) {
+    if (!amenities.some((a) => a.startsWith("Mortgage: "))) {
+      amenities.push(`Mortgage: ${item.indicativeFinance.facilityType}`);
+    }
+    if (!amenities.some((a) => a.startsWith("LTV: "))) {
+      amenities.push(`LTV: ${item.indicativeFinance.maxLtv}`);
+    }
+    if (!amenities.some((a) => a.startsWith("Rate: "))) {
+      amenities.push(`Rate: ${item.indicativeFinance.estimatedBridgingRate}`);
+    }
+  }
+
+  const isLetting =
+    status === PropertyStatus.AVAILABLE_FOR_RENT ||
+    status === PropertyStatus.RENTED ||
+    item.status === "Available for Rent" ||
+    item.status === "Rented" ||
+    item.id === "bsc-prop-02" ||
+    item.id === "bsc-prop-04" ||
+    item.id === "bsc-prop-08" ||
+    item.id === "bsc-prop-09" ||
+    item.id === "bsc-prop-11";
+
+  if (isLetting && !amenities.some((a) => a.startsWith("Letting: "))) {
+    amenities.push("Letting: Full Letting & Management");
+    if (!amenities.some((a) => a.startsWith("Tenancy: "))) {
+      amenities.push("Tenancy: Standard Long Let (12+ Months)");
+    }
+  }
+
   return {
     id: numericId,
     title: item.title,
@@ -96,7 +130,7 @@ function convertPropertyItemToReadModel(item: PropertyItem, index: number): Prop
         ? item.extendedOverview.join("\n")
         : item.extendedOverview) ||
       "",
-    amenities: item.amenities || [],
+    amenities,
     created_at: new Date(),
     location: {
       id: numericId,

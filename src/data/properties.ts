@@ -1,4 +1,4 @@
-export type PropertyStatus = "Available" | "Available for Sale" | "Available for Rent" | "Under Offer" | "Sold" | "Rented" | "Draft" | "Off-Market Exclusive" | "Recently Completed";
+export type PropertyStatus = "Available" | "Available for Sale" | "Available for Rent" | "Letting" | "Mortgages" | "Under Offer" | "Sold" | "Rented" | "Draft" | "Off-Market Exclusive" | "Recently Completed";
 export type PropertyCategory = "Prime Residential" | "Commercial Freehold" | "Mixed-Use Development" | "Super-Prime Mayfair";
 
 export interface AmenityCategory {

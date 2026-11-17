@@ -7,7 +7,7 @@
     "price": 18500000,
     "priceDisplay": "Ãƒâ€šÃ‚£18,500,000",
     "priceType": "Guide Price",
-    "status": "Off-Market Exclusive",
+    "status": "Available for Sale",
     "category": "Super-Prime Mayfair",
     "location": "Grosvenor Square, Mayfair",
     "addressLine": "Grosvenor Square, Mayfair, London",
@@ -39,7 +39,10 @@
       "Underfloor Heating & Comfort Cooling",
       "Integrated Crestron Smart Home Control",
       "2 Secure Underground Parking Bays",
-      "Private Wine Storage Vault"
+      "Private Wine Storage Vault",
+      "Mortgage: Super-Prime Residential Bridge / Private Bank Term",
+      "LTV: Up to 75% LTV",
+      "Rate: from 0.52% pm"
     ],
     "amenityCategories": [
       {
@@ -139,7 +142,7 @@
     "price": 24750000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£24,750,000",
     "priceType": "Guide Price",
-    "status": "Off-Market Exclusive",
+    "status": "Letting",
     "category": "Prime Residential",
     "location": "Ennismore Gardens, Knightsbridge",
     "addressLine": "Ennismore Gardens, Knightsbridge, London",
@@ -171,7 +174,12 @@
       "Bespoke Cinema & Screening Room",
       "Sommelier Wine Cellar (1,500 Bottles)",
       "Crestron & Lutron Lighting Automation",
-      "Staff Accommodation Suite"
+      "Staff Accommodation Suite",
+      "Mortgage: Acquisition Debt / Lombard Facility",
+      "LTV: Up to 70% LTV",
+      "Rate: from 0.49% pm",
+      "Letting: Full Letting & Management",
+      "Tenancy: Standard Long Let (12+ Months)"
     ],
     "amenityCategories": [
       {
@@ -257,7 +265,7 @@
     "price": 14200000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£14,200,000",
     "priceType": "Offers in Region of",
-    "status": "Under Offer",
+    "status": "Mortgages",
     "category": "Prime Residential",
     "location": "Chester Square, Belgravia",
     "addressLine": "Chester Square, Belgravia, London",
@@ -288,7 +296,10 @@
       "Underfloor Heating Throughout",
       "Integrated Audio & Security Systems",
       "Access to Chester Square Private Gardens",
-      "Secondary Utility & Staff Entrance"
+      "Secondary Utility & Staff Entrance",
+      "Mortgage: Auction & Fast Acquisition Bridge",
+      "LTV: Up to 75% LTV",
+      "Rate: from 0.55% pm"
     ],
     "amenityCategories": [
       {
@@ -365,7 +376,7 @@
     "price": 18500,
     "priceDisplay": "£18,500 / month",
     "priceType": "Guide Price",
-    "status": "Available for Rent",
+    "status": "Letting",
     "category": "Mixed-Use Development",
     "location": "Marylebone High Street, Marylebone",
     "addressLine": "Marylebone High Street, London",
@@ -396,7 +407,12 @@
       "Secure Underground Parking & Loading Bay",
       "High Covenant Strength Institutional Leases",
       "Fully Sub-Metered Utility Infrastructure",
-      "Private Communal Courtyard for Residents"
+      "Private Communal Courtyard for Residents",
+      "Mortgage: Commercial Senior Debt & Mezzanine Facility",
+      "LTV: Up to 68% LTV",
+      "Rate: from 0.50% pm",
+      "Letting: Full Letting & Management",
+      "Tenancy: Standard Long Let (12+ Months)"
     ],
     "amenityCategories": [
       {
@@ -473,7 +489,7 @@
     "price": 45000000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£45,000,000",
     "priceType": "Guide Price",
-    "status": "Available",
+    "status": "Mortgages",
     "category": "Commercial Freehold",
     "location": "Finsbury Square / Moorgate",
     "addressLine": "Finsbury Square, City of London",
@@ -504,7 +520,10 @@
       "Full 24/7 Commissionaire & Access Gates",
       "Dual Power Feed & Dedicated Backup Generator",
       "Fully Multi-Let with 7.8 Year WAULT",
-      "Raised Access Flooring with 150mm Void"
+      "Raised Access Flooring with 150mm Void",
+      "Mortgage: Syndicated Commercial Debt Package",
+      "LTV: Up to 65% LTV",
+      "Rate: from 0.48% pm"
     ],
     "amenityCategories": [
       {
@@ -581,7 +600,7 @@
     "price": 21500000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£21,500,000",
     "priceType": "Price on Application",
-    "status": "Available",
+    "status": "Available for Sale",
     "category": "Prime Residential",
     "location": "Palm Jumeirah Crescent",
     "addressLine": "The Crescent, Palm Jumeirah, Dubai",
@@ -612,7 +631,10 @@
       "Private Spa with Hammam & Cold Plunge",
       "Show & Wet Chef's Kitchens (Boffi)",
       "Automated 4-Car Climate Showcase Garage",
-      "Cross-Border Escrow & Sharia Structuring"
+      "Cross-Border Escrow & Sharia Structuring",
+      "Mortgage: International HNWI Mortgage / Cross-Border Line",
+      "LTV: Up to 70% LTV",
+      "Rate: from 0.58% pm"
     ],
     "amenityCategories": [
       {
@@ -689,7 +711,7 @@
     "price": 16800000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£16,800,000",
     "priceType": "Guide Price",
-    "status": "Recently Completed",
+    "status": "Available for Sale",
     "category": "Super-Prime Mayfair",
     "location": "Kensington Palace Gardens Vicinity",
     "addressLine": "Palace Green, Kensington, London",
@@ -719,7 +741,10 @@
       "Direct Adjacency to Kensington Gardens",
       "Full Underfloor Heating & Comfort Cooling",
       "Keyless Biometric Access Control",
-      "Bespoke Smallbone of Devizes Kitchen"
+      "Bespoke Smallbone of Devizes Kitchen",
+      "Mortgage: 7-Day Bridging Facility into Term Refinance",
+      "LTV: Completed Transaction",
+      "Rate: Fully Deployed"
     ],
     "amenityCategories": [
       {
@@ -796,7 +821,7 @@
     "price": 19500000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£19,500,000",
     "priceType": "Guide Price",
-    "status": "Available",
+    "status": "Mortgages",
     "category": "Commercial Freehold",
     "location": "Berkeley Square, Mayfair",
     "addressLine": "Berkeley Square, Mayfair, London",
@@ -827,7 +852,12 @@
       "Shower Facilities & Executive Dressing",
       "Full Vacant Possession upon Completion",
       "Period Georgian Fireplaces & Plasterwork",
-      "Direct Proximity to Annabel's & Mayfair Clubs"
+      "Direct Proximity to Annabel's & Mayfair Clubs",
+      "Mortgage: Commercial Acquisition & Refurbishment Debt",
+      "LTV: Up to 72% LTV",
+      "Rate: from 0.53% pm",
+      "Letting: Full Letting & Management",
+      "Tenancy: Standard Long Let (12+ Months)"
     ],
     "amenityCategories": [
       {
@@ -904,7 +934,7 @@
     "price": 13500000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£13,500,000",
     "priceType": "Guide Price",
-    "status": "Available",
+    "status": "Letting",
     "category": "Prime Residential",
     "location": "Cheyne Walk, Chelsea",
     "addressLine": "Cheyne Walk, Chelsea, London",
@@ -934,7 +964,12 @@
       "Bespoke Minotti Luxury Furnishing Package",
       "Zoned Air Conditioning & Underfloor Heating",
       "Automated Motorized Sheer & Blackout Drapes",
-      "Custom Italian Marble Fireplace"
+      "Custom Italian Marble Fireplace",
+      "Mortgage: Prime Residential Bridge",
+      "LTV: Up to 75% LTV",
+      "Rate: from 0.54% pm",
+      "Letting: Full Letting & Management",
+      "Tenancy: Standard Long Let (12+ Months)"
     ],
     "amenityCategories": [
       {
@@ -1009,7 +1044,7 @@
     "price": 29500000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£29,500,000",
     "priceType": "Guide Price",
-    "status": "Off-Market Exclusive",
+    "status": "Available for Sale",
     "category": "Super-Prime Mayfair",
     "location": "Cumberland Terrace, Regent's Park",
     "addressLine": "Cumberland Terrace, Regent's Park, London",
@@ -1039,7 +1074,10 @@
       "Private Double Garage + Off-Street Carriage Drive",
       "Restored Neoclassical Plasterwork & Marble",
       "Diplomatic Grade Perimeter Security",
-      "Private Rear Courtyard Garden"
+      "Private Rear Courtyard Garden",
+      "Mortgage: HNWI Crown Leasehold Facility",
+      "LTV: Up to 70% LTV",
+      "Rate: from 0.50% pm"
     ],
     "amenityCategories": [
       {
@@ -1116,7 +1154,7 @@
     "price": 22000000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£22,000,000",
     "priceType": "Guide Price",
-    "status": "Under Offer",
+    "status": "Mortgages",
     "category": "Mixed-Use Development",
     "location": "King Street, St. James's",
     "addressLine": "King Street, St. James's, London",
@@ -1146,7 +1184,12 @@
       "Direct Proximity to Christie's & St. James's Club",
       "Subterranean Vaults & Safe Storage",
       "Three Independent Street Entrances",
-      "High Floor-to-Ceiling Classical Proportions"
+      "High Floor-to-Ceiling Classical Proportions",
+      "Mortgage: Value-Add Conversion Facility",
+      "LTV: Up to 72% LTV",
+      "Rate: from 0.53% pm",
+      "Letting: Full Letting & Management",
+      "Tenancy: Standard Long Let (12+ Months)"
     ],
     "amenityCategories": [
       {
@@ -1222,7 +1265,7 @@
     "price": 15400000,
     "priceDisplay": "Ãƒâ€šÃ‚Â£15,400,000",
     "priceType": "Guide Price",
-    "status": "Available",
+    "status": "Available for Sale",
     "category": "Prime Residential",
     "location": "Dubai Hills Golf Club, Dubai Hills",
     "addressLine": "Fairway Vistas, Dubai Hills Estate, Dubai",
@@ -1253,7 +1296,10 @@
       "Double-Height Entrance Foyer with Water Feature",
       "Fully Furnished by Italian Luxury Design Studio",
       "24/7 Gated Community Security Patrols",
-      "Zero UAE Income, Wealth & Capital Gains Taxes"
+      "Zero UAE Income, Wealth & Capital Gains Taxes",
+      "Mortgage: International HNWI Mortgage Line",
+      "LTV: Up to 70% LTV",
+      "Rate: from 0.56% pm"
     ],
     "amenityCategories": [
       {

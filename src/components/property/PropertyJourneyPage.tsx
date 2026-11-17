@@ -74,6 +74,46 @@ export function PropertyJourneyPage({ slug }: { slug: PropertyJourneySlug }) {
           </>
         ) : (
           <>
+            {slug === "letting" && (
+              <div className={editorialSectionClass}>
+                <div className="mb-8">
+                  <p className="eyebrow mb-2">Available to Let & Manage</p>
+                  <h2 className="display text-3xl leading-tight text-theme-primary sm:text-4xl">
+                    Current Letting Portfolio
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-base text-theme-secondary">
+                    Browse prime residential and commercial properties available for letting or under our private tenancy management desk.
+                  </p>
+                </div>
+                <PropertyListingsHub
+                  categoryFilter="letting"
+                  hideIntro
+                  emptyTitle="New letting opportunities coming soon"
+                  emptyText="Please contact our Mayfair desk for off-market letting opportunities."
+                />
+              </div>
+            )}
+
+            {slug === "mortgages" && (
+              <div className={editorialSectionClass}>
+                <div className="mb-8">
+                  <p className="eyebrow mb-2">Finance & Capital</p>
+                  <h2 className="display text-3xl leading-tight text-theme-primary sm:text-4xl">
+                    Mortgage-Eligible Property Opportunities
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-base text-theme-secondary">
+                    Browse prime properties pre-vetted for structured borrowing, bridging debt, and acquisition mortgages.
+                  </p>
+                </div>
+                <PropertyListingsHub
+                  categoryFilter="mortgages"
+                  hideIntro
+                  emptyTitle="Mortgage-eligible opportunities coming soon"
+                  emptyText="Speak to our finance team to review tailored lending facilities for your next acquisition."
+                />
+              </div>
+            )}
+
             <section className={editorialSectionClass} aria-labelledby={`${slug}-steps`}>
               <h2 id={`${slug}-steps`} className="display text-3xl leading-tight text-theme-primary sm:text-4xl">
                 How it works
