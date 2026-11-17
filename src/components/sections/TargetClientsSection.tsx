@@ -25,8 +25,8 @@ export function TargetClientsSection() {
                   className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
                 />
 
-                {/* Subtle Luxury Vignette Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                {/* Subtle Vignette Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating Top Pill */}
                 <div className="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3.5 py-1.5 backdrop-blur-md text-white shadow-lg">
@@ -38,19 +38,6 @@ export function TargetClientsSection() {
                   <span className="font-mono text-[9px] font-medium tracking-wider text-white/90">
                     Private Capital Desk
                   </span>
-                </div>
-
-                {/* Bottom Overlay Card */}
-                <div className="absolute inset-x-5 bottom-5 z-10 rounded-2xl border border-white/30 bg-white/95 p-5 backdrop-blur-md shadow-xl text-[#181818] [html.dark_&]:bg-[#121216]/95 [html.dark_&]:border-white/15 [html.dark_&]:text-white">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#781F32] [html.dark_&]:text-[#B69A70]">
-                    Client Portfolio Advisory
-                  </p>
-                  <p className="mt-1 font-display text-base font-semibold text-[#181818] [html.dark_&]:text-white leading-snug">
-                    Prime property, considered capital.
-                  </p>
-                  <p className="mt-1 text-xs text-[#555555] [html.dark_&]:text-slate-300 leading-relaxed">
-                    Structuring bespoke debt and property transactions for UK and international private clients.
-                  </p>
                 </div>
               </div>
 
