@@ -29,16 +29,18 @@ const fallbackImage =
 
 type SortMode = "created-desc" | "price-desc" | "price-asc" | "area-desc";
 
-export function isLettingProperty(property: PropertyViewModel) {
-  return (
-    property.status === PropertyStatus.LETTING ||
-    property.status === PropertyStatus.AVAILABLE_FOR_RENT ||
-    property.status === PropertyStatus.RENTED
-  );
-}
-
 export function isMortgageProperty(property: PropertyViewModel) {
-  return property.status === PropertyStatus.MORTGAGES;
+  return (
+    property.status === PropertyStatus.MORTGAGES ||
+    property.status === ("Mortgages" as PropertyStatus) ||
+    (property.amenities && property.amenities.some(
+      (a) =>
+        a.toLowerCase().includes("mortgage") ||
+        a.toLowerCase().includes("ltv") ||
+        a.toLowerCase().includes("rate:") ||
+        a.toLowerCase().includes("finance")
+    ))
+  );
 }
 
 export function isBuyingProperty(property: PropertyViewModel) {
@@ -48,11 +50,18 @@ export function isBuyingProperty(property: PropertyViewModel) {
   );
 }
 
+export function isRentingProperty(property: PropertyViewModel) {
+  return (
+    property.status === PropertyStatus.AVAILABLE_FOR_RENT ||
+    property.status === PropertyStatus.RENTED
+  );
+}
+
 type PropertyListingsHubProps = {
   /** Limits the list to one journey, e.g. properties for sale; every public listing when omitted */
   statuses?: PropertyStatus[];
-  /** Journey category filter: letting, mortgages, buying, or all */
-  categoryFilter?: "all" | "buying" | "letting" | "mortgages";
+  /** Journey category filter: mortgages, buying, renting, or all */
+  categoryFilter?: "all" | "buying" | "renting" | "mortgages";
   /** No heading or description, for pages whose own title already introduces the list */
   hideIntro?: boolean;
   heading?: string;
@@ -75,7 +84,7 @@ export function PropertyListingsHub({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedMarket, setSelectedMarket] = useState<PropertyMarketOption>("All");
-  const [selectedCategory, setSelectedCategory] = useState<"all" | "buying" | "letting" | "mortgages">(
+  const [selectedCategory, setSelectedCategory] = useState<"all" | "buying" | "renting" | "mortgages">(
     categoryFilter ?? "all"
   );
   const [sortBy, setSortBy] = useState<SortMode>("created-desc");
@@ -96,12 +105,12 @@ export function PropertyListingsHub({
         const mapped = items.map(mapPropertyToViewModel);
         // Only this journey's listings count, so its filters and empty state reflect what it can show
         let relevant = statuses ? mapped.filter((item) => statuses.includes(item.status)) : mapped;
-        if (categoryFilter === "letting") {
-          relevant = relevant.filter(isLettingProperty);
-        } else if (categoryFilter === "mortgages") {
+        if (categoryFilter === "mortgages") {
           relevant = relevant.filter(isMortgageProperty);
         } else if (categoryFilter === "buying") {
           relevant = relevant.filter(isBuyingProperty);
+        } else if (categoryFilter === "renting") {
+          relevant = relevant.filter(isRentingProperty);
         }
         setProperties(relevant);
         setError(null);
@@ -134,10 +143,10 @@ export function PropertyListingsHub({
     if (!categoryFilter) {
       if (selectedCategory === "buying") {
         filtered = filtered.filter(isBuyingProperty);
-      } else if (selectedCategory === "letting") {
-        filtered = filtered.filter(isLettingProperty);
       } else if (selectedCategory === "mortgages") {
         filtered = filtered.filter(isMortgageProperty);
+      } else if (selectedCategory === "renting") {
+        filtered = filtered.filter(isRentingProperty);
       }
     }
 
@@ -219,16 +228,16 @@ export function PropertyListingsHub({
               Buying / For Sale ({properties.filter(isBuyingProperty).length})
             </FilterChip>
             <FilterChip
-              active={selectedCategory === "letting"}
-              onClick={() => setSelectedCategory("letting")}
-            >
-              Letting ({properties.filter(isLettingProperty).length})
-            </FilterChip>
-            <FilterChip
               active={selectedCategory === "mortgages"}
               onClick={() => setSelectedCategory("mortgages")}
             >
               Mortgages ({properties.filter(isMortgageProperty).length})
+            </FilterChip>
+            <FilterChip
+              active={selectedCategory === "renting"}
+              onClick={() => setSelectedCategory("renting")}
+            >
+              Rentals ({properties.filter(isRentingProperty).length})
             </FilterChip>
           </div>
         )}
@@ -319,15 +328,10 @@ function PropertyCard({ property }: { property: PropertyViewModel }) {
               {property.title}
             </h3>
           </div>
-          <div className="flex flex-col items-end gap-1.5">
+          <div className="flex flex-col items-end gap-1.5 shrink-0">
             <StatusBadge status={property.status} />
-            {isLettingProperty(property) && (
-              <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-500">
-                Letting
-              </span>
-            )}
-            {isMortgageProperty(property) && (
-              <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-500">
+            {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
+              <span className="rounded-full border border-emerald-600/40 bg-emerald-50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300">
                 Mortgages
               </span>
             )}
@@ -355,15 +359,10 @@ function PropertyListRow({ property }: { property: PropertyViewModel }) {
       <PropertyImage property={property} className="aspect-[16/10] rounded-xl" />
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-col items-end gap-1.5">
+          <div className="flex flex-col items-end gap-1.5 shrink-0">
             <StatusBadge status={property.status} />
-            {isLettingProperty(property) && (
-              <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-500">
-                Letting
-              </span>
-            )}
-            {isMortgageProperty(property) && (
-              <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-500">
+            {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
+              <span className="rounded-full border border-emerald-600/40 bg-emerald-50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300">
                 Mortgages
               </span>
             )}
@@ -436,14 +435,14 @@ function StatusBadge({ status }: { status: PropertyStatus }) {
   const className =
     status === PropertyStatus.AVAILABLE
     || status === PropertyStatus.AVAILABLE_FOR_SALE
-      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 [html.light_&]:text-emerald-700 [html.light_&]:bg-emerald-50"
-      : status === PropertyStatus.LETTING || status === PropertyStatus.AVAILABLE_FOR_RENT
-        ? "border-amber-500/40 bg-amber-500/10 text-amber-300 [html.light_&]:text-amber-700 [html.light_&]:bg-amber-50"
+      ? "border-emerald-500/40 bg-emerald-50 text-emerald-700 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300"
+      : status === PropertyStatus.AVAILABLE_FOR_RENT
+        ? "border-amber-500/40 bg-amber-50 text-amber-700 [html.dark_&]:border-amber-500/40 [html.dark_&]:bg-amber-500/10 [html.dark_&]:text-amber-300"
         : status === PropertyStatus.MORTGAGES
-          ? "border-blue-500/40 bg-blue-500/10 text-blue-300 [html.light_&]:text-blue-700 [html.light_&]:bg-blue-50"
+          ? "border-emerald-600/40 bg-emerald-50 text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300"
           : status === PropertyStatus.SOLD
-            ? "border-slate-400/30 bg-slate-500/10 text-slate-300 [html.light_&]:text-slate-600 [html.light_&]:bg-slate-100"
-            : "border-amber-500/40 bg-amber-500/10 text-amber-300 [html.light_&]:text-amber-700 [html.light_&]:bg-amber-50";
+            ? "border-slate-400/30 bg-slate-100 text-slate-600 [html.dark_&]:border-slate-500/30 [html.dark_&]:bg-slate-500/10 [html.dark_&]:text-slate-300"
+            : "border-amber-500/40 bg-amber-50 text-amber-700 [html.dark_&]:border-amber-500/40 [html.dark_&]:bg-amber-500/10 [html.dark_&]:text-amber-300";
 
   return (
     <span className={cn("shrink-0 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider", className)}>

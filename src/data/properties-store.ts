@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import defaultListingsJson from "@/data/properties-data.json";
 import { propertyListings as defaultListings, type PropertyItem } from "@/data/properties";
 
 // Filepath for runtime persistent JSON storage
@@ -17,14 +18,13 @@ function loadProperties(): PropertyItem[] {
     if (fs.existsSync(DATA_FILE)) {
       const data = fs.readFileSync(DATA_FILE, "utf-8");
       cachedProperties = JSON.parse(data);
-      return cachedProperties || defaultListings;
+      return cachedProperties || (defaultListingsJson as unknown as PropertyItem[]) || defaultListings;
     }
   } catch (error) {
     console.error("Error reading properties-data.json, falling back to defaults:", error);
   }
 
-  cachedProperties = [...defaultListings];
-  saveProperties(cachedProperties);
+  cachedProperties = [...(defaultListingsJson as unknown as PropertyItem[])];
   return cachedProperties;
 }
 

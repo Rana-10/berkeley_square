@@ -42,7 +42,7 @@ const blankForm = {
 };
 
 type PropertyForm = typeof blankForm;
-type FilterTab = "all" | "buying" | "letting" | "mortgages";
+type FilterTab = "all" | "buying" | "mortgages";
 
 export default function AdminPropertiesPage() {
   const [properties, setProperties] = useState<PropertyResponse[]>([]);
@@ -197,25 +197,22 @@ export default function AdminPropertiesPage() {
   }
 
   // Helper flags for properties
-  function isLettingProperty(p: PropertyResponse) {
-    return (
-      p.status === PropertyStatus.LETTING ||
-      p.status === PropertyStatus.AVAILABLE_FOR_RENT ||
-      p.status === PropertyStatus.RENTED
-    );
-  }
-
   function isMortgageProperty(p: PropertyResponse) {
-    return p.status === PropertyStatus.MORTGAGES;
+    return (
+      p.status === PropertyStatus.MORTGAGES ||
+      p.status === ("Mortgages" as PropertyStatus) ||
+      (p.amenities?.some((a) =>
+        a.toLowerCase().includes("mortgage") ||
+        a.toLowerCase().includes("ltv") ||
+        a.toLowerCase().includes("rate:")
+      ) ?? false)
+    );
   }
 
   const filteredProperties = useMemo(() => {
     return properties.filter((p) => {
       // Tab filter
       if (activeTab === "buying" && p.status !== PropertyStatus.AVAILABLE_FOR_SALE && p.status !== PropertyStatus.AVAILABLE) {
-        return false;
-      }
-      if (activeTab === "letting" && !isLettingProperty(p)) {
         return false;
       }
       if (activeTab === "mortgages" && !isMortgageProperty(p)) {
@@ -237,7 +234,6 @@ export default function AdminPropertiesPage() {
   }, [properties, activeTab, searchQuery]);
 
   const buyingCount = properties.filter((p) => p.status === PropertyStatus.AVAILABLE_FOR_SALE || p.status === PropertyStatus.AVAILABLE).length;
-  const lettingCount = properties.filter(isLettingProperty).length;
   const mortgageCount = properties.filter(isMortgageProperty).length;
 
   return (
@@ -374,7 +370,7 @@ export default function AdminPropertiesPage() {
           />
           <Select
             label="Listing status"
-            help="Select property desk or status: Available for Sale, Letting, Mortgages, Available for Rent, Sold, Rented, or Draft."
+            help="Select property desk or status: Available for Sale, Mortgages, Available for Rent, Sold, Rented, or Draft."
             value={form.status}
             onChange={(value) => updateField("status", value)}
             options={Object.values(PropertyStatus)}
@@ -604,18 +600,6 @@ export default function AdminPropertiesPage() {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab("letting")}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === "letting"
-                ? "bg-amber-600 text-white"
-                : "border border-theme-border bg-theme-surface text-theme-muted hover:text-theme-primary"
-            }`}
-          >
-            <Key size={13} />
-            <span>Letting ({lettingCount})</span>
-          </button>
-          <button
-            type="button"
             onClick={() => setActiveTab("mortgages")}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
               activeTab === "mortgages"
@@ -638,7 +622,6 @@ export default function AdminPropertiesPage() {
             </div>
           ) : (
             filteredProperties.map((property) => {
-              const hasLetting = isLettingProperty(property);
               const hasMortgage = isMortgageProperty(property);
 
               return (
@@ -669,13 +652,6 @@ export default function AdminPropertiesPage() {
                         <span className="rounded-full border border-theme-border bg-theme-page px-2 py-0.5 text-[10px] font-bold text-theme-muted uppercase">
                           {property.status}
                         </span>
-                        {/* Letting Badge */}
-                        {hasLetting && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-500 uppercase">
-                            <Key size={10} />
-                            Letting
-                          </span>
-                        )}
                         {/* Mortgage Badge */}
                         {hasMortgage && (
                           <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-500 uppercase">
@@ -704,7 +680,13 @@ export default function AdminPropertiesPage() {
                   <div className="flex flex-wrap items-center gap-2 sm:self-center">
                     {/* View on Public Desks */}
                     <Link
-                      href={hasLetting ? "/property/renting" : "/property/buying"}
+                      href={
+                        property.status === PropertyStatus.AVAILABLE_FOR_RENT
+                          ? "/property/renting"
+                          : property.status === PropertyStatus.MORTGAGES
+                          ? "/property/mortgages"
+                          : "/property/buying"
+                      }
                       target="_blank"
                       title="View public listing on desk"
                       className="inline-flex items-center gap-1 rounded-xl border border-theme-border bg-theme-page px-2.5 py-2 text-[11px] font-semibold text-theme-muted hover:border-legacy-red hover:text-legacy-red transition"

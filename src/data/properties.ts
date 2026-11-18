@@ -1,4 +1,4 @@
-export type PropertyStatus = "Available" | "Available for Sale" | "Available for Rent" | "Letting" | "Mortgages" | "Under Offer" | "Sold" | "Rented" | "Draft" | "Off-Market Exclusive" | "Recently Completed";
+export type PropertyStatus = "Available" | "Available for Sale" | "Available for Rent" | "Mortgages" | "Under Offer" | "Sold" | "Rented" | "Draft" | "Off-Market Exclusive" | "Recently Completed";
 export type PropertyCategory = "Prime Residential" | "Commercial Freehold" | "Mixed-Use Development" | "Super-Prime Mayfair";
 
 export interface AmenityCategory {
@@ -142,7 +142,7 @@ export const propertyListings: PropertyItem[] = [
     price: 14200000,
     priceDisplay: "£14,200,000",
     priceType: "Offers in Region of",
-    status: "Under Offer",
+    status: "Mortgages",
     category: "Prime Residential",
     location: "Chester Square, Belgravia",
     city: "London",
@@ -226,7 +226,7 @@ export const propertyListings: PropertyItem[] = [
     price: 45000000,
     priceDisplay: "£45,000,000",
     priceType: "Guide Price",
-    status: "Available",
+    status: "Mortgages",
     category: "Commercial Freehold",
     location: "Finsbury Square / Moorgate",
     city: "London",
@@ -352,7 +352,7 @@ export const propertyListings: PropertyItem[] = [
     price: 19500000,
     priceDisplay: "£19,500,000",
     priceType: "Guide Price",
-    status: "Available",
+    status: "Mortgages",
     category: "Commercial Freehold",
     location: "Berkeley Square, Mayfair",
     city: "London",
@@ -478,7 +478,7 @@ export const propertyListings: PropertyItem[] = [
     price: 22000000,
     priceDisplay: "£22,000,000",
     priceType: "Guide Price",
-    status: "Under Offer",
+    status: "Mortgages",
     category: "Mixed-Use Development",
     location: "King Street, St. James's",
     city: "London",

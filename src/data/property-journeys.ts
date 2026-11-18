@@ -107,8 +107,12 @@ export const propertyJourneys: PropertyJourney[] = [
       { title: "Ongoing management", text: "We collect rent, coordinate maintenance and stay the tenant's point of contact, if you choose full management." }
     ],
     includes: ["Rental appraisal", "Tenant sourcing and referencing", "Tenancy set-up", "Rent collection", "Maintenance coordination"],
-    primaryAction: { label: "Book a rental appraisal", href: "/appointment?service=Property" },
-    secondaryAction: { label: "Contact the team", href: "/contact" }
+    primaryAction: { label: "Book an appointment", href: "/appointment?service=Property" },
+    secondaryAction: { label: "Contact us", href: "/contact" },
+    contactHighlight: {
+      title: "Thinking of letting? Speak to our team.",
+      text: "For further details, book an appointment or contact us and our team will reach out to you."
+    }
   },
   {
     kind: "listings",

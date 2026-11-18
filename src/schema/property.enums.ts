@@ -2,7 +2,6 @@ export enum PropertyStatus {
   AVAILABLE = "Available",
   AVAILABLE_FOR_SALE = "Available for Sale",
   AVAILABLE_FOR_RENT = "Available for Rent",
-  LETTING = "Letting",
   MORTGAGES = "Mortgages",
   SOLD = "Sold",
   RENTED = "Rented",

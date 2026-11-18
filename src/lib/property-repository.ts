@@ -19,7 +19,6 @@ async function ensurePropertyStatusValues() {
       if exists (select 1 from pg_type where typname = 'property_status_enum') then
         alter type property_status_enum add value if not exists 'Available for Sale';
         alter type property_status_enum add value if not exists 'Available for Rent';
-        alter type property_status_enum add value if not exists 'Letting';
         alter type property_status_enum add value if not exists 'Mortgages';
       end if;
     end $$;
