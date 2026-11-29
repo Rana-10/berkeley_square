@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
@@ -9,15 +9,9 @@ import { SiteLoader } from "@/components/animations/SiteLoader";
 import { ThemeProvider } from "@/components/theme/ThemeContext";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "swap"
-});
-
-const display = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-display",
   display: "swap"
 });
 
@@ -41,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={`light ${sans.variable} ${display.variable}`} data-theme="light" suppressHydrationWarning>
+    <html lang="en-GB" className={`light ${inter.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
