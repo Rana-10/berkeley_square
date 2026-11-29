@@ -9,10 +9,13 @@ import {
   Building2,
   ChevronLeft,
   ChevronRight,
+  Filter,
   LayoutGrid,
   List,
   MapPin,
   Maximize2,
+  Search,
+  X,
 } from "lucide-react";
 import { propertyMarketOptions, type PropertyMarketOption } from "@/lib/property-markets";
 import { propertyService } from "@/lib/property-service";
@@ -33,13 +36,14 @@ export function isMortgageProperty(property: PropertyViewModel) {
   return (
     property.status === PropertyStatus.MORTGAGES ||
     property.status === ("Mortgages" as PropertyStatus) ||
-    (property.amenities && property.amenities.some(
-      (a) =>
-        a.toLowerCase().includes("mortgage") ||
-        a.toLowerCase().includes("ltv") ||
-        a.toLowerCase().includes("rate:") ||
-        a.toLowerCase().includes("finance")
-    ))
+    (property.amenities &&
+      property.amenities.some(
+        (a) =>
+          a.toLowerCase().includes("mortgage") ||
+          a.toLowerCase().includes("ltv") ||
+          a.toLowerCase().includes("rate:") ||
+          a.toLowerCase().includes("finance")
+      ))
   );
 }
 
@@ -75,7 +79,7 @@ export function PropertyListingsHub({
   categoryFilter,
   hideIntro = false,
   heading = "Available Properties",
-  description = "Browse live property records, compare core specifications, and apply directly from each listing.",
+  description = "Browse live property records, compare prime specifications, and submit direct acquisitions or lettings enquiries.",
   emptyTitle = "New listings coming soon",
   emptyText = "Please contact our Mayfair desk for off-market opportunities.",
 }: PropertyListingsHubProps = {}) {
@@ -87,6 +91,7 @@ export function PropertyListingsHub({
   const [selectedCategory, setSelectedCategory] = useState<"all" | "buying" | "renting" | "mortgages">(
     categoryFilter ?? "all"
   );
+  const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortMode>("created-desc");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [currentPage, setCurrentPage] = useState(1);
@@ -96,14 +101,11 @@ export function PropertyListingsHub({
     let active = true;
 
     setLoading(true);
-    // Everything is loaded once and the market is filtered in the browser, so choosing a market with
-    // no matches keeps the market buttons on screen and "All markets" can bring the list back
     propertyService
       .getProperties()
       .then((items) => {
         if (!active) return;
         const mapped = items.map(mapPropertyToViewModel);
-        // Only this journey's listings count, so its filters and empty state reflect what it can show
         let relevant = statuses ? mapped.filter((item) => statuses.includes(item.status)) : mapped;
         if (categoryFilter === "mortgages") {
           relevant = relevant.filter(isMortgageProperty);
@@ -126,13 +128,11 @@ export function PropertyListingsHub({
     return () => {
       active = false;
     };
-    // statuses and categoryFilter come from static page data, so they are stable for the life of the page
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [statuses, categoryFilter]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedMarket, selectedCategory, sortBy, itemsPerPage]);
+  }, [selectedMarket, selectedCategory, searchQuery, sortBy, itemsPerPage]);
 
   const filteredProperties = useMemo(() => {
     let filtered = filterPropertyViewModels(properties, {
@@ -150,13 +150,32 @@ export function PropertyListingsHub({
       }
     }
 
+    if (searchQuery.trim()) {
+      const terms = searchQuery.toLowerCase().trim().split(/\s+/);
+      filtered = filtered.filter((prop) => {
+        const searchableText = [
+          prop.title,
+          prop.addressLabel,
+          prop.city,
+          prop.country,
+          prop.propertyType,
+          prop.description,
+          ...(prop.amenities ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return terms.every((term) => searchableText.includes(term));
+      });
+    }
+
     return filtered.sort((left, right) => {
       if (sortBy === "price-desc") return right.price - left.price;
       if (sortBy === "price-asc") return left.price - right.price;
       if (sortBy === "area-desc") return right.area - left.area;
       return new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime();
     });
-  }, [properties, selectedMarket, selectedCategory, sortBy, statuses, categoryFilter]);
+  }, [properties, selectedMarket, selectedCategory, searchQuery, sortBy, statuses, categoryFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProperties.length / itemsPerPage));
   const paginatedProperties = useMemo(() => {
@@ -179,127 +198,256 @@ export function PropertyListingsHub({
   function resetFilters() {
     setSelectedMarket("All");
     setSelectedCategory(categoryFilter ?? "all");
+    setSearchQuery("");
+    setSortBy("created-desc");
   }
+
+  const hasActiveFilters =
+    selectedMarket !== "All" ||
+    selectedCategory !== (categoryFilter ?? "all") ||
+    searchQuery.trim().length > 0 ||
+    sortBy !== "created-desc";
+
+  const buyingCount = properties.filter(isBuyingProperty).length;
+  const mortgageCount = properties.filter(isMortgageProperty).length;
+  const rentingCount = properties.filter(isRentingProperty).length;
 
   return (
     <div ref={listingsContainerRef} className="select-none font-sans">
-      <div className={cn("flex flex-col justify-between gap-6 border-b border-white/10 [html.light_&]:border-black/10 pb-8 lg:flex-row lg:items-end", hideIntro && properties.length === 0 && "hidden")}>
+      {/* Header & View Mode Ribbon */}
+      <div
+        className={cn(
+          "flex flex-col justify-between gap-6 border-b border-white/10 [html.light_&]:border-black/10 pb-8 lg:flex-row lg:items-end",
+          hideIntro && properties.length === 0 && "hidden"
+        )}
+      >
         <div className={hideIntro ? "hidden" : undefined}>
-          <p className="eyebrow mb-2">Property Portfolio</p>
-          <h2 className="display text-4xl text-white [html.light_&]:text-[#121316] md:text-6xl">{heading}</h2>
-          <p className="mt-4 max-w-2xl text-base text-slate-300 [html.light_&]:text-[#555d6b]">
+          <p className="eyebrow mb-2">Prime Real Estate</p>
+          <h2 className="display text-3xl sm:text-4xl lg:text-5xl text-white [html.light_&]:text-[#121316]">
+            {heading}
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-300 [html.light_&]:text-[#555d6b] leading-relaxed">
             {description}
           </p>
         </div>
 
-        <div className={properties.length > 0 ? "flex items-center gap-3" : "hidden"}>
-          <div className="hidden items-center gap-1 rounded-xl border border-white/15 bg-black/40 p-1 backdrop-blur-md [html.light_&]:border-black/10 [html.light_&]:bg-black/[0.04] sm:flex">
-            <IconButton active={viewMode === "grid"} label="Grid view" onClick={() => setViewMode("grid")}>
-              <LayoutGrid size={16} />
-            </IconButton>
-            <IconButton active={viewMode === "list"} label="List view" onClick={() => setViewMode("list")}>
-              <List size={16} />
-            </IconButton>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-slate-300 [html.light_&]:border-black/10 [html.light_&]:bg-black/[0.04] [html.light_&]:text-[#181818]">
-            <span className="font-bold text-white [html.light_&]:text-[#121316]">{filteredProperties.length}</span> properties
-          </div>
-        </div>
-      </div>
-
-      {properties.length > 0 && (
-      <div className="mt-8 grid gap-5 rounded-2xl border border-white/10 bg-black/40 p-5 backdrop-blur-2xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
-        {/* Category Filter for All, Buying, Letting & Mortgages */}
-        {!statuses && !categoryFilter && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4 [html.light_&]:border-black/10">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400 [html.light_&]:text-[#706D68] mr-2">
-              Category:
-            </span>
-            <FilterChip
-              active={selectedCategory === "all"}
-              onClick={() => setSelectedCategory("all")}
-            >
-              All Properties ({properties.length})
-            </FilterChip>
-            <FilterChip
-              active={selectedCategory === "buying"}
-              onClick={() => setSelectedCategory("buying")}
-            >
-              Buying / For Sale ({properties.filter(isBuyingProperty).length})
-            </FilterChip>
-            <FilterChip
-              active={selectedCategory === "mortgages"}
-              onClick={() => setSelectedCategory("mortgages")}
-            >
-              Mortgages ({properties.filter(isMortgageProperty).length})
-            </FilterChip>
-            <FilterChip
-              active={selectedCategory === "renting"}
-              onClick={() => setSelectedCategory("renting")}
-            >
-              Rentals ({properties.filter(isRentingProperty).length})
-            </FilterChip>
+        {properties.length > 0 && (
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-1 rounded-xl border border-white/15 bg-black/40 p-1 backdrop-blur-md [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5]">
+              <IconButton active={viewMode === "grid"} label="Grid view" onClick={() => setViewMode("grid")}>
+                <LayoutGrid size={16} />
+              </IconButton>
+              <IconButton active={viewMode === "list"} label="List view" onClick={() => setViewMode("list")}>
+                <List size={16} />
+              </IconButton>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 font-mono text-xs text-slate-300 [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]">
+              <span className="font-bold text-white [html.light_&]:text-[#121316]">{filteredProperties.length}</span>{" "}
+              {filteredProperties.length === 1 ? "Property" : "Properties"}
+            </div>
           </div>
         )}
-
-        <div className="flex flex-wrap gap-2">
-          {propertyMarketOptions.map((market) => (
-            <FilterChip
-              key={market}
-              active={selectedMarket === market}
-              onClick={() => setSelectedMarket(market)}
-            >
-              {market === "All" ? "All markets" : market}
-            </FilterChip>
-          ))}
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <select
-            value={sortBy}
-            onChange={(event) => setSortBy(event.target.value as SortMode)}
-            className="focus-ring rounded-2xl border border-white/15 bg-black px-4 py-3 text-sm text-white [html.light_&]:border-black/15 [html.light_&]:bg-white [html.light_&]:text-[#181818]"
-          >
-            <option value="created-desc">Newest first</option>
-            <option value="price-desc">Price high to low</option>
-            <option value="price-asc">Price low to high</option>
-            <option value="area-desc">Largest area</option>
-          </select>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:border-legacy-red [html.light_&]:border-black/15 [html.light_&]:bg-black/[0.03] [html.light_&]:text-[#181818]"
-          >
-            Reset
-          </button>
-        </div>
       </div>
+
+      {/* Filter & Search Desk */}
+      {properties.length > 0 && (
+        <div className="mt-8 space-y-4">
+          {/* Top Category Segmented Pills (only if not locked by route journey) */}
+          {!statuses && !categoryFilter && (
+            <div className="flex flex-wrap items-center gap-2">
+              <CategoryPill
+                active={selectedCategory === "all"}
+                count={properties.length}
+                label="All Properties"
+                onClick={() => setSelectedCategory("all")}
+              />
+              <CategoryPill
+                active={selectedCategory === "buying"}
+                count={buyingCount}
+                label="Buying / For Sale"
+                onClick={() => setSelectedCategory("buying")}
+              />
+              <CategoryPill
+                active={selectedCategory === "mortgages"}
+                count={mortgageCount}
+                label="Mortgage-Eligible"
+                onClick={() => setSelectedCategory("mortgages")}
+              />
+              <CategoryPill
+                active={selectedCategory === "renting"}
+                count={rentingCount}
+                label="Rentals"
+                onClick={() => setSelectedCategory("renting")}
+              />
+            </div>
+          )}
+
+          {/* Interactive Search & Filter Ribbon */}
+          <div className="rounded-2xl border border-white/10 bg-[#0e0e14]/90 p-4 sm:p-5 backdrop-blur-xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
+              {/* Search Bar */}
+              <div className="relative sm:col-span-2 lg:col-span-5">
+                <Search
+                  size={16}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 [html.light_&]:text-[#857F77]"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search by location, keyword, or address..."
+                  className="w-full rounded-xl border border-white/15 bg-black/40 pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818] [html.light_&]:placeholder-[#857F77]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white [html.light_&]:text-[#857F77] [html.light_&]:hover:text-[#181818]"
+                    title="Clear search"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              {/* Market Selector */}
+              <div className="sm:col-span-1 lg:col-span-3">
+                <select
+                  value={selectedMarket}
+                  onChange={(e) => setSelectedMarket(e.target.value as PropertyMarketOption)}
+                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
+                >
+                  <option value="All">All Prime Markets</option>
+                  {propertyMarketOptions
+                    .filter((m) => m !== "All")
+                    .map((market) => (
+                      <option key={market} value={market}>
+                        {market}
+                      </option>
+                    ))}
+                </select>
+              </div>
+
+              {/* Sort By Selector */}
+              <div className="sm:col-span-1 lg:col-span-3">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortMode)}
+                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
+                >
+                  <option value="created-desc">Sort: Newest First</option>
+                  <option value="price-desc">Sort: Price High to Low</option>
+                  <option value="price-asc">Sort: Price Low to High</option>
+                  <option value="area-desc">Sort: Largest Area</option>
+                </select>
+              </div>
+
+              {/* Reset Button */}
+              <div className="sm:col-span-2 lg:col-span-1 flex justify-end">
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  disabled={!hasActiveFilters}
+                  className={cn(
+                    "w-full lg:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider transition",
+                    hasActiveFilters
+                      ? "border-legacy-red/50 bg-legacy-red/10 text-legacy-red hover:bg-legacy-red hover:text-white"
+                      : "border-white/10 bg-transparent text-slate-500 opacity-50 cursor-not-allowed [html.light_&]:border-black/10 [html.light_&]:text-[#857F77]"
+                  )}
+                  title="Reset all filters"
+                >
+                  <Filter size={13} />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Active Filters Pill Row */}
+            {hasActiveFilters && (
+              <div className="mt-3.5 pt-3.5 border-t border-white/10 flex flex-wrap items-center gap-2 [html.light_&]:border-[#E8E5E0]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 [html.light_&]:text-[#706D68] mr-1">
+                  Active Filters:
+                </span>
+                {selectedMarket !== "All" && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]">
+                    Market: {selectedMarket}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMarket("All")}
+                      className="text-slate-400 hover:text-legacy-red"
+                    >
+                      <X size={12} />
+                    </button>
+                  </span>
+                )}
+                {selectedCategory !== (categoryFilter ?? "all") && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]">
+                    Category: {selectedCategory}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCategory(categoryFilter ?? "all")}
+                      className="text-slate-400 hover:text-legacy-red"
+                    >
+                      <X size={12} />
+                    </button>
+                  </span>
+                )}
+                {searchQuery.trim() && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]">
+                    &ldquo;{searchQuery}&rdquo;
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      className="text-slate-400 hover:text-legacy-red"
+                    >
+                      <X size={12} />
+                    </button>
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="text-xs text-legacy-red hover:underline ml-1 font-semibold"
+                >
+                  Clear all
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       )}
 
+      {/* Main Content Area */}
       {loading ? (
-        <StatePanel title="Loading properties" text="Fetching the latest property records." />
+        <LoadingSkeleton />
       ) : error ? (
-        <StatePanel title="Unable to load properties" text={error} />
+        <EmptyState title="Unable to load properties" text={error} />
       ) : paginatedProperties.length === 0 ? (
         properties.length === 0 ? (
-          <StatePanel title={emptyTitle} text={emptyText} />
+          <EmptyState title={emptyTitle} text={emptyText} />
         ) : (
-          <StatePanel title="No properties found" text="No properties match the selected criteria. Please adjust your filters or contact our Mayfair desk for off-market opportunities." />
+          <EmptyState
+            title="No matching properties found"
+            text="No properties match your current search and filter criteria. You can clear filters or contact our Mayfair desk for off-market acquisitions."
+            hasActiveFilters={hasActiveFilters}
+            onReset={resetFilters}
+          />
         )
       ) : viewMode === "grid" ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {paginatedProperties.map((property) => (
             <PropertyCard key={property.id} property={property} />
           ))}
         </div>
       ) : (
-        <div className="mt-10 grid gap-4">
+        <div className="mt-8 grid gap-5">
           {paginatedProperties.map((property) => (
             <PropertyListRow key={property.id} property={property} />
           ))}
         </div>
       )}
 
+      {/* Pagination Bar */}
       {!loading && !error && filteredProperties.length > 0 && (
         <Pagination
           currentPage={currentPage}
@@ -318,35 +466,108 @@ export function PropertyListingsHub({
 
 function PropertyCard({ property }: { property: PropertyViewModel }) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c12]/95 shadow-xl transition hover:border-legacy-red/40 [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-[0_10px_30px_rgba(0,0,0,0.03)] [html.light_&]:hover:border-legacy-red/40 [html.light_&]:hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
-      <PropertyImage property={property} className="aspect-[16/10]" />
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="font-display text-2xl font-bold text-white [html.light_&]:text-[#121316]">{property.priceDisplay}</p>
-            <h3 className="mt-2 line-clamp-1 text-base font-bold text-white group-hover:text-legacy-red [html.light_&]:text-[#121316]">
-              {property.title}
-            </h3>
-          </div>
-          <div className="flex flex-col items-end gap-1.5 shrink-0">
-            <StatusBadge status={property.status} />
-            {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
-              <span className="rounded-full border border-emerald-600/40 bg-emerald-50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300">
-                Mortgages
-              </span>
-            )}
-          </div>
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] [html.light_&]:hover:border-[#D5CFC5]">
+      {/* Featured Media */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/40">
+        <Image
+          src={property.featuredImage ?? fallbackImage}
+          alt={property.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition duration-700 group-hover:scale-105"
+          unoptimized={!canOptimizeImage(property.featuredImage ?? fallbackImage)}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
+
+        {/* Top Badges */}
+        <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
+          <StatusBadge status={property.status} />
         </div>
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400 [html.light_&]:text-[#555d6b]">
-          <MapPin size={13} className="text-legacy-red" />
-          <span className="line-clamp-1">{property.addressLabel || "Location available on request"}</span>
-        </p>
-        <SpecGrid property={property} />
-        <div className="mt-5 grid grid-cols-2 gap-2">
-          <CardLink href={`/property/${property.id}`}>View</CardLink>
-          <CardLink href={`/property/${property.id}#apply`} primary>
-            Apply
-          </CardLink>
+
+        <div className="absolute top-3 right-3 z-10">
+          <span className="inline-flex items-center rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+            {property.propertyType}
+          </span>
+        </div>
+
+        {/* Bottom Tag if Mortgage Eligible */}
+        {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
+          <div className="absolute bottom-3 left-3 z-10">
+            <span className="inline-flex items-center rounded-md border border-emerald-500/40 bg-emerald-950/80 backdrop-blur-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300 [html.light_&]:border-emerald-600/40 [html.light_&]:bg-emerald-50 [html.light_&]:text-emerald-900">
+              Mortgage Eligible
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Card Content */}
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div>
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="font-sans text-2xl font-bold tracking-tight text-white [html.light_&]:text-[#121316]">
+              {property.priceDisplay}
+            </span>
+          </div>
+
+          <h3 className="mt-2 text-base sm:text-lg font-bold text-white group-hover:text-legacy-red transition-colors [html.light_&]:text-[#121316] line-clamp-1">
+            <Link href={`/property/${property.id}`} className="focus:outline-none">
+              {property.title}
+            </Link>
+          </h3>
+
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-400 [html.light_&]:text-[#6E6A63]">
+            <MapPin size={13} className="text-legacy-red shrink-0" />
+            <span className="truncate">{property.addressLabel || "Location available on request"}</span>
+          </p>
+        </div>
+
+        {/* Specifications Strip */}
+        <div className="mt-5">
+          <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-center font-mono [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5]">
+            <div className="min-w-0">
+              <span className="block text-[10px] font-bold uppercase text-slate-400 [html.light_&]:text-[#857F77]">
+                Beds
+              </span>
+              <span className="mt-0.5 flex items-center justify-center gap-1 text-xs font-bold text-white [html.light_&]:text-[#121316]">
+                <Bed size={13} className="text-legacy-red shrink-0" />
+                <span>{property.bedrooms}</span>
+              </span>
+            </div>
+            <div className="min-w-0 border-x border-white/10 [html.light_&]:border-[#E8E5E0]">
+              <span className="block text-[10px] font-bold uppercase text-slate-400 [html.light_&]:text-[#857F77]">
+                Baths
+              </span>
+              <span className="mt-0.5 flex items-center justify-center gap-1 text-xs font-bold text-white [html.light_&]:text-[#121316]">
+                <Bath size={13} className="text-legacy-red shrink-0" />
+                <span>{property.bathrooms}</span>
+              </span>
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10px] font-bold uppercase text-slate-400 [html.light_&]:text-[#857F77]">
+                Area
+              </span>
+              <span className="mt-0.5 flex items-center justify-center gap-1 text-xs font-bold text-white [html.light_&]:text-[#121316]">
+                <Maximize2 size={12} className="text-legacy-red shrink-0" />
+                <span className="truncate">{property.area > 0 ? `${property.area.toLocaleString()} sq ft` : "—"}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <Link
+              href={`/property/${property.id}`}
+              className="rounded-xl border border-white/15 bg-white/5 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:border-legacy-red hover:text-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:hover:bg-[#EFECE6] [html.light_&]:text-[#181818]"
+            >
+              View Details
+            </Link>
+            <Link
+              href={`/property/${property.id}#apply`}
+              className="rounded-xl bg-button py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:bg-button-hover shadow-sm"
+            >
+              Enquire
+            </Link>
+          </div>
         </div>
       </div>
     </article>
@@ -355,99 +576,168 @@ function PropertyCard({ property }: { property: PropertyViewModel }) {
 
 function PropertyListRow({ property }: { property: PropertyViewModel }) {
   return (
-    <article className="grid gap-4 rounded-2xl border border-white/10 bg-[#0c0c12]/95 p-4 md:grid-cols-[240px_1fr_auto] md:items-center [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-sm">
-      <PropertyImage property={property} className="aspect-[16/10] rounded-xl" />
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-col items-end gap-1.5 shrink-0">
-            <StatusBadge status={property.status} />
-            {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
-              <span className="rounded-full border border-emerald-600/40 bg-emerald-50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300">
-                Mortgages
-              </span>
-            )}
-          </div>
-          <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300 [html.light_&]:border-black/10 [html.light_&]:text-[#555d6b]">
+    <article className="group relative flex flex-col md:flex-row overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.08)] [html.light_&]:hover:border-[#D5CFC5]">
+      {/* Featured Media */}
+      <div className="relative md:w-72 lg:w-80 shrink-0 aspect-[16/10] md:aspect-auto overflow-hidden bg-black/40">
+        <Image
+          src={property.featuredImage ?? fallbackImage}
+          alt={property.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 320px"
+          className="object-cover transition duration-700 group-hover:scale-105"
+          unoptimized={!canOptimizeImage(property.featuredImage ?? fallbackImage)}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none md:hidden" />
+
+        <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+          <StatusBadge status={property.status} />
+        </div>
+
+        <div className="absolute top-3 right-3 z-10">
+          <span className="inline-flex items-center rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             {property.propertyType}
           </span>
         </div>
-        <h3 className="mt-3 text-lg font-bold text-white [html.light_&]:text-[#121316]">{property.title}</h3>
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-400 [html.light_&]:text-[#555d6b]">
-          <MapPin size={13} className="text-legacy-red" />
-          {property.addressLabel || "Location available on request"}
-        </p>
-        <SpecGrid property={property} />
       </div>
-      <div className="flex items-center justify-between gap-4 md:block md:text-right">
-        <p className="font-display text-2xl font-bold text-white [html.light_&]:text-[#121316]">{property.priceDisplay}</p>
-        <div className="mt-0 flex gap-2 md:mt-4">
-          <CardLink href={`/property/${property.id}`}>View</CardLink>
-          <CardLink href={`/property/${property.id}#apply`} primary>
-            Apply
-          </CardLink>
+
+      {/* Row Content */}
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span className="font-sans text-2xl font-bold tracking-tight text-white [html.light_&]:text-[#121316]">
+                {property.priceDisplay}
+              </span>
+              <h3 className="mt-1 text-base sm:text-lg font-bold text-white group-hover:text-legacy-red transition-colors [html.light_&]:text-[#121316]">
+                <Link href={`/property/${property.id}`}>{property.title}</Link>
+              </h3>
+            </div>
+            {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
+              <span className="rounded-full border border-emerald-600/40 bg-emerald-50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300">
+                Mortgage Eligible
+              </span>
+            )}
+          </div>
+
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-400 [html.light_&]:text-[#6E6A63]">
+            <MapPin size={13} className="text-legacy-red shrink-0" />
+            <span>{property.addressLabel || "Location available on request"}</span>
+          </p>
+
+          {property.description && (
+            <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-slate-400 [html.light_&]:text-[#555d6b]">
+              {property.description}
+            </p>
+          )}
+        </div>
+
+        {/* Specifications and Actions */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 [html.light_&]:border-[#E8E5E0]">
+          <div className="flex items-center gap-4 text-xs font-mono text-slate-400 [html.light_&]:text-[#706D68]">
+            <span className="flex items-center gap-1.5">
+              <Bed size={14} className="text-legacy-red" />
+              <strong className="text-white [html.light_&]:text-[#121316]">{property.bedrooms}</strong> Beds
+            </span>
+            <span className="h-3 w-px bg-white/15 [html.light_&]:bg-black/10" />
+            <span className="flex items-center gap-1.5">
+              <Bath size={14} className="text-legacy-red" />
+              <strong className="text-white [html.light_&]:text-[#121316]">{property.bathrooms}</strong> Baths
+            </span>
+            {property.area > 0 && (
+              <>
+                <span className="h-3 w-px bg-white/15 [html.light_&]:bg-black/10" />
+                <span className="flex items-center gap-1.5">
+                  <Maximize2 size={13} className="text-legacy-red" />
+                  <strong className="text-white [html.light_&]:text-[#121316]">{property.area.toLocaleString()}</strong> sq ft
+                </span>
+              </>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/property/${property.id}`}
+              className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-legacy-red hover:text-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:hover:bg-[#EFECE6] [html.light_&]:text-[#181818]"
+            >
+              View Details
+            </Link>
+            <Link
+              href={`/property/${property.id}#apply`}
+              className="rounded-xl bg-button px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-button-hover shadow-sm"
+            >
+              Enquire
+            </Link>
+          </div>
         </div>
       </div>
     </article>
   );
 }
 
-function PropertyImage({ property, className }: { property: PropertyViewModel; className: string }) {
-  return (
-    <div className={cn("relative w-full overflow-hidden bg-black/60", className)}>
-      <Image
-        src={property.featuredImage ?? fallbackImage}
-        alt={property.title}
-        fill
-        sizes="(max-width: 768px) 100vw, 33vw"
-        className="object-cover transition duration-700 group-hover:scale-105"
-        unoptimized={!canOptimizeImage(property.featuredImage ?? fallbackImage)}
-      />
-      <div className="absolute bottom-3 left-3 rounded-md border border-white/15 bg-black/75 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-        {property.propertyType}
-      </div>
-    </div>
-  );
-}
-
-function SpecGrid({ property }: { property: PropertyViewModel }) {
-  return (
-    <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center text-xs font-mono [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5]">
-      <Spec icon={<Bed size={14} />} label="Beds" value={property.bedrooms.toString()} />
-      <Spec icon={<Bath size={14} />} label="Baths" value={property.bathrooms.toString()} />
-      <Spec icon={<Maximize2 size={13} />} label="Area" value={`${property.area.toLocaleString()} sq ft`} />
-    </div>
-  );
-}
-
-function Spec({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
-  return (
-    <div className="min-w-0">
-      <span className="block text-[10px] font-bold uppercase text-slate-400 [html.light_&]:text-[#7a828e]">{label}</span>
-      <span className="mt-1 flex items-center justify-center gap-1 text-xs font-bold text-white [html.light_&]:text-[#121316]">
-        <span className="text-legacy-red">{icon}</span>
-        <span className="truncate">{value}</span>
-      </span>
-    </div>
-  );
-}
-
 function StatusBadge({ status }: { status: PropertyStatus }) {
-  const className =
-    status === PropertyStatus.AVAILABLE
-    || status === PropertyStatus.AVAILABLE_FOR_SALE
-      ? "border-emerald-500/40 bg-emerald-50 text-emerald-700 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300"
-      : status === PropertyStatus.AVAILABLE_FOR_RENT
-        ? "border-amber-500/40 bg-amber-50 text-amber-700 [html.dark_&]:border-amber-500/40 [html.dark_&]:bg-amber-500/10 [html.dark_&]:text-amber-300"
-        : status === PropertyStatus.MORTGAGES
-          ? "border-emerald-600/40 bg-emerald-50 text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300"
-          : status === PropertyStatus.SOLD
-            ? "border-slate-400/30 bg-slate-100 text-slate-600 [html.dark_&]:border-slate-500/30 [html.dark_&]:bg-slate-500/10 [html.dark_&]:text-slate-300"
-            : "border-amber-500/40 bg-amber-50 text-amber-700 [html.dark_&]:border-amber-500/40 [html.dark_&]:bg-amber-500/10 [html.dark_&]:text-amber-300";
+  const getBadgeStyle = () => {
+    switch (status) {
+      case PropertyStatus.AVAILABLE:
+      case PropertyStatus.AVAILABLE_FOR_SALE:
+        return "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 [html.light_&]:border-emerald-600/30 [html.light_&]:bg-emerald-50 [html.light_&]:text-emerald-800";
+      case PropertyStatus.AVAILABLE_FOR_RENT:
+        return "border-amber-500/40 bg-amber-500/15 text-amber-300 [html.light_&]:border-amber-600/30 [html.light_&]:bg-amber-50 [html.light_&]:text-amber-800";
+      case PropertyStatus.MORTGAGES:
+        return "border-sky-500/40 bg-sky-500/15 text-sky-300 [html.light_&]:border-sky-600/30 [html.light_&]:bg-sky-50 [html.light_&]:text-sky-800";
+      case PropertyStatus.SOLD:
+      case PropertyStatus.RENTED:
+        return "border-slate-500/30 bg-slate-500/15 text-slate-300 [html.light_&]:border-slate-400/30 [html.light_&]:bg-slate-100 [html.light_&]:text-slate-700";
+      default:
+        return "border-slate-500/30 bg-slate-500/15 text-slate-300 [html.light_&]:border-slate-400/30 [html.light_&]:bg-slate-100 [html.light_&]:text-slate-700";
+    }
+  };
 
   return (
-    <span className={cn("shrink-0 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md",
+        getBadgeStyle()
+      )}
+    >
       {status}
     </span>
+  );
+}
+
+function CategoryPill({
+  active,
+  count,
+  label,
+  onClick,
+}: {
+  active: boolean;
+  count: number;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all",
+        active
+          ? "bg-button text-white shadow-sm"
+          : "border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:border-white/20 [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:text-[#555d6b] [html.light_&]:hover:text-[#181818] [html.light_&]:hover:border-[#D5CFC5]"
+      )}
+    >
+      <span>{label}</span>
+      <span
+        className={cn(
+          "rounded-md px-1.5 py-0.5 text-[10px] font-mono font-bold",
+          active
+            ? "bg-white/20 text-white"
+            : "bg-white/10 text-slate-400 [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#857F77]"
+        )}
+      >
+        {count}
+      </span>
+    </button>
   );
 }
 
@@ -467,8 +757,10 @@ function IconButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "grid h-9 w-9 place-items-center rounded-lg transition-all",
-        active ? "bg-button text-white" : "text-slate-400 hover:text-white [html.light_&]:text-slate-600 [html.light_&]:hover:text-slate-950",
+        "grid h-8 w-8 place-items-center rounded-lg transition-all",
+        active
+          ? "bg-button text-white shadow-xs"
+          : "text-slate-400 hover:text-white [html.light_&]:text-[#857F77] [html.light_&]:hover:text-[#181818]"
       )}
       aria-label={label}
       title={label}
@@ -478,45 +770,68 @@ function IconButton({
   );
 }
 
-function FilterChip({ active, children, onClick }: { active: boolean; children: ReactNode; onClick: () => void }) {
+function LoadingSkeleton() {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "rounded-full border px-3 py-1.5 text-xs font-semibold transition",
-        active
-          ? "border-button bg-button text-white"
-          : "border-white/10 bg-white/[0.03] text-slate-300 hover:text-white [html.light_&]:border-black/10 [html.light_&]:bg-black/[0.03] [html.light_&]:text-[#555d6b] [html.light_&]:hover:text-slate-900",
-      )}
-    >
-      {children}
-    </button>
+    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {[1, 2, 3, 4, 5, 6].map((i) => (
+        <div
+          key={i}
+          className="animate-pulse overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0]"
+        >
+          <div className="aspect-[16/10] w-full bg-white/5 [html.light_&]:bg-black/[0.04]" />
+          <div className="p-6 space-y-4">
+            <div className="h-6 w-1/3 rounded-md bg-white/10 [html.light_&]:bg-black/[0.06]" />
+            <div className="h-5 w-3/4 rounded-md bg-white/10 [html.light_&]:bg-black/[0.06]" />
+            <div className="h-4 w-1/2 rounded-md bg-white/5 [html.light_&]:bg-black/[0.04]" />
+            <div className="h-10 w-full rounded-xl bg-white/5 [html.light_&]:bg-black/[0.04]" />
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <div className="h-9 rounded-xl bg-white/10 [html.light_&]:bg-black/[0.06]" />
+              <div className="h-9 rounded-xl bg-white/10 [html.light_&]:bg-black/[0.06]" />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
-function CardLink({ children, href, primary = false }: { children: ReactNode; href: string; primary?: boolean }) {
+function EmptyState({
+  title,
+  text,
+  hasActiveFilters = false,
+  onReset,
+}: {
+  title: string;
+  text: string;
+  hasActiveFilters?: boolean;
+  onReset?: () => void;
+}) {
   return (
-    <Link
-      href={href}
-      className={cn(
-        "rounded-xl py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition",
-        primary
-          ? "bg-button hover:bg-button-hover text-white"
-          : "border border-white/15 bg-white/5 hover:border-legacy-red [html.light_&]:border-black/15 [html.light_&]:bg-black/[0.03] [html.light_&]:text-[#121316]",
+    <div className="mt-10 rounded-2xl border border-white/10 bg-[#0e0e14]/70 p-12 text-center backdrop-blur-xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/5 [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5]">
+        <Building2 size={26} className="text-legacy-red" />
+      </div>
+      <h3 className="mt-4 text-xl font-bold text-white [html.light_&]:text-[#121316]">{title}</h3>
+      <p className="mx-auto mt-2 max-w-md text-sm text-slate-400 [html.light_&]:text-[#6E6A63] leading-relaxed">
+        {text}
+      </p>
+      {hasActiveFilters && onReset && (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex items-center gap-2 rounded-xl bg-button px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-button-hover transition shadow-sm"
+          >
+            Clear All Filters
+          </button>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:border-legacy-red transition [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
+          >
+            Contact Mayfair Desk
+          </Link>
+        </div>
       )}
-    >
-      {children}
-    </Link>
-  );
-}
-
-function StatePanel({ title, text }: { title: string; text: string }) {
-  return (
-    <div className="mt-12 rounded-2xl border border-white/10 bg-black/40 p-12 text-center [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white">
-      <Building2 size={36} className="mx-auto mb-4 text-slate-500 [html.light_&]:text-slate-400" />
-      <h3 className="text-lg font-bold text-white [html.light_&]:text-[#121316]">{title}</h3>
-      <p className="mx-auto mt-2 max-w-md text-sm text-slate-400 [html.light_&]:text-[#555d6b]">{text}</p>
     </div>
   );
 }
@@ -541,10 +856,11 @@ function Pagination({
   onPageChange: (page: number) => void;
 }) {
   return (
-    <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-2xl sm:flex-row [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white">
-      <div className="text-xs font-mono text-slate-400 [html.light_&]:text-[#555d6b]">
-        Showing <strong className="text-white [html.light_&]:text-[#121316]">{startRecord}</strong>-<strong className="text-white [html.light_&]:text-[#121316]">{endRecord}</strong> of{" "}
-        <strong className="text-white [html.light_&]:text-[#121316]">{filteredCount}</strong>
+    <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0e0e14]/90 p-4 backdrop-blur-2xl sm:flex-row [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
+      <div className="text-xs font-mono text-slate-400 [html.light_&]:text-[#6E6A63]">
+        Showing <strong className="text-white [html.light_&]:text-[#121316]">{startRecord}</strong>–
+        <strong className="text-white [html.light_&]:text-[#121316]">{endRecord}</strong> of{" "}
+        <strong className="text-white [html.light_&]:text-[#121316]">{filteredCount}</strong> prime properties
       </div>
       <div className="flex items-center gap-1.5">
         <IconButton active={false} label="Previous page" onClick={() => onPageChange(currentPage - 1)}>
@@ -556,10 +872,10 @@ function Pagination({
             type="button"
             onClick={() => onPageChange(page)}
             className={cn(
-              "grid h-9 w-9 place-items-center rounded-xl text-xs font-bold",
+              "grid h-8 w-8 place-items-center rounded-xl text-xs font-bold transition",
               currentPage === page
-                ? "bg-button text-white"
-                : "border border-white/10 bg-white/5 text-slate-400 hover:text-white [html.light_&]:border-black/10 [html.light_&]:bg-black/[0.03] [html.light_&]:text-[#555d6b]",
+                ? "bg-button text-white shadow-xs"
+                : "border border-white/10 bg-white/5 text-slate-400 hover:text-white [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#6E6A63] [html.light_&]:hover:text-[#181818]"
             )}
           >
             {page}
@@ -569,7 +885,7 @@ function Pagination({
           <ChevronRight size={16} />
         </IconButton>
       </div>
-      <div className="hidden items-center gap-2 font-mono text-xs text-slate-400 [html.light_&]:text-[#555d6b] lg:flex">
+      <div className="hidden items-center gap-2 font-mono text-xs text-slate-400 [html.light_&]:text-[#6E6A63] lg:flex">
         <span>Per page</span>
         {[6, 9, 12].map((size) => (
           <button
@@ -577,10 +893,10 @@ function Pagination({
             type="button"
             onClick={() => setItemsPerPage(size)}
             className={cn(
-              "rounded-lg px-2.5 py-1 text-[11px] font-bold",
+              "rounded-lg px-2.5 py-1 text-[11px] font-bold transition",
               itemsPerPage === size
-                ? "bg-white/20 text-white [html.light_&]:bg-black/10 [html.light_&]:text-[#121316]"
-                : "text-slate-500 hover:text-slate-300 [html.light_&]:text-slate-400 [html.light_&]:hover:text-slate-800",
+                ? "bg-white/20 text-white [html.light_&]:bg-[#EFECE6] [html.light_&]:text-[#121316]"
+                : "text-slate-500 hover:text-slate-300 [html.light_&]:text-[#857F77] [html.light_&]:hover:text-[#181818]"
             )}
           >
             {size}

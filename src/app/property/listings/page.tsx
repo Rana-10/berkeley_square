@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 
 export default function PropertyListingsPage() {
   return (
-    <main className="pt-32 pb-24 select-none">
+    <main className="pt-32 sm:pt-40 pb-24 min-h-screen [html.light_&]:bg-[#F7F5F2]">
       <div className="container">
         {/* Back navigation */}
         <div className="mb-6">
           <Link
             href="/property"
-            className="inline-flex items-center gap-2 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 py-1.5 text-xs font-bold uppercase tracking-wider text-theme-muted hover:text-theme-primary transition-colors"
           >
             <ArrowLeft size={14} /> Back to Property Overview
           </Link>

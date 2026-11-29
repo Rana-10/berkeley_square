@@ -2,19 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PropertyJourneyNav } from "@/components/property/PropertyJourneyNav";
 import { PropertyListingsHub } from "@/components/property/PropertyListingsHub";
-import { DashList, EditorialRow } from "@/components/ui/Editorial";
 import { ShimmerCard } from "@/components/ui/ShimmerCard";
-
-const propertyServices = [
-  {
-    title: "Rental & Management",
-    items: ["Tenant sourcing", "Rental administration", "Maintenance coordination", "Property management"]
-  },
-  {
-    title: "Sale & Acquisition",
-    items: ["Property sourcing", "Purchase support", "Marketing", "Sales coordination"]
-  }
-];
 
 export const metadata: Metadata = {
   title: "Property Sourcing & Prime Listings",
@@ -27,21 +15,15 @@ export default function PropertyPage() {
       <section className="container pb-24">
         <PropertyJourneyNav className="mb-12 lg:mb-16" />
 
-        <header className="max-w-4xl">
-          <p className="eyebrow mb-5">Property Services</p>
-          <h1 className="display text-4xl leading-[1.1] text-theme-primary sm:text-5xl lg:text-6xl">Property Transactions</h1>
+        <header className="max-w-4xl mb-12 lg:mb-16">
+          <p className="eyebrow mb-4">Prime Real Estate</p>
+          <h1 className="display text-4xl leading-[1.1] text-theme-primary sm:text-5xl lg:text-6xl">
+            Property Transactions
+          </h1>
+          <p className="mt-5 text-base sm:text-lg text-theme-secondary max-w-2xl leading-relaxed">
+            Curated prime London residences, commercial assets, and international acquisition opportunities structured for discerning investors and capital partners.
+          </p>
         </header>
-
-        {/* Service sections */}
-        <div className="mt-12 mb-20 border-t border-theme-primary lg:mb-28">
-          {propertyServices.map((service) => (
-            <EditorialRow
-              key={service.title}
-              intro={<h2 className="display text-2xl leading-tight text-theme-primary sm:text-3xl">{service.title}</h2>}
-              details={<DashList items={service.items} />}
-            />
-          ))}
-        </div>
 
         {/* Listings, added by the client through the admin area */}
         <PropertyListingsHub />
