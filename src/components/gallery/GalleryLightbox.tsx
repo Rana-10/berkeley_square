@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import Image from "next/image";
-import { createContext, type ReactNode, useContext, useMemo, useState } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { galleryImages } from "@/data/gallery";
 
 type GalleryImage = (typeof galleryImages)[number];
@@ -48,7 +48,7 @@ export function GalleryLightboxTrigger({ image, children }: { image: GalleryImag
   const { openImage } = useGalleryLightbox();
 
   return (
-    <button onClick={() => openImage(image)} className="focus-ring group relative aspect-[4/3] overflow-hidden border border-legacy-border bg-legacy-panel text-left">
+    <button type="button" onClick={() => openImage(image)} className="focus-ring portfolio-item">
       {children}
     </button>
   );
@@ -56,19 +56,24 @@ export function GalleryLightboxTrigger({ image, children }: { image: GalleryImag
 
 function GalleryLightboxModal() {
   const { active, closeImage } = useGalleryLightbox();
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (active && !dialog.current?.open) dialog.current?.showModal();
+  }, [active]);
 
   if (!active) {
     return null;
   }
 
   return (
-    <div className="fixed inset-0 z-[80] grid place-items-center bg-black/90 p-4" role="dialog" aria-modal="true">
-      <button onClick={closeImage} className="focus-ring absolute right-5 top-5 grid h-11 w-11 place-items-center border border-legacy-border bg-white/10" aria-label="Close image">
+    <dialog ref={dialog} onClose={closeImage} aria-label={active.category} className="portfolio-dialog">
+      <button onClick={() => dialog.current?.close()} className="focus-ring absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center bg-black/80 text-white" aria-label="Close image">
         <X />
       </button>
       <div className="relative h-[78vh] w-full max-w-5xl">
         <Image src={active.src} alt={active.alt} fill sizes="90vw" className="object-contain" />
       </div>
-    </div>
+    </dialog>
   );
 }

@@ -67,10 +67,10 @@ export function CookieConsentBanner() {
           className="fixed bottom-4 inset-x-0 px-3 sm:bottom-6 sm:px-6 z-[90] pointer-events-none select-none font-sans"
           suppressHydrationWarning
         >
-          <div className="pointer-events-auto mx-auto w-full max-w-3xl relative flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 rounded-2xl sm:rounded-full border border-white/15 bg-black/95 [html.light_&]:bg-white/95 [html.light_&]:border-[#E4DFD4] px-4 py-3 sm:px-6 sm:py-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(225,18,45,0.15)] [html.light_&]:shadow-[0_20px_40px_rgba(0,0,0,0.08),0_0_20px_rgba(225,18,45,0.08)] backdrop-blur-2xl">
+          <div className="office-consent pointer-events-auto mx-auto flex w-full max-w-3xl flex-col gap-3 border border-theme-border bg-theme-surface px-4 py-3 shadow-lg md:flex-row md:items-center">
             {/* Left: Icon & Cookie Description */}
             <div className="flex items-center gap-3 text-left">
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-legacy-red/40 bg-legacy-red/10 text-legacy-red shrink-0 shadow-[0_0_10px_rgba(225,18,45,0.3)]">
+              <div className="hidden shrink-0 text-button sm:block">
                 <Cookie size={15} />
               </div>
               <p className="text-[11px] sm:text-xs text-slate-300 [html.light_&]:text-[#4A4844] leading-snug">
@@ -90,21 +90,21 @@ export function CookieConsentBanner() {
               <button
                 type="button"
                 onClick={handleAccept}
-                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-full bg-button px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-button-hover active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-sm bg-button px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-button-hover active:scale-[0.98] whitespace-nowrap"
               >
                 Accept All
               </button>
               <button
                 type="button"
                 onClick={handleEssentialOnly}
-                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-full border border-white/15 [html.light_&]:border-[#D8D3C8] bg-white/5 [html.light_&]:bg-[#F7F5F2] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 [html.light_&]:text-[#222222] transition-all hover:bg-white/10 [html.light_&]:hover:bg-[#ECE7DE] hover:text-white [html.light_&]:hover:text-black active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] [@media(pointer:fine)]:min-h-0 flex-1 sm:flex-initial rounded-sm border border-white/15 [html.light_&]:border-[#D8D3C8] bg-white/5 [html.light_&]:bg-[#F7F5F2] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 [html.light_&]:text-[#222222] transition-all hover:bg-white/10 [html.light_&]:hover:bg-[#ECE7DE] hover:text-white [html.light_&]:hover:text-black active:scale-[0.98] whitespace-nowrap"
               >
                 Essential
               </button>
               <button
                 type="button"
                 onClick={handleEssentialOnly}
-                className="grid h-11 w-11 [@media(pointer:fine)]:h-7 [@media(pointer:fine)]:w-7 shrink-0 place-items-center rounded-full text-slate-400 [html.light_&]:text-[#666460] hover:bg-white/10 [html.light_&]:hover:bg-black/5 hover:text-white [html.light_&]:hover:text-black transition-colors"
+                className="grid h-11 w-11 [@media(pointer:fine)]:h-7 [@media(pointer:fine)]:w-7 shrink-0 place-items-center rounded-sm text-slate-400 [html.light_&]:text-[#666460] hover:bg-white/10 [html.light_&]:hover:bg-black/5 hover:text-white [html.light_&]:hover:text-black transition-colors"
                 aria-label="Dismiss cookie notice"
               >
                 <X size={14} />

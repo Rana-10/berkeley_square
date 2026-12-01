@@ -233,7 +233,7 @@ export function PropertyListingsHub({
 
         {properties.length > 0 && (
           <div className="flex items-center gap-3 shrink-0">
-            <div className="flex items-center gap-1 rounded-xl border border-white/15 bg-black/40 p-1 backdrop-blur-md [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5]">
+            <div className="flex items-center gap-1 rounded-sm border border-white/15 bg-black/40 p-1 backdrop-blur-md [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5]">
               <IconButton active={viewMode === "grid"} label="Grid view" onClick={() => setViewMode("grid")}>
                 <LayoutGrid size={16} />
               </IconButton>
@@ -241,7 +241,7 @@ export function PropertyListingsHub({
                 <List size={16} />
               </IconButton>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 font-mono text-xs text-slate-300 [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]">
+            <div className="rounded-sm border border-white/10 bg-white/[0.04] px-4 py-2 font-mono text-xs text-slate-300 [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]">
               <span className="font-bold text-white [html.light_&]:text-[#121316]">{filteredProperties.length}</span>{" "}
               {filteredProperties.length === 1 ? "Property" : "Properties"}
             </div>
@@ -283,7 +283,7 @@ export function PropertyListingsHub({
           )}
 
           {/* Interactive Search & Filter Ribbon */}
-          <div className="rounded-2xl border border-white/10 bg-[#0e0e14]/90 p-4 sm:p-5 backdrop-blur-xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+          <div className="rounded-md border border-white/10 bg-[#0e0e14]/90 p-4 sm:p-5 backdrop-blur-xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
               {/* Search Bar */}
               <div className="relative sm:col-span-2 lg:col-span-5">
@@ -295,8 +295,9 @@ export function PropertyListingsHub({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search by location, keyword, or address"
                   placeholder="Search by location, keyword, or address..."
-                  className="w-full rounded-xl border border-white/15 bg-black/40 pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818] [html.light_&]:placeholder-[#857F77]"
+                  className="w-full rounded-sm border border-white/15 bg-black/40 pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818] [html.light_&]:placeholder-[#857F77]"
                 />
                 {searchQuery && (
                   <button
@@ -314,8 +315,9 @@ export function PropertyListingsHub({
               <div className="sm:col-span-1 lg:col-span-3">
                 <select
                   value={selectedMarket}
+                  aria-label="Filter by property market"
                   onChange={(e) => setSelectedMarket(e.target.value as PropertyMarketOption)}
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
+                  className="w-full rounded-sm border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
                 >
                   <option value="All">All Prime Markets</option>
                   {propertyMarketOptions
@@ -332,8 +334,9 @@ export function PropertyListingsHub({
               <div className="sm:col-span-1 lg:col-span-3">
                 <select
                   value={sortBy}
+                  aria-label="Sort properties"
                   onChange={(e) => setSortBy(e.target.value as SortMode)}
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
+                  className="w-full rounded-sm border border-white/15 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
                 >
                   <option value="created-desc">Sort: Newest First</option>
                   <option value="price-desc">Sort: Price High to Low</option>
@@ -349,7 +352,7 @@ export function PropertyListingsHub({
                   onClick={resetFilters}
                   disabled={!hasActiveFilters}
                   className={cn(
-                    "w-full lg:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider transition",
+                    "w-full lg:w-auto inline-flex items-center justify-center gap-1.5 rounded-sm border px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider transition",
                     hasActiveFilters
                       ? "border-legacy-red/50 bg-legacy-red/10 text-legacy-red hover:bg-legacy-red hover:text-white"
                       : "border-white/10 bg-transparent text-slate-500 opacity-50 cursor-not-allowed [html.light_&]:border-black/10 [html.light_&]:text-[#857F77]"
@@ -466,7 +469,7 @@ export function PropertyListingsHub({
 
 function PropertyCard({ property }: { property: PropertyViewModel }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] [html.light_&]:hover:border-[#D5CFC5]">
+    <article className="group relative flex flex-col overflow-hidden rounded-md border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] [html.light_&]:hover:border-[#D5CFC5]">
       {/* Featured Media */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/40">
         <Image
@@ -493,7 +496,7 @@ function PropertyCard({ property }: { property: PropertyViewModel }) {
         {/* Bottom Tag if Mortgage Eligible */}
         {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
           <div className="absolute bottom-3 left-3 z-10">
-            <span className="inline-flex items-center rounded-md border border-emerald-500/40 bg-emerald-950/80 backdrop-blur-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300 [html.light_&]:border-emerald-600/40 [html.light_&]:bg-emerald-50 [html.light_&]:text-emerald-900">
+            <span className="inline-flex items-center rounded-md border border-stone-500/40 bg-stone-950/80 backdrop-blur-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-stone-300 [html.light_&]:border-stone-600/40 [html.light_&]:bg-stone-50 [html.light_&]:text-stone-900">
               Mortgage Eligible
             </span>
           </div>
@@ -509,8 +512,8 @@ function PropertyCard({ property }: { property: PropertyViewModel }) {
             </span>
           </div>
 
-          <h3 className="mt-2 text-base sm:text-lg font-bold text-white group-hover:text-legacy-red transition-colors [html.light_&]:text-[#121316] line-clamp-1">
-            <Link href={`/property/${property.id}`} className="focus:outline-none">
+          <h3 className="display mt-2 text-xl sm:text-2xl text-white group-hover:text-legacy-red transition-colors [html.light_&]:text-[#121316] line-clamp-2">
+            <Link href={`/property/${property.id}`} className="focus-ring">
               {property.title}
             </Link>
           </h3>
@@ -523,7 +526,7 @@ function PropertyCard({ property }: { property: PropertyViewModel }) {
 
         {/* Specifications Strip */}
         <div className="mt-5">
-          <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-center font-mono [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5]">
+          <div className="grid grid-cols-3 gap-2 border-y border-theme-border py-3 text-center">
             <div className="min-w-0">
               <span className="block text-[10px] font-bold uppercase text-slate-400 [html.light_&]:text-[#857F77]">
                 Beds
@@ -557,13 +560,13 @@ function PropertyCard({ property }: { property: PropertyViewModel }) {
           <div className="mt-5 grid grid-cols-2 gap-2.5">
             <Link
               href={`/property/${property.id}`}
-              className="rounded-xl border border-white/15 bg-white/5 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:border-legacy-red hover:text-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:hover:bg-[#EFECE6] [html.light_&]:text-[#181818]"
+              className="rounded-sm border border-white/15 bg-white/5 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:border-legacy-red hover:text-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:hover:bg-[#EFECE6] [html.light_&]:text-[#181818]"
             >
               View Details
             </Link>
             <Link
               href={`/property/${property.id}#apply`}
-              className="rounded-xl bg-button py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:bg-button-hover shadow-sm"
+              className="rounded-sm bg-button py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:bg-button-hover shadow-sm"
             >
               Enquire
             </Link>
@@ -576,7 +579,7 @@ function PropertyCard({ property }: { property: PropertyViewModel }) {
 
 function PropertyListRow({ property }: { property: PropertyViewModel }) {
   return (
-    <article className="group relative flex flex-col md:flex-row overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.08)] [html.light_&]:hover:border-[#D5CFC5]">
+    <article className="group relative flex flex-col md:flex-row overflow-hidden rounded-md border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0] [html.light_&]:shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.08)] [html.light_&]:hover:border-[#D5CFC5]">
       {/* Featured Media */}
       <div className="relative md:w-72 lg:w-80 shrink-0 aspect-[16/10] md:aspect-auto overflow-hidden bg-black/40">
         <Image
@@ -613,7 +616,7 @@ function PropertyListRow({ property }: { property: PropertyViewModel }) {
               </h3>
             </div>
             {isMortgageProperty(property) && property.status !== PropertyStatus.MORTGAGES && (
-              <span className="rounded-full border border-emerald-600/40 bg-emerald-50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-800 [html.dark_&]:border-emerald-500/40 [html.dark_&]:bg-emerald-500/10 [html.dark_&]:text-emerald-300">
+              <span className="rounded-full border border-stone-600/40 bg-stone-50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-stone-800 [html.dark_&]:border-stone-500/40 [html.dark_&]:bg-stone-500/10 [html.dark_&]:text-stone-300">
                 Mortgage Eligible
               </span>
             )}
@@ -657,13 +660,13 @@ function PropertyListRow({ property }: { property: PropertyViewModel }) {
           <div className="flex items-center gap-2">
             <Link
               href={`/property/${property.id}`}
-              className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-legacy-red hover:text-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:hover:bg-[#EFECE6] [html.light_&]:text-[#181818]"
+              className="rounded-sm border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-legacy-red hover:text-legacy-red [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:hover:bg-[#EFECE6] [html.light_&]:text-[#181818]"
             >
               View Details
             </Link>
             <Link
               href={`/property/${property.id}#apply`}
-              className="rounded-xl bg-button px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-button-hover shadow-sm"
+              className="rounded-sm bg-button px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-button-hover shadow-sm"
             >
               Enquire
             </Link>
@@ -679,7 +682,7 @@ function StatusBadge({ status }: { status: PropertyStatus }) {
     switch (status) {
       case PropertyStatus.AVAILABLE:
       case PropertyStatus.AVAILABLE_FOR_SALE:
-        return "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 [html.light_&]:border-emerald-600/30 [html.light_&]:bg-emerald-50 [html.light_&]:text-emerald-800";
+        return "border-stone-500/40 bg-stone-500/15 text-stone-300 [html.light_&]:border-stone-600/30 [html.light_&]:bg-stone-50 [html.light_&]:text-stone-800";
       case PropertyStatus.AVAILABLE_FOR_RENT:
         return "border-amber-500/40 bg-amber-500/15 text-amber-300 [html.light_&]:border-amber-600/30 [html.light_&]:bg-amber-50 [html.light_&]:text-amber-800";
       case PropertyStatus.MORTGAGES:
@@ -720,7 +723,7 @@ function CategoryPill({
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all",
+        "inline-flex items-center gap-2 rounded-sm px-3.5 py-2 text-xs font-semibold transition-all",
         active
           ? "bg-button text-white shadow-sm"
           : "border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:border-white/20 [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:text-[#555d6b] [html.light_&]:hover:text-[#181818] [html.light_&]:hover:border-[#D5CFC5]"
@@ -776,17 +779,17 @@ function LoadingSkeleton() {
       {[1, 2, 3, 4, 5, 6].map((i) => (
         <div
           key={i}
-          className="animate-pulse overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0]"
+          className="animate-pulse overflow-hidden rounded-md border border-white/10 bg-[#0e0e14] [html.light_&]:bg-white [html.light_&]:border-[#E8E5E0]"
         >
           <div className="aspect-[16/10] w-full bg-white/5 [html.light_&]:bg-black/[0.04]" />
           <div className="p-6 space-y-4">
             <div className="h-6 w-1/3 rounded-md bg-white/10 [html.light_&]:bg-black/[0.06]" />
             <div className="h-5 w-3/4 rounded-md bg-white/10 [html.light_&]:bg-black/[0.06]" />
             <div className="h-4 w-1/2 rounded-md bg-white/5 [html.light_&]:bg-black/[0.04]" />
-            <div className="h-10 w-full rounded-xl bg-white/5 [html.light_&]:bg-black/[0.04]" />
+            <div className="h-10 w-full rounded-sm bg-white/5 [html.light_&]:bg-black/[0.04]" />
             <div className="grid grid-cols-2 gap-2 pt-2">
-              <div className="h-9 rounded-xl bg-white/10 [html.light_&]:bg-black/[0.06]" />
-              <div className="h-9 rounded-xl bg-white/10 [html.light_&]:bg-black/[0.06]" />
+              <div className="h-9 rounded-sm bg-white/10 [html.light_&]:bg-black/[0.06]" />
+              <div className="h-9 rounded-sm bg-white/10 [html.light_&]:bg-black/[0.06]" />
             </div>
           </div>
         </div>
@@ -807,8 +810,8 @@ function EmptyState({
   onReset?: () => void;
 }) {
   return (
-    <div className="mt-10 rounded-2xl border border-white/10 bg-[#0e0e14]/70 p-12 text-center backdrop-blur-xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/5 [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5]">
+    <div className="mt-10 rounded-md border border-white/10 bg-[#0e0e14]/70 p-12 text-center backdrop-blur-xl [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-white/15 bg-white/5 [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5]">
         <Building2 size={26} className="text-legacy-red" />
       </div>
       <h3 className="mt-4 text-xl font-bold text-white [html.light_&]:text-[#121316]">{title}</h3>
@@ -820,13 +823,13 @@ function EmptyState({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-2 rounded-xl bg-button px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-button-hover transition shadow-sm"
+            className="inline-flex items-center gap-2 rounded-sm bg-button px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-button-hover transition shadow-sm"
           >
             Clear All Filters
           </button>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:border-legacy-red transition [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
+            className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:border-legacy-red transition [html.light_&]:border-[#D8D2C8] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#181818]"
           >
             Contact Mayfair Desk
           </Link>
@@ -856,7 +859,7 @@ function Pagination({
   onPageChange: (page: number) => void;
 }) {
   return (
-    <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0e0e14]/90 p-4 backdrop-blur-2xl sm:flex-row [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
+    <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-md border border-white/10 bg-[#0e0e14]/90 p-4 backdrop-blur-2xl sm:flex-row [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-white [html.light_&]:shadow-sm">
       <div className="text-xs font-mono text-slate-400 [html.light_&]:text-[#6E6A63]">
         Showing <strong className="text-white [html.light_&]:text-[#121316]">{startRecord}</strong>–
         <strong className="text-white [html.light_&]:text-[#121316]">{endRecord}</strong> of{" "}
@@ -872,7 +875,7 @@ function Pagination({
             type="button"
             onClick={() => onPageChange(page)}
             className={cn(
-              "grid h-8 w-8 place-items-center rounded-xl text-xs font-bold transition",
+              "grid h-8 w-8 place-items-center rounded-sm text-xs font-bold transition",
               currentPage === page
                 ? "bg-button text-white shadow-xs"
                 : "border border-white/10 bg-white/5 text-slate-400 hover:text-white [html.light_&]:border-[#E8E5E0] [html.light_&]:bg-[#FAF8F5] [html.light_&]:text-[#6E6A63] [html.light_&]:hover:text-[#181818]"

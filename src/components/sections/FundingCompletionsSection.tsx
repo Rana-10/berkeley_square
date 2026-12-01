@@ -79,8 +79,8 @@ export function FundingCompletionsSection() {
                     <span className="rounded-full border border-white/15 [html.light_&]:border-[#E4DFD4] bg-white/5 [html.light_&]:bg-[#FAF8F5] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-slate-300 [html.light_&]:text-[#444444]">
                       {deal.type}
                     </span>
-                    <span className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-400 [html.light_&]:text-emerald-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 [html.light_&]:bg-emerald-600 animate-pulse" /> {deal.status}
+                    <span className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-400 [html.light_&]:text-stone-700">
+                      <span className="h-1.5 w-1.5 rounded-full bg-stone-400 [html.light_&]:bg-stone-600 animate-pulse" /> {deal.status}
                     </span>
                   </div>
 

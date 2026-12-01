@@ -30,8 +30,8 @@ export function LiveFundingTicker() {
               >
                 {/* Live Status Indicator */}
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-stone-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-stone-500" />
                 </span>
 
                 {/* Amount */}

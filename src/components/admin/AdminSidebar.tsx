@@ -22,7 +22,6 @@ import {
 import { cn } from "@/lib/utils";
 import { BSQLogo } from "@/components/ui/BSQLogo";
 import { AdminLogoutButton } from "@/components/admin/AdminLogoutButton";
-import { useTheme } from "@/components/theme/ThemeContext";
 
 interface AdminSidebarProps {
   unreadNotifsCount?: number;
@@ -31,7 +30,6 @@ interface AdminSidebarProps {
 
 export function AdminSidebar({ unreadNotifsCount = 0, pendingAppsCount = 0 }: AdminSidebarProps) {
   const pathname = usePathname();
-  const { theme } = useTheme();
 
   if (pathname === "/admin/login") {
     return null;
@@ -66,7 +64,7 @@ export function AdminSidebar({ unreadNotifsCount = 0, pendingAppsCount = 0 }: Ad
       <div>
         {/* Brand Header */}
         <div suppressHydrationWarning className="flex items-center gap-3 border-b border-theme-border pb-5">
-          <BSQLogo variant="mark" theme={theme} size="md" />
+          <BSQLogo variant="mark" size="md" />
           <div>
             <span className="font-display text-sm font-bold tracking-tight text-theme-primary block">
               Berkeley Square

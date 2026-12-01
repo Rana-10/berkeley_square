@@ -11,9 +11,9 @@ export const editorialSectionClass = "mt-20 lg:mt-28";
 
 type KeyFigure = { label: string; value: string; caption: string };
 
-export function KeyFigures({ items }: { items: KeyFigure[] }) {
+export function KeyFigures({ items, className }: { items: KeyFigure[]; className?: string }) {
   return (
-    <dl className="mt-14 border-y border-theme-primary lg:mt-20 lg:grid lg:grid-cols-4">
+    <dl className={cn("mt-14 border-y border-theme-primary lg:mt-20 lg:grid lg:grid-cols-4", className)}>
       {items.map((item, index) => (
         <div
           key={item.label}

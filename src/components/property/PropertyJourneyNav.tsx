@@ -14,7 +14,7 @@ export function PropertyJourneyNav({ className }: { className?: string }) {
 
   return (
     <nav aria-label="Property categories" className={cn("border-b border-theme-border", className)}>
-      <ul className="-mb-px flex gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:gap-8 [&::-webkit-scrollbar]:hidden">
+      <ul className="property-tabs -mb-px flex flex-wrap gap-x-5 sm:gap-x-8">
         {items.map((item) => {
           const active = pathname === item.href;
           return (

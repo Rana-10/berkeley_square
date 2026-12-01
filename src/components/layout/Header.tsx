@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CalendarCheck, ChevronDown, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -30,12 +30,10 @@ const navItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { theme } = useTheme();
-  const { scrollY } = useScroll();
-  
-  // The backdrop fades in smoothly on scroll
-  const backdropOpacity = useTransform(scrollY, [15, 80], [0, 1]);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -45,11 +43,30 @@ export function Header() {
   // The Escape key closes the menu (tablets and phones with keyboards)
   useEffect(() => {
     if (!open) return;
+    const wide = window.matchMedia("(min-width: 1140px)");
+    const closeOnDesktop = () => { if (wide.matches) setOpen(false); };
+    wide.addEventListener("change", closeOnDesktop);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuToggle.current?.focus();
+      }
+      if (event.key !== "Tab") return;
+      const links = drawer.current?.querySelectorAll<HTMLElement>("a[href], button");
+      const last = links?.[links.length - 1];
+      if (event.shiftKey && document.activeElement === menuToggle.current && last) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        menuToggle.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", closeOnDesktop);
+    };
   }, [open]);
 
   // Lock body scroll when mobile menu is active
@@ -70,46 +87,25 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 p-2 sm:p-2.5 transition-all duration-300" suppressHydrationWarning>
-        <nav
-          suppressHydrationWarning
-          className="relative isolate mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-4 py-1.5 sm:py-2"
-        >
-          {/* Backdrop pill: compact & refined */}
-          <motion.div
-            aria-hidden="true"
-            style={{ opacity: open ? 1 : backdropOpacity }}
-            className={cn(
-              "pointer-events-none absolute inset-0 -z-10 rounded-full backdrop-blur-xl transition-all duration-300",
-              isLight
-                ? "border border-[#E4DFD4] bg-[#F7F5F2]/95 shadow-[0_10px_30px_rgba(24,24,24,0.04),0_0_15px_rgba(225,18,45,0.04)]"
-                : "border border-white/15 bg-black/85 shadow-[0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(225,18,45,0.08)]"
-            )}
-          />
-
+      <header className="office-header" suppressHydrationWarning>
+        <nav aria-label="Main navigation" className="container office-nav">
           {/* Brand Logo with BSQ Emblem */}
           <Link
             href="/"
-            className="focus-ring group relative isolate flex items-center shrink-0"
+            aria-label="Berkeley Square Capital home"
+            className="focus-ring flex min-w-0 items-center gap-1.5 sm:gap-2"
             onClick={() => setOpen(false)}
             suppressHydrationWarning
           >
-            {/* Soft light glow so the black logo stays readable over dark parts of the hero video */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-20 -inset-y-10 -z-10 bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.78)_38%,rgba(255,255,255,0.42)_66%,rgba(255,255,255,0.12)_86%,rgba(255,255,255,0)_100%)]"
-            />
-            <BSQLogo variant="horizontal" theme={theme} size="lg" priority />
+            <BSQLogo size="sm" priority />
+            <span aria-hidden="true" className="text-sm font-semibold leading-tight text-button sm:text-base">
+              Berkeley Square Capital
+            </span>
           </Link>
 
           {/* Desktop Navigation with Animated Active Pill */}
           <div
-            className={cn(
-              "hidden items-center gap-0.5 xl:gap-1 rounded-full p-1 backdrop-blur-md min-[1140px]:flex shrink border transition-colors",
-              isLight
-                ? "border-[#E4DFD4] bg-[#ECE7DE]/75"
-                : "border-white/[0.08] bg-white/[0.03]"
-            )}
+            className="office-links hidden min-[1140px]:flex items-center"
             suppressHydrationWarning
           >
             {navItems.map((item) => {
@@ -121,6 +117,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   suppressHydrationWarning
                   className={cn(
                     "focus-ring relative rounded-full px-2.5 xl:px-3 py-1 text-xs xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
@@ -132,12 +129,7 @@ export function Header() {
                   {isActive && (
                     <motion.span
                       layoutId="activeNavPill"
-                      className={cn(
-                        "absolute inset-0 rounded-full border transition-all",
-                        isLight
-                          ? "border-legacy-red/30 bg-legacy-red/10 shadow-[0_0_6px_rgba(225,18,45,0.1)]"
-                          : "border-legacy-red/40 bg-legacy-red/20 shadow-[0_0_10px_rgba(225,18,45,0.25)]"
-                      )}
+                      className="office-current"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -180,6 +172,8 @@ export function Header() {
                   : "bg-white/10 text-white border-white/20 hover:bg-white/20"
               )}
               onClick={() => setOpen((value) => !value)}
+              ref={menuToggle}
+              aria-controls={open ? "office-menu" : undefined}
               aria-label="Toggle navigation menu"
               aria-expanded={open}
             >
@@ -212,13 +206,13 @@ export function Header() {
             />
 
             {/* Mobile Menu Panel */}
-            <motion.div
+            <motion.div ref={drawer} id="office-menu"
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
               className={cn(
-                "fixed inset-x-3 top-[80px] sm:top-[98px] z-50 max-w-md mx-auto rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl min-[1140px]:hidden overflow-y-auto overscroll-contain max-h-[calc(100vh-110px)] supports-[height:100dvh]:max-h-[calc(100dvh-110px)] border",
+                "fixed inset-x-3 top-[68px] z-50 max-w-md ml-auto rounded-md p-4 sm:p-5 shadow-2xl backdrop-blur-2xl min-[1140px]:hidden overflow-y-auto overscroll-contain max-h-[calc(100vh-110px)] supports-[height:100dvh]:max-h-[calc(100dvh-110px)] border",
                 isLight
                   ? "bg-[#FAF8F5] border-[#E4DFD4] shadow-[0_20px_50px_rgba(24,24,24,0.12)] text-[#181818]"
                   : "bg-black/95 border-white/20 text-white"
@@ -243,6 +237,7 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
                         "focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold tracking-wide transition-colors",
                         isLight
@@ -256,7 +251,7 @@ export function Header() {
                       onClick={() => setOpen(false)}
                     >
                       <span>{item.label}</span>
-                      {isActive && <Sparkles size={13} className="text-legacy-red" />}
+                      {isActive && <span aria-hidden="true" className="h-px w-5 bg-button" />}
                     </Link>
                   );
                 })}
@@ -310,13 +305,6 @@ export function Header() {
   );
 }
 
-const activePillClass = (isLight: boolean) =>
-  cn(
-    "absolute inset-0 rounded-full border transition-all",
-    isLight
-      ? "border-legacy-red/30 bg-legacy-red/10 shadow-[0_0_6px_rgba(225,18,45,0.1)]"
-      : "border-legacy-red/40 bg-legacy-red/20 shadow-[0_0_10px_rgba(225,18,45,0.25)]"
-  );
 
 /**
  * Desktop Property item: the word links to the overview, and the menu of journeys opens on hover,
@@ -397,9 +385,10 @@ function DesktopPropertyMenu({ label, isActive, isLight, pathname }: { label: st
         if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
       }}
     >
-      {isActive && <motion.span layoutId="activeNavPill" className={activePillClass(isLight)} transition={{ type: "spring", stiffness: 350, damping: 30 }} />}
+      {isActive && <motion.span layoutId="activeNavPill" className="office-current" transition={{ type: "spring", stiffness: 350, damping: 30 }} />}
       <Link
         href={PROPERTY_HREF}
+        aria-current={pathname === PROPERTY_HREF ? "page" : undefined}
         className={cn(
           "focus-ring relative z-10 flex items-center gap-1 rounded-full py-1 pl-2.5 pr-1 xl:pl-3 text-xs xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
           isActive

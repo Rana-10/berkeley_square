@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/gallery/BeforeAfterSlider";
 import { ButtonLink } from "@/components/ui/Button";
 import {
-  ClosingSection,
   DashList,
-  EditorialRow,
   KeyFigures,
   SectionIntro,
-  TextLink,
-  editorialMainClass,
-  editorialSectionClass
+  TextLink
 } from "@/components/ui/Editorial";
+import styles from "../service-page.module.css";
 
 export const metadata: Metadata = {
   title: "Asset & Portfolio Management",
@@ -86,92 +84,98 @@ const managementPhases = [
 
 export default function ConstructionPage() {
   return (
-    <main className={editorialMainClass}>
-      <div className="container pb-24">
-        {/* Introduction */}
-        <header className="max-w-4xl">
-          <p className="eyebrow mb-5">Asset &amp; Portfolio Management</p>
-          <h1 className="display text-4xl leading-[1.1] text-theme-primary sm:text-5xl lg:text-6xl">
+    <main className={`${styles.assetPage} bg-theme-surface pt-[var(--office-header-height)] lining-nums`}>
+      <header className={styles.hero}>
+        <Image src="/images/editorial/assets.webp" alt="" fill priority unoptimized className={styles.heroImage} />
+        <div className="container relative py-5 sm:py-7 lg:py-8">
+          <p className={styles.heroLabel}>Asset &amp; Portfolio Management</p>
+          <h1 className="display mt-2.5 max-w-[27ch] text-[1.95rem] leading-[1.08] sm:text-4xl lg:text-5xl">
             Active stewardship. Sustained capital growth.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-theme-secondary sm:text-lg">
+          <p className="mt-2.5 max-w-[60ch] text-base leading-normal text-white/90">
             End-to-end tenancy operations, regulatory governance, and strategic portfolio rebalancing for private clients and institutional property owners across prime UK and international markets.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <ButtonLink href="/contact" className="justify-center">
-              Consult Advisory Desk <ArrowRight size={18} />
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <ButtonLink href="/contact" variant="silver" className="border-white bg-none bg-white px-3 py-2 text-[#321820] shadow-none hover:bg-stone-100 hover:shadow-none sm:px-4">
+              Consult Advisory Desk <ArrowRight size={18} aria-hidden="true" />
             </ButtonLink>
-            <TextLink href="/appointment">Book Strategy Call</TextLink>
+            <ButtonLink href="/appointment" variant="ghost" className="border border-white/50 px-3 py-2 text-white sm:px-4">
+              Book Strategy Call
+            </ButtonLink>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Key figures */}
-        <KeyFigures items={assetMetrics} />
-
-        {/* Core disciplines */}
-        <section className={editorialSectionClass}>
-          <SectionIntro
-            eyebrow="Core Disciplines"
-            title="Integrated Property Solutions"
-            description="From day-to-day tenant care to long-term cross-border portfolio expansion, our Mayfair desk provides complete operational accountability."
-          />
-          <div className="mt-12 border-t border-theme-primary">
-            {coreServices.map((service) => (
-              <EditorialRow
-                key={service.title}
-                intro={
-                  <>
-                    <h3 className="display text-2xl leading-tight text-theme-primary sm:text-3xl">{service.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-theme-secondary sm:text-base">{service.description}</p>
-                  </>
-                }
-                details={
-                  <>
-                    <h4 className="text-sm font-semibold text-theme-primary">Key Capabilities</h4>
-                    <DashList items={service.capabilities} />
-                  </>
-                }
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Refurbishment comparison */}
-        <BeforeAfterSlider />
-
-        {/* Three-stage framework */}
-        <section className={editorialSectionClass}>
-          <SectionIntro
-            eyebrow="Execution Methodology"
-            title="3-Stage Governance Framework"
-            description="A visible route from asset onboarding through to yield maximisation and long-term value preservation."
-          />
-          <ol className="mt-12 border-t border-theme-primary lg:grid lg:grid-cols-3">
-            {managementPhases.map((phase, index) => (
-              <li
-                key={phase.title}
-                className={`border-b border-theme-border py-8 lg:border-b-0 lg:px-8 lg:py-10 lg:first:pl-0 lg:last:pr-0 ${index > 0 ? "lg:border-l" : ""}`}
-              >
-                <p className="text-xs font-semibold text-legacy-red">{phase.phase}</p>
-                <h3 className="display mt-3 text-2xl leading-tight text-theme-primary">{phase.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-theme-secondary">{phase.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* Next step */}
-        <ClosingSection
-          eyebrow="Portfolio Appraisal"
-          title="Seeking active management for your property portfolio?"
-          description="Connect with our Mayfair asset management team for a complimentary portfolio health check, compliance review, and yield analysis."
-        >
-          <ButtonLink href="/contact" className="justify-center">
-            Contact Asset Desk <ArrowRight size={18} />
-          </ButtonLink>
-          <TextLink href="/appointment">Book Consultation</TextLink>
-        </ClosingSection>
+      <div className="border-b border-theme-border">
+        <div className="container">
+          <KeyFigures items={assetMetrics} className={styles.metrics} />
+        </div>
       </div>
+
+      <section className="container py-6 sm:py-8" aria-labelledby="asset-disciplines-title">
+        <SectionIntro
+          id="asset-disciplines-title"
+          eyebrow="Core Disciplines"
+          title="Integrated Property Solutions"
+          description="From day-to-day tenant care to long-term cross-border portfolio expansion, our Mayfair desk provides complete operational accountability."
+        />
+        <div className="mt-4 border-t-2 border-button">
+          {coreServices.map((service) => (
+            <article key={service.title} className="grid gap-3 border-b border-theme-border py-4 md:grid-cols-2 md:gap-6">
+              <div>
+                <h3 className="display text-xl leading-tight text-theme-primary sm:text-2xl">{service.title}</h3>
+                <p className="mt-1.5 text-base leading-normal text-theme-secondary">{service.description}</p>
+              </div>
+              <div className="[&_ul]:mt-2 [&_ul]:space-y-1.5">
+                <h4 className="text-sm font-semibold text-button">Key Capabilities</h4>
+                <DashList items={service.capabilities} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <BeforeAfterSlider />
+
+      <section className="container py-6 sm:py-8" aria-labelledby="asset-governance-title">
+        <SectionIntro
+          id="asset-governance-title"
+          eyebrow="Execution Methodology"
+          title="3-Stage Governance Framework"
+          description="A visible route from asset onboarding through to yield maximisation and long-term value preservation."
+        />
+        <ol className="mt-4 grid md:grid-cols-3 md:gap-5">
+          {managementPhases.map((phase) => (
+            <li
+              key={phase.title}
+              className="border-t border-theme-border py-3"
+            >
+              <p className="text-xs font-semibold text-button">{phase.phase}</p>
+              <h3 className="display mt-1.5 text-xl leading-tight text-theme-primary">{phase.title}</h3>
+              <p className="mt-1.5 text-base leading-normal text-theme-secondary">{phase.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-t-2 border-button bg-theme-page-alt py-6 sm:py-8" aria-labelledby="asset-appraisal-title">
+        <div className="container flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <div className="max-w-xl">
+            <SectionIntro
+              id="asset-appraisal-title"
+              eyebrow="Portfolio Appraisal"
+              title="Seeking active management for your property portfolio?"
+              description="Connect with our Mayfair asset management team for a complimentary portfolio health check, compliance review, and yield analysis."
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <ButtonLink href="/contact">
+              Contact Asset Desk <ArrowRight size={18} aria-hidden="true" />
+            </ButtonLink>
+            <TextLink href="/appointment">Book Consultation</TextLink>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

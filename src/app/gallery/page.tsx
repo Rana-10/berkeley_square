@@ -11,7 +11,7 @@ export default function GalleryPage() {
   return (
     <main className="pt-32">
       <section className="container pb-20">
-        <SectionHeading eyebrow="Gallery" title="Selected visual references." description="Static placeholder imagery can be replaced with verified project photography." />
+        <SectionHeading as="h1" eyebrow="Gallery" title="Selected visual references." description="Static placeholder imagery can be replaced with verified project photography." />
         <GalleryGrid />
       </section>
       

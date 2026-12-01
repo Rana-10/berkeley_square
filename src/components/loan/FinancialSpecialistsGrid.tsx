@@ -1,4 +1,4 @@
-import { DashList, DetailRow, EditorialRow, SectionIntro, TextLink, editorialSectionClass } from "@/components/ui/Editorial";
+import { DashList, DetailRow, SectionIntro, TextLink } from "@/components/ui/Editorial";
 
 export const financialSpecialists = [
   {
@@ -77,37 +77,42 @@ export const financialSpecialists = [
 
 export function FinancialSpecialistsGrid() {
   return (
-    <section className={editorialSectionClass} id="specialist-divisions">
+    <section className="container py-8 sm:py-10" id="specialist-divisions" aria-labelledby="specialist-finance-title">
       <SectionIntro
+        id="specialist-finance-title"
         eyebrow="Core Lending Disciplines"
         title="Specialist Financial Solutions"
         description="Berkeley Square Capital delivers targeted lending across four distinct property finance disciplines. Each facility is custom-structured by dedicated sector specialists."
       />
 
-      <div className="mt-12 border-t border-theme-primary">
+      <div className="mt-6 border-t-2 border-button">
         {financialSpecialists.map((spec) => (
-          <EditorialRow
+          <article
             key={spec.id}
-            intro={
-              <>
-                <h3 className="display text-2xl leading-tight text-theme-primary sm:text-3xl">{spec.title}</h3>
-                <p className="mt-3 text-sm font-semibold leading-relaxed text-theme-primary">{spec.tagline}</p>
-                <p className="mt-3 text-sm leading-relaxed text-theme-secondary sm:text-base">{spec.overview}</p>
-              </>
-            }
-            details={
-              <>
-                <dl className="text-sm">
-                  <DetailRow label="Facility Size" value={spec.facilityRange} />
-                  <DetailRow label="Gearing" value={spec.maxLtv} />
-                  <DetailRow label="Timeline" value={spec.speed} />
-                </dl>
-                <h4 className="mt-8 text-sm font-semibold text-theme-primary">Capabilities</h4>
-                <DashList items={spec.highlights} />
-              </>
-            }
-            action={<TextLink href={`/loan-application?type=${spec.loanTypeParam}`}>{spec.ctaText}</TextLink>}
-          />
+            className="grid gap-3 border-b border-theme-border py-4 md:grid-cols-2 md:gap-x-6 lg:grid-cols-[1.2fr_0.85fr_1.2fr]"
+            aria-labelledby={spec.id}
+          >
+            <div className="md:row-span-2 lg:row-span-1">
+              <h3 id={spec.id} className="display text-xl leading-tight text-theme-primary sm:text-2xl">{spec.title}</h3>
+              <p className="mt-1.5 text-sm font-semibold leading-snug text-button">{spec.tagline}</p>
+              <p className="mt-1.5 text-base leading-normal text-theme-secondary">{spec.overview}</p>
+            </div>
+
+            <dl className="self-start bg-theme-page-alt px-3 text-sm [&>div]:gap-3 [&>div]:py-2 [&>div:first-child]:border-t-0 [&>div:last-child]:border-b-0 md:col-start-2 lg:row-span-2">
+              <DetailRow label="Facility Size" value={spec.facilityRange} />
+              <DetailRow label="Gearing" value={spec.maxLtv} />
+              <DetailRow label="Timeline" value={spec.speed} />
+            </dl>
+
+            <div className="md:col-start-2 lg:col-start-3 lg:row-span-2 [&_ul]:mt-2 [&_ul]:space-y-1.5">
+              <h4 className="text-sm font-semibold text-theme-primary">Capabilities</h4>
+              <DashList items={spec.highlights} />
+            </div>
+
+            <div className="md:col-start-1 lg:row-start-2">
+              <TextLink href={`/loan-application?type=${spec.loanTypeParam}`}>{spec.ctaText}</TextLink>
+            </div>
+          </article>
         ))}
       </div>
     </section>

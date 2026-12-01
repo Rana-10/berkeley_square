@@ -56,7 +56,7 @@ const formatCurrency = (value: number | null) =>
 function statusClass(status: RuleStatus) {
   switch (status) {
     case "ACTIVE":
-      return "border-emerald-300 bg-emerald-50 text-emerald-700";
+      return "border-stone-300 bg-stone-50 text-stone-700";
     case "INACTIVE":
       return "border-amber-300 bg-amber-50 text-amber-700";
     default:
@@ -252,7 +252,7 @@ export function LoanRulesManager() {
       </div>
 
       {message && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-300 bg-emerald-50 p-3 text-xs font-mono text-emerald-700">
+        <div className="flex items-center gap-2 rounded-2xl border border-stone-300 bg-stone-50 p-3 text-xs font-mono text-stone-700">
           <CheckCircle2 size={15} />
           <span>{message}</span>
         </div>

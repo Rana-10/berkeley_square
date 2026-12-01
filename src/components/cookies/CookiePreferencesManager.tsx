@@ -88,7 +88,7 @@ export function CookiePreferencesManager() {
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono font-medium text-slate-400 [html.light_&]:text-[#666460]">Current Status:</span>
           {status === "all" ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400 [html.light_&]:text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-500/30 bg-stone-500/10 px-3 py-1 text-xs font-semibold text-stone-400 [html.light_&]:text-stone-700">
               <CheckCircle2 size={13} /> All Accepted
             </span>
           ) : status === "essential" ? (
@@ -110,7 +110,7 @@ export function CookiePreferencesManager() {
           onClick={() => handleSave("all")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all active:scale-[0.98] ${
             status === "all"
-              ? "bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.35)] ring-2 ring-emerald-400/50"
+              ? "bg-button text-white ring-2 ring-stone-400/50"
               : "bg-button text-white hover:bg-button-hover"
           }`}
         >
@@ -153,8 +153,8 @@ export function CookiePreferencesManager() {
 
       {/* Real-time Feedback Banner */}
       {feedback && (
-        <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 [html.light_&]:border-emerald-600/20 [html.light_&]:bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-300 [html.light_&]:text-emerald-800 flex items-center gap-2 transition-all">
-          <Sparkles size={14} className="text-emerald-400 [html.light_&]:text-emerald-600 shrink-0" />
+        <div className="mt-4 rounded-xl border border-stone-500/30 bg-stone-500/10 [html.light_&]:border-stone-600/20 [html.light_&]:bg-stone-50 px-4 py-2.5 text-xs font-medium text-stone-300 [html.light_&]:text-stone-800 flex items-center gap-2 transition-all">
+          <Sparkles size={14} className="text-stone-400 [html.light_&]:text-stone-600 shrink-0" />
           <span>{feedback}</span>
         </div>
       )}

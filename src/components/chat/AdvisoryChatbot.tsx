@@ -322,14 +322,14 @@ export function AdvisoryChatbot() {
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <div className="relative shrink-0">
                   <BSQLogo variant="mark" size="sm" />
-                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500 border-2 border-black [html.light_&]:border-white shadow-[0_0_6px_#10b981]" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-button border-2 border-black [html.light_&]:border-white" />
                 </div>
                 <div>
                   <h3 className="font-sans text-xs sm:text-sm font-bold text-white [html.light_&]:text-[#181818] flex items-center gap-1.5">
                     <span>Berkeley Square Capital</span>
                     <Sparkles size={12} className="text-legacy-red" />
                   </h3>
-                  <span className="text-[9px] sm:text-[10px] font-mono text-emerald-400 [html.light_&]:text-emerald-700 block font-semibold">
+                  <span className="text-[9px] sm:text-[10px] font-mono text-stone-400 [html.light_&]:text-stone-700 block font-semibold">
                     Mayfair Client Desk • Online
                   </span>
                 </div>
@@ -414,7 +414,7 @@ export function AdvisoryChatbot() {
                             rel={act.external ? "noopener noreferrer" : undefined}
                             className="focus-ring inline-flex items-center gap-1.5 rounded-xl border border-white/15 [html.light_&]:border-[#D8D3C8] bg-black/60 [html.light_&]:bg-white px-3 py-2 text-[10.5px] sm:text-[11px] font-bold text-white [html.light_&]:text-[#181818] shadow-md transition-all hover:border-legacy-red hover:bg-legacy-red/20 [html.light_&]:hover:bg-legacy-red/10 [html.light_&]:hover:text-legacy-red"
                           >
-                            {act.icon === "whatsapp" && <MessageCircle size={13} className="text-emerald-400 [html.light_&]:text-emerald-600" />}
+                            {act.icon === "whatsapp" && <MessageCircle size={13} className="text-stone-400 [html.light_&]:text-stone-600" />}
                             {act.icon === "email" && <Mail size={13} className="text-legacy-red" />}
                             {act.icon === "phone" && <Phone size={13} className="text-legacy-red" />}
                             {act.icon === "appointment" && <CalendarCheck size={13} className="text-white [html.light_&]:text-legacy-red" />}

@@ -4,11 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { BSQLogo } from "@/components/ui/BSQLogo";
-import { useTheme } from "@/components/theme/ThemeContext";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -49,7 +47,7 @@ export default function AdminLoginPage() {
     <main suppressHydrationWarning className="container grid min-h-screen place-items-center py-16 text-theme-primary">
       <form suppressHydrationWarning onSubmit={submitLogin} autoComplete="off" className="w-full max-w-md rounded-2xl border border-theme-border bg-theme-surface p-8 shadow-theme-card">
         <div suppressHydrationWarning className="flex justify-center mb-6">
-          <BSQLogo variant="full" theme={theme} size="md" priority />
+          <BSQLogo size="md" priority />
         </div>
         <p className="eyebrow text-center">Admin Deal Desk</p>
         <h1 className="mt-1 text-2xl font-bold text-center">Executive Portal Sign In</h1>

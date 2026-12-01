@@ -13,7 +13,7 @@ export function SiteChrome() {
   return (
     <>
       <AdvisoryChatbot />
-      <Footer />
+      {pathname !== "/contact" && <Footer />}
     </>
   );
 }

@@ -87,8 +87,8 @@ export function AdminHeader({ title = "Deal Desk Overview", subtitle = "Berkeley
         <div>
           <h1 className="font-sans text-sm font-bold text-white leading-none flex items-center gap-2">
             <span>{title}</span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-bold text-emerald-400 uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-stone-500/30 bg-stone-500/10 px-2 py-0.5 font-mono text-[9px] font-bold text-stone-400 uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-stone-400 animate-pulse" />
               Live Server
             </span>
           </h1>

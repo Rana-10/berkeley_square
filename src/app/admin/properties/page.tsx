@@ -253,7 +253,7 @@ export default function AdminPropertiesPage() {
       <div className="rounded-2xl border border-theme-border bg-theme-surface p-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-stone-500 animate-pulse" />
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-theme-primary">
               Live Property Desks:
             </span>
@@ -297,7 +297,7 @@ export default function AdminPropertiesPage() {
               target="_blank"
               className="inline-flex items-center gap-1.5 rounded-lg border border-theme-border bg-theme-page px-3 py-1.5 text-xs font-medium text-theme-primary hover:border-legacy-red hover:text-legacy-red transition"
             >
-              <Percent size={12} className="text-emerald-500" />
+              <Percent size={12} className="text-stone-500" />
               <span>Mortgages</span>
               <ExternalLink size={11} className="text-theme-muted" />
             </Link>
@@ -603,7 +603,7 @@ export default function AdminPropertiesPage() {
             onClick={() => setActiveTab("mortgages")}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
               activeTab === "mortgages"
-                ? "bg-emerald-600 text-white"
+                ? "bg-button text-white"
                 : "border border-theme-border bg-theme-surface text-theme-muted hover:text-theme-primary"
             }`}
           >
@@ -654,7 +654,7 @@ export default function AdminPropertiesPage() {
                         </span>
                         {/* Mortgage Badge */}
                         {hasMortgage && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-500 uppercase">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-stone-500/30 bg-stone-500/10 px-2 py-0.5 text-[10px] font-bold text-stone-500 uppercase">
                             <Percent size={10} />
                             Mortgages
                           </span>

@@ -1,190 +1,102 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  FileCheck2,
-  FileSearch,
-  Handshake,
-  Landmark,
-  Layers,
-  Scale,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  Zap
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { clientJourney } from "@/data/company";
 
 export function TenDayCompletionTimeline() {
   const [activeStep, setActiveStep] = useState(0);
-
   const currentStage = clientJourney[activeStep];
   const Icon = currentStage.icon;
 
   return (
-    <section className="relative py-20 select-none overflow-hidden border-y border-white/10 [html.light_&]:border-[#E8E5DF] bg-[#0f0f14] [html.light_&]:bg-[#FAF8F5]">
-      {/* Background Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#781F32]/10 opacity-70 [html.light_&]:bg-amber-600/[0.04] blur-3xl"
-      />
-
-      <div className="container relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 px-4">
-          <p className="eyebrow mb-2">How it works</p>
-          <h2 className="display text-2xl sm:text-3xl text-white [html.light_&]:text-[#181818] font-bold leading-tight">
+    <section className="bg-theme-surface py-8 sm:py-12" aria-labelledby="client-journey-title">
+      <div className="container">
+        <header className="mb-4 max-w-2xl">
+          <p className="eyebrow text-button">How it works</p>
+          <h2 id="client-journey-title" className="display mt-2 text-3xl leading-tight sm:text-4xl">
             From first enquiry to ongoing partnership.
           </h2>
-          <p className="mt-3 text-sm text-slate-300 [html.light_&]:text-[#555555] max-w-2xl mx-auto">
+          <p className="mt-2 text-base text-theme-secondary">
             Five clear steps, from first conversation to long-term support.
           </p>
-        </div>
+        </header>
 
-        {/* Interactive Track Bar */}
-        <div className="mb-12">
-          {/* Timeline Node Selector */}
-          <div className="grid grid-cols-2 border-y border-white/15 sm:grid-cols-5 [html.light_&]:border-[#E8E5DF]">
-            {clientJourney.map((stage, idx) => {
-              const isSelected = activeStep === idx;
-              const isPassed = activeStep > idx;
-
-              return (
+        <ol className="grid grid-cols-2 gap-px border border-theme-border bg-theme-border sm:grid-cols-5">
+          {clientJourney.map((stage, index) => {
+            const isSelected = activeStep === index;
+            return (
+              <li key={stage.step} className="min-w-0 last:col-span-2 sm:last:col-span-1">
                 <button
-                  key={stage.title}
-                  onClick={() => setActiveStep(idx)}
-                  className={`group relative flex flex-col items-start border-b p-4 text-left transition-colors duration-300 last:col-span-2 sm:last:col-span-1 sm:border-b-0 ${
-                    isSelected
-                      ? "border-[#781F32] bg-[#781F32]/[0.08] [html.light_&]:border-[#781F32] [html.light_&]:bg-[#781F32]/[0.05]"
-                      : isPassed
-                      ? "border-white/15 [html.light_&]:border-[#E8E5DF] hover:text-[#B69A70] [html.light_&]:hover:text-[#781F32]"
-                      : "border-white/10 [html.light_&]:border-[#E8E5DF] hover:text-[#B69A70] [html.light_&]:hover:text-[#781F32]"
+                  type="button"
+                  aria-pressed={isSelected}
+                  aria-controls="client-journey-details"
+                  onClick={() => setActiveStep(index)}
+                  className={`focus-ring flex h-full min-h-12 w-full items-start gap-2 px-2.5 py-2.5 text-left text-sm transition-colors focus-visible:relative focus-visible:z-10 sm:px-3 ${
+                    isSelected ? "bg-button text-white" : "bg-theme-surface text-theme-primary hover:bg-theme-page-alt"
                   }`}
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#B69A70] [html.light_&]:text-[#781F32]">
-                      0{stage.step}
+                  <span className={`shrink-0 font-semibold tabular-nums ${isSelected ? "text-white" : "text-button"}`}>
+                    {String(stage.step).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold leading-tight">{stage.title}</span>
+                    <span className={`mt-1 block text-xs leading-tight ${isSelected ? "text-white/90" : "text-theme-secondary"}`}>
+                      {stage.timeframe}
                     </span>
-                    <span
-                      className={`h-2 w-2 rounded-full transition-all ${
-                        isSelected
-                          ? "bg-[#781F32] shadow-[0_0_8px_rgba(120,31,50,0.5)] [html.light_&]:bg-[#781F32]"
-                          : isPassed
-                          ? "bg-white/40 [html.light_&]:bg-black/30"
-                          : "bg-white/15 [html.light_&]:bg-black/10"
-                      }`}
-                    />
-                  </div>
-
-                  <p className="mt-2.5 font-bold text-xs text-white [html.light_&]:text-[#181818] leading-tight">
-                    {stage.title}
-                  </p>
-
-                  <span className="mt-1 font-mono text-[10px] text-slate-400 [html.light_&]:text-[#777777] block w-full">
-                    {stage.timeframe}
                   </span>
                 </button>
-              );
-            })}
+              </li>
+            );
+          })}
+        </ol>
+
+        <div id="client-journey-details" aria-live="polite" className="grid gap-4 border-x border-b border-theme-border bg-theme-page-alt p-4 md:grid-cols-2 md:gap-6 md:p-5">
+          <div>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-button">
+              <Icon size={17} aria-hidden="true" />
+              <span>Stage {String(currentStage.step).padStart(2, "0")} of {String(clientJourney.length).padStart(2, "0")}</span>
+              <span aria-hidden="true">·</span>
+              <span>{currentStage.timeframe}</span>
+            </p>
+            <h3 className="display mt-2 text-2xl leading-tight text-theme-primary">{currentStage.title}</h3>
+            <p className="mt-2 text-base leading-relaxed text-theme-secondary">{currentStage.summary}</p>
+          </div>
+          <div className="border-t border-theme-border pt-3 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+            <h4 className="eyebrow text-button">Core Stage Actions</h4>
+            <ul className="mt-2 space-y-2 text-sm text-theme-secondary">
+              {currentStage.actions.map((action) => (
+                <li key={action} className="flex items-start gap-2">
+                  <Check size={15} className="mt-0.5 shrink-0 text-button" aria-hidden="true" />
+                  {action}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Dynamic Detail Showcase Stage */}
-        <div className="grid gap-8 items-stretch">
-          {/* Selected step detail */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStep}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="h-full"
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <button
+              type="button"
+              disabled={activeStep === 0}
+              onClick={() => setActiveStep((previous) => Math.max(0, previous - 1))}
+              className="focus-ring inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-button hover:text-button-hover disabled:opacity-40"
             >
-              <div className="flex h-full flex-col justify-between border-b border-white/15 py-8 sm:py-10 [html.light_&]:border-[#E8E5DF]">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 [html.light_&]:border-[#E8E5DF] pb-6">
-                    <div className="flex items-center gap-4">
-                      <div className="text-[#B69A70] [html.light_&]:text-[#781F32]">
-                        <Icon size={24} />
-                      </div>
-                      <div>
-                        <span className="font-mono text-xs text-[#B69A70] [html.light_&]:text-[#781F32] font-bold uppercase tracking-wider">
-                          Stage 0{currentStage.step} of 0{clientJourney.length}
-                        </span>
-                        <h3 className="display text-2xl sm:text-3xl md:text-4xl text-white [html.light_&]:text-[#181818] font-bold mt-0.5">
-                          {currentStage.title}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#B69A70] [html.light_&]:text-[#781F32]">
-                      {currentStage.timeframe}
-                    </span>
-                  </div>
-
-                  <p className="mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-200 [html.light_&]:text-[#444444]">
-                    {currentStage.summary}
-                  </p>
-
-                  {/* Key Actions & Deliverables */}
-                  <div className="mt-8">
-                    <p className="eyebrow mb-3">Core Stage Actions</p>
-                    <div className="grid border-t border-white/15 sm:grid-cols-3 sm:divide-x sm:divide-white/15 [html.light_&]:border-[#E8E5DF] [html.light_&]:sm:divide-[#E8E5DF]">
-                      {currentStage.actions.map((act) => (
-                        <div
-                          key={act}
-                          className="flex items-start gap-2.5 border-b border-white/15 py-3 pr-4 text-sm text-slate-300 [html.light_&]:border-[#E8E5DF] [html.light_&]:text-[#555555] sm:border-b-0 sm:py-4 sm:pl-4 first:sm:pl-0"
-                        >
-                          <CheckCircle2 size={14} className="text-[#781F32] [html.light_&]:text-[#781F32] shrink-0 mt-0.5" />
-                          <span>{act}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Step Controls */}
-                <div className="mt-10 flex items-center justify-between border-t border-white/10 [html.light_&]:border-[#E8E5DF] pt-6">
-                  <button
-                    disabled={activeStep === 0}
-                    onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
-                    className="min-h-[44px] py-2 text-xs font-bold uppercase tracking-wider text-slate-400 [html.light_&]:text-[#777777] hover:text-white [html.light_&]:hover:text-black disabled:opacity-30 transition-colors"
-                  >
-                    ← Previous Stage
-                  </button>
-
-                  <div className="flex items-center gap-1.5">
-                    {clientJourney.map((_, i) => (
-                      <span
-                        key={i}
-                        className={`h-1.5 rounded-full transition-all ${
-                          activeStep === i ? "w-6 bg-[#781F32]" : "w-1.5 bg-white/20 [html.light_&]:bg-black/20"
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  <button
-                    disabled={activeStep === clientJourney.length - 1}
-                    onClick={() => setActiveStep((prev) => Math.min(clientJourney.length - 1, prev + 1))}
-                    className="min-h-[44px] py-2 text-xs font-bold uppercase tracking-wider text-[#B69A70] [html.light_&]:text-[#781F32] hover:text-white [html.light_&]:hover:text-black disabled:opacity-30 transition-colors"
-                  >
-                    Next Stage →
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <div className="mt-10 flex justify-center">
-          <ButtonLink href="/loan-application" className="px-8 text-xs uppercase font-bold">
-            Start Your Journey <ArrowRight size={14} />
+              <ArrowLeft size={16} aria-hidden="true" /> Previous Stage
+            </button>
+            <button
+              type="button"
+              disabled={activeStep === clientJourney.length - 1}
+              onClick={() => setActiveStep((previous) => Math.min(clientJourney.length - 1, previous + 1))}
+              className="focus-ring inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-button hover:text-button-hover disabled:opacity-40"
+            >
+              Next Stage <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+          <ButtonLink href="/loan-application" className="px-4 py-2">
+            Start Your Journey <ArrowRight size={16} aria-hidden="true" />
           </ButtonLink>
         </div>
       </div>

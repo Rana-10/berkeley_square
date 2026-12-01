@@ -15,7 +15,7 @@ export default function PropertyPage() {
       <section className="container pb-24">
         <PropertyJourneyNav className="mb-12 lg:mb-16" />
 
-        <header className="max-w-4xl mb-12 lg:mb-16">
+        <header className="chapter-cover chapter-property mb-12 lg:mb-16">
           <p className="eyebrow mb-4">Prime Real Estate</p>
           <h1 className="display text-4xl leading-[1.1] text-theme-primary sm:text-5xl lg:text-6xl">
             Property Transactions
@@ -46,7 +46,7 @@ export default function PropertyPage() {
               </div>
               <div className="relative min-h-72">
                 <Image
-                  src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80"
+                  src="/images/editorial/property.webp"
                   alt="Illustrative premium property interior"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"

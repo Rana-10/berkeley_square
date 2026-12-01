@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
-import { ScrollEnergyProgress } from "@/components/animations/ScrollEnergyProgress";
-import { SiteLoader } from "@/components/animations/SiteLoader";
 import { ThemeProvider } from "@/components/theme/ThemeContext";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap"
-});
+import "./office.css";
 
 export const metadata: Metadata = {
   title: {
@@ -35,33 +27,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={`light ${inter.variable}`} data-theme="light" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var root = document.documentElement;
-                  root.classList.remove('dark');
-                  root.classList.add('light');
-                  root.setAttribute('data-theme', 'light');
-                  root.style.colorScheme = 'light';
-                  if (sessionStorage.getItem('bsq_loader_seen')) {
-                    root.classList.add('skip-site-loader');
-                  } else {
-                    sessionStorage.setItem('bsq_loader_seen', '1');
-                  }
-                } catch(e) {}
-              })();
-            `
-          }}
-        />
-      </head>
+    <html lang="en-GB" className="light" data-theme="light" suppressHydrationWarning>
       <body className="font-sans antialiased selection:bg-legacy-red/40 selection:text-white" suppressHydrationWarning>
         <ThemeProvider>
-          <SiteLoader />
-          <ScrollEnergyProgress />
           <Header />
           <CookieConsentBanner />
           {children}

@@ -35,7 +35,7 @@ const cookieCategories = [
 
 export default function CookiesPage() {
   return (
-    <main className="pt-32 pb-24 min-h-screen bg-[#0E0E12] [html.light_&]:bg-[#F7F5F2] text-slate-200 [html.light_&]:text-[#222222]">
+    <main className="office-policy pt-32 pb-24 min-h-screen bg-[#0E0E12] [html.light_&]:bg-[#F7F5F2] text-slate-200 [html.light_&]:text-[#222222]">
       <div className="container max-w-4xl px-4 sm:px-6">
         {/* Back Link */}
         <Link
@@ -47,7 +47,7 @@ export default function CookiesPage() {
 
         {/* Header */}
         <div className="border-b border-white/10 [html.light_&]:border-[#E4DFD4] pb-8">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 [html.light_&]:border-[#D8D3C8] bg-black/40 [html.light_&]:bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/80 [html.light_&]:text-[#222222] backdrop-blur-md">
+          <div className="office-dateline mb-4">
             <Cookie size={14} className="text-legacy-red" /> UK PECR &amp; GDPR Compliant
           </div>
           <h1 className="display text-3xl sm:text-4xl md:text-5xl text-white [html.light_&]:text-[#181818] font-bold leading-tight tracking-tight">

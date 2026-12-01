@@ -77,7 +77,7 @@ export function PropertyApplicationForm({ propertyId }: { propertyId: number }) 
       />
 
       {message && (
-        <p role="status" className={formState === "error" ? "mt-4 text-sm text-red-700" : "mt-4 text-sm text-emerald-700"}>
+        <p role="status" className={formState === "error" ? "mt-4 text-sm text-red-700" : "mt-4 text-sm text-theme-primary"}>
           {message}
         </p>
       )}
