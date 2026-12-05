@@ -14,7 +14,8 @@ const leadership = {
   sardar: {
     id: "sardar-shafquat-khan",
     name: "Sardar Shafquat Khan",
-    role: "CEO of Berkeley Square Capital"
+    role: "CEO of Berkeley Square Capital",
+    contact: { email: "Sk@bsqcap.com" }
   },
   pravin: {
     id: "pravin-shah",
@@ -23,7 +24,8 @@ const leadership = {
   },
   jawad: {
     id: "jawad-sardar",
-    name: "Jawad Sardar"
+    name: "Jawad Sardar",
+    contact: { email: "Js@bsqcap.com" }
   },
   harry: {
     id: "harry",
@@ -37,7 +39,7 @@ type Leader = {
   id: string;
   name: string;
   role?: string;
-  contact?: { email: string; phone: string; phoneLabel: string };
+  contact?: { email: string; phone?: string; phoneLabel?: string };
 };
 
 function LeadershipProfile({ leader, children }: { leader: Leader; children: ReactNode }) {
@@ -65,9 +67,11 @@ function LeadershipProfile({ leader, children }: { leader: Leader; children: Rea
             <a href={`mailto:${contact.email}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
               <Mail size={16} aria-hidden="true" /> {contact.email}
             </a>
-            <a href={`tel:${contact.phone}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
-              <Phone size={16} aria-hidden="true" /> {contact.phoneLabel}
-            </a>
+            {contact.phone && (
+              <a href={`tel:${contact.phone}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
+                <Phone size={16} aria-hidden="true" /> {contact.phoneLabel}
+              </a>
+            )}
           </div>
         )}
       </div>
