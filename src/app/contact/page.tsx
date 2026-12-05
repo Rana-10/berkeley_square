@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight, Building2, CalendarCheck, Globe2, Mail, MapPin, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { ClickToLoadMap } from "@/components/ui/ClickToLoadMap";
@@ -29,7 +30,8 @@ const primaryChannels = [
 export default function ContactPage() {
   return (
     <main className="bg-theme-surface pt-[var(--office-header-height)]">
-      <header className="bg-[var(--accent-red-deep)] py-7 text-white sm:py-10">
+      <header className="photo-hero py-7 sm:py-10">
+        <Image src="/images/editorial/mayfair.webp" alt="" fill sizes="100vw" priority className="photo-hero-image" />
         <div className="container flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-white/90">Est. 2015 · London HQ</p>

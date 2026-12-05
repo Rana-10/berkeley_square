@@ -87,6 +87,15 @@ body { font-family: var(--font-sans); }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 :where(a,button,input,select,textarea):focus-visible { outline: 2px solid #9e586a; outline-offset: 3px; }
 .landing-hero :focus-visible { outline-color: white; }
+/* Page tops that reuse the home page photo and tint (Contact, Advisory, Asset Management, Trade Finance) */
+.photo-hero { position: relative; isolation: isolate; background: var(--office-ink); color: white; }
+.photo-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#29171eea 0%,#351b249c 43%,#351b2414 85%); }
+.photo-hero-image { z-index: -2; object-fit: cover; object-position: 68% 53%; }
+.photo-hero :focus-visible { outline-color: white; }
+@media (max-width: 767px) {
+  .photo-hero::after { background: linear-gradient(90deg,#29171ef2,#29171eb8); }
+  .photo-hero-image { object-position: 73% center; }
+}
 @media (max-width: 1139px) {
   .landing-title h1 { font-size: 3.6rem; }
 }

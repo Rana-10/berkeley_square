@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -27,7 +28,8 @@ type ServiceLandingProps = {
 export function ServiceLanding({ eyebrow, title, intro, servicesHeading, services, steps, ctaTitle, ctaText, ctaLabel, enquiryHref }: ServiceLandingProps) {
   return (
     <main className="bg-theme-page pt-[var(--office-header-height)] lining-nums">
-      <header className="bg-[var(--office-ink)] text-white">
+      <header className="photo-hero">
+        <Image src="/images/editorial/mayfair.webp" alt="" fill sizes="100vw" priority className="photo-hero-image" />
         <div className="container py-14 sm:py-20">
           <p className="eyebrow !text-[#e4b8c2]">{eyebrow}</p>
           <h1 className="display mt-4 max-w-[20ch] text-4xl leading-[1.1] sm:text-5xl">{title}</h1>
