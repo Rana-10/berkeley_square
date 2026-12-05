@@ -2,9 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2, Cookie, Globe2, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Source_Sans_3 } from "next/font/google";
+import { ArrowUpRight, Building2, Cookie, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { BSQLogo } from "@/components/ui/BSQLogo";
 import { company, divisions } from "@/data/company";
+
+// Footer typeface: a clean sans-serif in the style of UK financial sites, matching the main site
+const footerFont = Source_Sans_3({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -32,7 +36,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="site-footer relative overflow-hidden border-t border-white/20 bg-[var(--office-ink)] pt-20 pb-24 lg:pb-12 text-stone-200" suppressHydrationWarning>
+    <footer className={`${footerFont.className} site-footer relative overflow-hidden border-t border-white/20 bg-[var(--office-ink)] pt-20 pb-24 lg:pb-12 text-stone-200`} suppressHydrationWarning>
       <div className="container grid gap-12 lg:grid-cols-[1.3fr_0.85fr_0.85fr] relative z-10">
         {/* Brand, Tagline & London Addresses */}
         <div>
@@ -45,12 +49,12 @@ export function Footer() {
           </p>
 
           {/* Established Date & Legal Name */}
-          <div className="mt-5 text-xs text-stone-300 font-mono">
+          <div className="mt-5 text-xs text-stone-300">
             <span className="text-[#f1bfca] font-bold">Est. 2015</span> · {company.legalName}
           </div>
 
           {/* Direct Contact */}
-          <ul className="mt-5 space-y-1 lg:space-y-2 text-xs font-mono">
+          <ul className="mt-5 space-y-1 lg:space-y-2 text-xs">
             <li className="flex items-center gap-2">
               <Phone size={14} className="text-[#f1bfca] shrink-0" />
               <a href={`tel:${company.phone}`} className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold">
@@ -77,7 +81,7 @@ export function Footer() {
           </ul>
 
           {/* Trading & Registered Addresses */}
-          <div className="mt-6 space-y-3 text-xs text-stone-300 font-mono">
+          <div className="mt-6 space-y-3 text-xs text-stone-300">
             <div className="flex items-start gap-2.5 text-stone-200">
               <MapPin size={15} className="text-[#f1bfca] shrink-0 mt-0.5" />
               <div>
@@ -153,21 +157,6 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Global Footprint Hubs Badge */}
-          <div className="mt-8 border-t border-white/20 pt-4 text-xs text-stone-200">
-            <div className="flex items-center gap-2 text-white font-bold uppercase tracking-wider mb-2">
-              <Globe2 size={14} className="text-[#f1bfca]" />
-              <span>Global Footprint</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5 text-[11px] text-stone-300 font-mono">
-              {company.globalHubs.map((hub) => (
-                <span key={hub.country} className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/5 px-2 py-1 text-stone-200">
-                  <FlagImages country={hub.country} flags={hub.flags} />
-                  <span>{hub.country}</span>
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Platform Navigation & Legal Links */}
@@ -214,7 +203,7 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
           <p>© 2026 {company.legalName}. All rights reserved.</p>
           <span className="hidden sm:inline text-stone-400">|</span>
-          <div className="flex items-center gap-3 font-mono text-[11px]">
+          <div className="flex items-center gap-3 text-[11px]">
             <Link href="/privacy" className="py-3 md:py-0 hover:text-white transition-colors">Privacy Notice</Link>
             <span>·</span>
             <Link href="/cookies" className="py-3 md:py-0 hover:text-white transition-colors">Cookie Policy</Link>
@@ -228,22 +217,5 @@ export function Footer() {
         </p>
       </div>
     </footer>
-  );
-}
-
-function FlagImages({ country, flags }: { country: string; flags: string[] }) {
-  return (
-    <span className="inline-flex items-center -space-x-1">
-      {flags.map((flag) => (
-        <img
-          key={flag}
-          src={`https://flagcdn.com/w20/${flag}.png`}
-          srcSet={`https://flagcdn.com/w40/${flag}.png 2x`}
-          alt={`${country} flag`}
-          className="h-3 w-4 rounded-[1px] border border-black/10 object-cover"
-          loading="lazy"
-        />
-      ))}
-    </span>
   );
 }
