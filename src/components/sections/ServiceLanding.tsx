@@ -67,10 +67,11 @@ export function ServiceHero({
 }
 
 /** "How we work" steps band. */
-export function ServiceProcess({ steps }: { steps: ServiceStep[] }) {
+export function ServiceProcess({ steps, eyebrow }: { steps: ServiceStep[]; eyebrow?: string }) {
   return (
     <section aria-labelledby="process-title" className="border-y border-theme-border bg-theme-surface">
       <div className="container py-14 sm:py-20">
+        {eyebrow && <p className="eyebrow mb-3 !text-button">{eyebrow}</p>}
         <h2 id="process-title" className="display text-3xl leading-tight text-theme-primary sm:text-4xl">How we work</h2>
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (

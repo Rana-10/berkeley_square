@@ -59,10 +59,14 @@ export function buildNavItems({ main, property }: SiteBases): NavItem[] {
       menu: {
         label: "Asset Management",
         href: assetManagement,
+        columns: 2,
         items: [
-          { label: "Asset & Portfolio Management", description: "Preserve, grow and optimise your holdings", href: `${assetManagement}#asset-portfolio-management` },
-          { label: "Asset Structuring", description: "Holding structures that protect value", href: `${assetManagement}#asset-structuring` },
-          { label: "Valuation, Recovery & Disposals", description: "Valuation, repatriation and managed exit", href: `${assetManagement}#valuation-recovery-disposals` },
+          { label: "Asset Oversight & Reporting", description: "Stewardship of businesses and real assets", href: `${assetManagement}#asset-oversight` },
+          { label: "Asset Structuring", description: "Structures that protect and finance assets", href: `${assetManagement}#asset-structuring` },
+          { label: "Natural Resources & Critical Minerals", description: "Mining finance with BSQ Energy", href: `${assetManagement}#natural-resources` },
+          { label: "Co-Investment & Acquisitions", description: "Acquisitions alongside co-investors", href: `${assetManagement}#co-investment-acquisitions` },
+          { label: "Special Situations", description: "Distressed and stalled assets", href: `${assetManagement}#special-situations` },
+          { label: "Valuation, Recovery & Disposals", description: "Valuation, repatriation and managed exit", href: `${assetManagement}#valuation-disposals` },
           {
             label: "Real Estate",
             description: "Sales, lettings and property finance via Berkeley Square Real Estate",
