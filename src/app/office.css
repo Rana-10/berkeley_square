@@ -27,7 +27,7 @@ body { font-family: var(--font-sans); }
 }
 .landing-enquiry { display: inline-flex; align-items: center; }
 .office-nav img, .site-footer img { filter: none; }
-.office-links > a, .office-links > div > a { line-height: 36px; letter-spacing: 0; }
+.office-links > a, .office-links > div > a, .office-links > div > button { line-height: 36px; letter-spacing: 0; }
 .office-current { position: absolute; inset: auto 9px 3px; height: 2px; background: var(--accent-red); }
 .office-header .office-nav a:hover { color: var(--button-bg); }
 .office-header .office-nav .bg-button:hover { color: white; }

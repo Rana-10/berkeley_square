@@ -13,31 +13,37 @@ const enquiryHref = "/appointment?service=Trade%20finance";
 
 const services = [
   {
+    id: "import-export-finance",
     title: "Import & Export Finance",
     text: "Letters of credit, documentary collections, bonds and guarantees, plus pre-export finance that funds production before goods ship.",
     use: "an importer needs an LC confirmed by a strong bank, or a producer needs cash to fulfil an export contract."
   },
   {
+    id: "structured-commodity-finance",
     title: "Structured Commodity Finance",
     text: "Transactional, borrowing-base and pre-payment facilities for metals, minerals, energy and agricultural commodities, secured on the goods and offtake contracts.",
     use: "a trader funds repeat cargoes from mine or refinery to end buyer."
   },
   {
+    id: "receivables-supply-chain-finance",
     title: "Receivables & Supply Chain Finance",
     text: "Domestic and non-domestic receivables funding, invoice discounting, payables programmes and supplier finance.",
     use: "an exporter on 90-day terms with overseas buyers wants paid on shipment."
   },
   {
+    id: "working-capital-bridges",
     title: "Working Capital Bridges",
     text: "Short-term facilities that cover the gap between paying suppliers and collecting from customers, including stock and inventory finance.",
     use: "a growing business wins a large order its bank lines cannot stretch to."
   },
   {
+    id: "asset-finance-abl",
     title: "Asset Finance & Asset-Based Lending",
     text: "Funding against plant, machinery, vehicles, inventory and receivables, from single assets to multi-jurisdiction ABL facilities.",
     use: "a manufacturer refinances its equipment base to release working capital."
   },
   {
+    id: "export-credit-project-finance",
     title: "Export Credit & Project Finance",
     text: "ECA-backed and project-level funding for infrastructure, energy and industrial projects, structured with export credit agencies, development lenders and banks.",
     use: "an overseas buyer finances UK-sourced equipment for a new plant."
@@ -119,7 +125,7 @@ export default function TradeFinancePage() {
         </h2>
         <ol className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
-            <li key={service.title} className="flex flex-col border-t border-theme-primary pt-5">
+            <li key={service.id} id={service.id} className="flex scroll-mt-[calc(var(--office-header-height)+1.5rem)] flex-col border-t border-theme-primary pt-5">
               <span className="font-mono text-xs font-semibold text-button">0{index + 1}</span>
               <h3 className="display mt-3 text-xl leading-snug text-theme-primary sm:text-2xl">{service.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-theme-secondary">{service.text}</p>

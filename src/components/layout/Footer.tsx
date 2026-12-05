@@ -6,7 +6,6 @@ import { Source_Sans_3 } from "next/font/google";
 import { ArrowUpRight, Building2, Cookie, Linkedin, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { BSQLogo } from "@/components/ui/BSQLogo";
 import { company } from "@/data/company";
-import { PROPERTY_SITE_URL } from "@/lib/site-links";
 
 // An item without an href is not built yet, so it shows as "Coming soon" instead of a link
 // Footer typeface: a clean sans-serif in the style of UK financial sites
@@ -15,8 +14,8 @@ const footerFont = Source_Sans_3({ subsets: ["latin"], weight: ["400", "500", "6
 const quickLinks: { label: string; href?: string }[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Advisory", href: `${PROPERTY_SITE_URL}/loans` },
-  { label: "Asset Management", href: `${PROPERTY_SITE_URL}/construction` },
+  { label: "Advisory", href: "/financial-services" },
+  { label: "Asset Management", href: "/asset-management" },
   { label: "Trade Finance", href: "/trade-finance" },
   { label: "Contact", href: "/contact" }
 ];

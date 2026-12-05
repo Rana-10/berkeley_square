@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, CalendarCheck, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { CalendarCheck, Mail, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { BSQLogo } from "@/components/ui/BSQLogo";
 import { useTheme } from "@/components/theme/ThemeContext";
+import { DesktopNavMenu, MobileNavMenu } from "@/components/layout/NavMenus";
+import { buildNavItems } from "@/data/navigation";
 import { PROPERTY_SITE_URL } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
 
@@ -16,23 +18,8 @@ function isNavActive(pathname: string, href: string) {
 }
 
 
-type NavMenu = { label: string; items: { label: string; description: string; href: string }[] };
-
-type NavItem = { label: string; href: string; menu?: undefined } | { label: string; href?: undefined; menu: NavMenu };
-
-const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
-  {
-    label: "Asset Management",
-    menu: {
-      label: "Asset Management",
-      items: [{ label: "Property", description: "Visit our property website", href: PROPERTY_SITE_URL }]
-    }
-  },
-  { label: "Trade Finance", href: "/trade-finance" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" }
-];
+// Same menu as the property site; its pages link out to PROPERTY_SITE_URL
+const navItems = buildNavItems({ main: "", property: PROPERTY_SITE_URL });
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -274,184 +261,5 @@ export function Header() {
         )}
       </AnimatePresence>
     </>
-  );
-}
-
-/**
- * Desktop dropdown: the label is a button that opens the menu on hover, on click or tap,
- * or from the keyboard. Each option links to another site, so it opens as a normal link.
- */
-function DesktopNavMenu({ menu, isLight, pathname }: { menu: NavMenu; isLight: boolean; pathname: string }) {
-  const [open, setOpen] = useState(false);
-  const wrapperRef = useRef<HTMLDivElement | null>(null);
-  const toggleRef = useRef<HTMLButtonElement | null>(null);
-  const closeTimer = useRef<number | undefined>(undefined);
-  // True while the menu is open only because the mouse is over it
-  const openedByHover = useRef(false);
-  const menuId = useId();
-
-  // A new page closes the menu
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!open) openedByHover.current = false;
-  }, [open]);
-
-  // Tapping or clicking anywhere else closes it; Escape closes it and returns focus to the button
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
-
-  // Hover only applies to a mouse; a short delay lets the pointer cross the gap into the menu
-  const openOnHover = (event: React.PointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    window.clearTimeout(closeTimer.current);
-    if (!open) openedByHover.current = true;
-    setOpen(true);
-  };
-  const closeOnLeave = (event: React.PointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    closeTimer.current = window.setTimeout(() => {
-      openedByHover.current = false;
-      setOpen(false);
-    }, 150);
-  };
-
-  // A mouse click keeps a hover-opened menu open instead of closing it straight away
-  const toggleMenu = () => {
-    if (openedByHover.current) {
-      openedByHover.current = false;
-      setOpen(true);
-      return;
-    }
-    setOpen((value) => !value);
-  };
-
-  return (
-    <div
-      ref={wrapperRef}
-      className="relative flex items-center"
-      onPointerEnter={openOnHover}
-      onPointerLeave={closeOnLeave}
-      onBlur={(event) => {
-        if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
-      }}
-    >
-      <button
-        ref={toggleRef}
-        type="button"
-        aria-expanded={open}
-        aria-controls={menuId}
-        onClick={toggleMenu}
-        className={cn(
-          "focus-ring relative z-10 flex items-center gap-1 px-2.5 xl:px-3 py-1 text-xs xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
-          isLight ? "text-[#232220] hover:text-black" : "text-white/70 hover:text-white"
-        )}
-      >
-        <span>{menu.label}</span>
-        <ChevronDown size={13} aria-hidden="true" className={cn("transition-transform duration-200", open && "rotate-180")} />
-      </button>
-
-      {/* pt bridges the gap below the bar so the menu stays open while the pointer moves into it */}
-      <div className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3">
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              id={menuId}
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.16, ease: "easeOut" }}
-            >
-              <ul
-                className={cn(
-                  "w-60 overflow-hidden border py-1 shadow-[0_18px_40px_rgba(24,24,24,0.14)]",
-                  isLight ? "border-[#E4DFD4] bg-[#FAF8F5]" : "border-white/15 bg-black/95"
-                )}
-              >
-                {menu.items.map((item) => (
-                  <li key={item.href} className={cn("border-b last:border-b-0", isLight ? "border-[#ECE7DE]" : "border-white/10")}>
-                    <a
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className={cn("focus-ring flex items-center justify-between gap-3 px-4 py-2.5 transition-colors", isLight ? "hover:bg-[#ECE7DE]/70" : "hover:bg-white/5")}
-                    >
-                      <span>
-                        <span className={cn("block text-sm font-semibold", isLight ? "text-[#181818]" : "text-white")}>{item.label}</span>
-                        <span className={cn("mt-0.5 block text-xs", isLight ? "text-[#666460]" : "text-white/60")}>{item.description}</span>
-                      </span>
-                      <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 text-button" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
-
-/** Mobile dropdown: the label expands its options in place. */
-function MobileNavMenu({ menu, isLight, onNavigate }: { menu: NavMenu; isLight: boolean; onNavigate: () => void }) {
-  const [expanded, setExpanded] = useState(false);
-  const listId = useId();
-
-  return (
-    <div>
-      <button
-        type="button"
-        aria-expanded={expanded}
-        aria-controls={listId}
-        onClick={() => setExpanded((value) => !value)}
-        className={cn(
-          "focus-ring flex min-h-[44px] w-full items-center justify-between px-3.5 py-2.5 text-sm font-semibold tracking-wide transition-colors",
-          isLight ? "text-[#232220] hover:bg-[#ECE7DE]/60 hover:text-black" : "text-white/80 hover:bg-white/5"
-        )}
-      >
-        <span>{menu.label}</span>
-        <ChevronDown size={18} aria-hidden="true" className={cn("transition-transform duration-200", expanded && "rotate-180")} />
-      </button>
-
-      {expanded && (
-        <ul id={listId} className={cn("mb-1 ml-3.5 border-l pl-2", isLight ? "border-[#E4DFD4]" : "border-white/10")}>
-          {menu.items.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={onNavigate}
-                className={cn(
-                  "focus-ring flex min-h-[44px] items-center justify-between gap-2 px-3 text-sm transition-colors",
-                  isLight ? "text-[#232220] hover:bg-[#ECE7DE]/60 hover:text-black" : "text-white/75 hover:bg-white/5"
-                )}
-              >
-                {item.label}
-                <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 text-button" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
   );
 }
