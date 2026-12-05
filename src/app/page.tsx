@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Database, Layers, Ship } from "lucide-react";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -159,18 +160,29 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <div className="self-start border-t-2 border-button pt-5 lg:col-span-4 lg:col-start-9">
-            <p className="eyebrow !text-button">Real Estate</p>
-            <h3 className="display mt-3 text-2xl leading-snug text-theme-primary">Berkeley Square Real Estate</h3>
-            <p className="mt-2 text-sm leading-relaxed text-theme-secondary">
-              Property sales, lettings and property finance are handled by our real estate subsidiary.
-            </p>
-            <a
-              href={PROPERTY_SITE_URL}
-              className="focus-ring mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-button underline decoration-legacy-red decoration-1 underline-offset-[6px]"
-            >
-              Visit Berkeley Square Real Estate <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+          <div className="self-start sm:max-w-xl lg:col-span-4 lg:col-start-9 lg:max-w-none">
+            <div className="real-estate-photo relative aspect-[16/9] overflow-hidden lg:aspect-[4/3] bg-[var(--office-ink)]">
+              <Image
+                src="/images/editorial/real-estate.webp"
+                alt="Courtyard of a London brick townhouse with steps, planting and garden furniture"
+                fill
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="border-t-2 border-button pt-5">
+              <p className="eyebrow !text-button">Real Estate</p>
+              <h3 className="display mt-3 text-2xl leading-snug text-theme-primary">Berkeley Square Real Estate</h3>
+              <p className="mt-2 text-sm leading-relaxed text-theme-secondary">
+                Property sales, lettings and property finance are handled by our real estate subsidiary.
+              </p>
+              <a
+                href={PROPERTY_SITE_URL}
+                className="focus-ring mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-button underline decoration-legacy-red decoration-1 underline-offset-[6px]"
+              >
+                Visit Berkeley Square Real Estate <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

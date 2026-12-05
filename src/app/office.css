@@ -92,6 +92,8 @@ body { font-family: var(--font-sans); }
 .photo-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#29171eea 0%,#351b249c 43%,#351b2414 85%); }
 .photo-hero-image { z-index: -2; object-fit: cover; object-position: 68% 53%; }
 .photo-hero :focus-visible { outline-color: white; }
+/* Same wine tint as the page headers, lighter so the photo still reads */
+.real-estate-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#29171e8c 0%,#351b244d 50%,#351b2414 100%); pointer-events: none; }
 @media (max-width: 767px) {
   .photo-hero::after { background: linear-gradient(90deg,#29171ef2,#29171eb8); }
   .photo-hero-image { object-position: 73% center; }
