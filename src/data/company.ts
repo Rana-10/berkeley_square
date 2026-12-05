@@ -13,7 +13,8 @@ export const company = {
   phoneDisplay: "+44 7930 472993",
   email: "Info@bsqcap.com",
   // Company LinkedIn page, shown in the footer under the email
-  linkedin: "https://www.linkedin.com/company/berkeley-square-capital",
+  // No company page yet: points to the CEO's profile until there is one
+  linkedin: "https://www.linkedin.com/in/sardar-shafquat-khan-b36989201",
   whatsapp: "https://wa.me/447930472993",
   mapsLink:
     "https://www.google.com/maps/search/?api=1&query=Berkeley+Square+House,+Berkeley+Square,+London+W1J+6BD,+United+Kingdom",
