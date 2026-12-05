@@ -32,6 +32,11 @@ const leadership = {
     name: "Harry",
     role: "Lettings & Sales Director",
     contact: { email: "harry@bsqcap.com", phone: "+447445866122", phoneLabel: "+44 7445866122" }
+  },
+  matthew: {
+    id: "matthew-goddard",
+    name: "Matthew JP Goddard FLD",
+    contact: { email: "matt@bsqcap.com" }
   }
 };
 
@@ -172,6 +177,52 @@ export default function AboutPage() {
             </div>
             <p>
               With a results-driven approach strong investor network, I am committed to making BSQCAP the trusted name for property investment and management in London.
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.matthew}>
+            <p>
+              Corporate Finance professional with 30+ years working in Trade &amp; Export Finance; Asset Finance &amp; Asset Based Lending sectors. Co-Founding MD of GMAC (UK) Asset Finance and Landsbanki Equipment Finance. Co-founding director of Ex Works Capital&rsquo;s London office, specialising in working capital bridges. Most recently Head of Origination for Scipion Capital, a Trade Finance private debt fund.
+            </p>
+            <p>
+              Experience of International Asset Finance &amp; ABL funding of corporate assets; Structured &amp; Leverage Finance; Trade &amp; Export Finance global facilities, including non-domestic Receivables funding and Supply Chain Finance; Restructure &amp; Turnaround Finance; Project Finance; Corporate Auctioneering; Valuation &amp; Asset repatriation &amp; Disposals.
+            </p>
+            <p>
+              Experience in the establishment and management of corporate finance businesses and building their sales portfolios through transacting in the UK, USA, EMEA and Far Eastern regions, with extensive senior level relationships in the banking and industrial sectors.
+            </p>
+            <p>
+              Track record of sales &amp; management positions within respected global banks, financial institutions and industrial groups in the UK, Europe, USA, and Australia.
+            </p>
+            <p>
+              Member of the Turnaround Management Association; London Trade Roundtable; ITFA: Chartered Institute for Securities &amp; Investment; Institute of Export; British Exporters Association and the African Business Trade Association. FCA Registered person.
+            </p>
+            <p>
+              Educated at The Latymer Grammar School, London and gained a Finance &amp; Leasing Degree from London City University.
+            </p>
+            <div>
+              <p className="font-semibold text-theme-primary">Non-Executive Directorate &amp; Board Advisory Positions:</p>
+              <ul className="mt-3 space-y-2">
+                {[
+                  "Accu Holding AG, Switzerland – NED (Sep 2012 – April 2016)",
+                  "Overseas Development Corporation, USA – NED (Dec 2022 – Mar 2025)",
+                  "Saints International, Nigeria – NED/Trade Finance Advisor (from Jul 2024)",
+                  "Key Finance Ltd, UK – NED/Corporate Finance Advisor (from Jan 2025)",
+                  "African Business Trade Association, UK – Advisory Board (from Jun 2025)",
+                  "Waypoint Commodities, UK – NED/Trade Finance Advisor (from Jul 2025)",
+                  "Asset Arc, Lux – Advisor to the trade fund (from May 2026)"
+                ].map((position) => (
+                  <li key={position} className="flex gap-3 text-sm sm:text-base">
+                    <span aria-hidden="true" className="mt-[0.75em] h-px w-3 shrink-0 bg-legacy-red" />
+                    <span>{position}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p>
+              <span className="font-semibold text-theme-primary">LinkedIn Profile:</span>{" "}
+              <a href="http://uk.linkedin.com/pub/matthew-goddard/2/791/93" target="_blank" rel="noopener noreferrer" className="text-button underline underline-offset-4 hover:no-underline">
+                http://uk.linkedin.com/pub/matthew-goddard/2/791/93
+              </a>
             </p>
           </LeadershipProfile>
 
