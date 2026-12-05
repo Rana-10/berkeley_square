@@ -350,67 +350,6 @@ html.light .glass {
   box-shadow: var(--shadow-glass);
 }
 
-.surface {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border-default);
-  box-shadow: var(--shadow-surface);
-  border-radius: 1.25rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 40%, rgba(225, 18, 45, 0.025) 100%);
-  backdrop-filter: blur(10px);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease, background 0.4s ease;
-}
-
-html.light .surface {
-  border: 1px solid var(--border-default);
-  box-shadow: var(--shadow-surface);
-  background: var(--bg-surface);
-}
-
-.surface::after {
-  content: "";
-  position: absolute;
-  inset: -150%;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.04) 45%,
-    rgba(225, 18, 45, 0.12) 50%,
-    rgba(255, 255, 255, 0.04) 55%,
-    transparent 80%
-  );
-  transform: rotate(30deg) translateY(-100%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-html.light .surface::after {
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(0, 0, 0, 0.02) 45%,
-    rgba(225, 18, 45, 0.08) 50%,
-    rgba(0, 0, 0, 0.02) 55%,
-    transparent 80%
-  );
-}
-
-.surface:hover {
-  border-color: rgba(226, 232, 240, 0.25);
-  box-shadow: var(--shadow-surface-hover);
-}
-
-html.light .surface:hover {
-  border-color: rgba(225, 18, 45, 0.35);
-  box-shadow: var(--shadow-surface-hover);
-}
-
-.surface:hover::after {
-  opacity: 1;
-  animation: surface-shimmer 1.4s ease-out forwards;
-}
-
 .fine-rule {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
@@ -451,28 +390,6 @@ html.light .site-loader .text-white {
 
 html.light .site-loader .text-white\/50 {
   color: var(--text-muted) !important;
-}
-
-.loader-line {
-  height: 2px;
-  overflow: hidden;
-  background: rgba(255,255,255,.14);
-  border-radius: 9999px;
-}
-
-html.light .loader-line {
-  background: var(--border-default);
-}
-
-.loader-line::after {
-  content: "";
-  display: block;
-  width: 50%;
-  height: 100%;
-  background: var(--accent-red);
-  box-shadow: 0 0 10px #e1122d;
-  border-radius: 9999px;
-  animation: loader-line .85s ease-in-out infinite;
 }
 
 .ticker {
@@ -521,132 +438,6 @@ html.light .ticker span {
   outline: 2px solid var(--accent-red);
 }
 
-.range-track {
-  position: relative;
-  height: 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-html.light .range-track {
-  background: var(--bg-subtle);
-}
-
-.range-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #70000d, #e1122d);
-  transition: width 0.2s ease-out;
-}
-
-.range-input {
-  /* Lets a vertical swipe starting on a slider still scroll the page */
-  touch-action: pan-y;
-  position: absolute;
-  inset: -12px 0 0;
-  width: 100%;
-  margin: 0;
-  cursor: pointer;
-  appearance: none;
-  background: transparent;
-}
-
-.range-input::-webkit-slider-thumb {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  background: #e1122d;
-  box-shadow: 0 0 0 4px rgba(225, 18, 45, 0.18), 0 8px 20px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.range-input:active::-webkit-slider-thumb {
-  transform: scale(1.08);
-  box-shadow: 0 0 0 6px rgba(225, 18, 45, 0.24), 0 10px 24px rgba(0, 0, 0, 0.4);
-}
-
-.range-input::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  background: #e1122d;
-  box-shadow: 0 0 0 4px rgba(225, 18, 45, 0.18), 0 8px 20px rgba(0, 0, 0, 0.35);
-}
-
-@media (pointer: coarse) {
-  .range-input::-webkit-slider-thumb {
-    width: 28px;
-    height: 28px;
-  }
-
-  .range-input::-moz-range-thumb {
-    width: 28px;
-    height: 28px;
-  }
-}
-
-.compare-handle {
-  position: absolute;
-  inset-block: 0;
-  z-index: 2;
-  width: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.95), transparent);
-  pointer-events: none;
-}
-
-.compare-handle-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  height: 3rem;
-  width: 3rem;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  background: rgba(8, 8, 8, 0.82);
-  box-shadow: 0 0 0 6px rgba(225, 18, 45, 0.18), 0 12px 30px rgba(0, 0, 0, 0.45);
-}
-
-html.light .compare-handle-ring {
-  border: 2px solid var(--text-primary);
-  background: var(--bg-surface);
-  box-shadow: 0 0 0 6px rgba(225, 18, 45, 0.18), 0 12px 30px rgba(24, 24, 24, 0.12);
-}
-
-.compare-slider:active .compare-handle-ring {
-  transform: translate(-50%, -50%) scale(1.06);
-  box-shadow: 0 0 0 8px rgba(225, 18, 45, 0.28), 0 14px 34px rgba(0, 0, 0, 0.5);
-}
-
-.wizard-step-dot {
-  height: 8px;
-  width: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-}
-
-html.light .wizard-step-dot {
-  background: var(--border-default);
-}
-
-.wizard-step-dot.is-active {
-  transform: scale(1.35);
-  background: var(--accent-red);
-  box-shadow: 0 0 0 4px rgba(225, 18, 45, 0.18);
-}
-
-.wizard-step-dot.is-complete {
-  background: rgba(225, 18, 45, 0.55);
-}
-
 .btn-sheen-primary {
   background: radial-gradient(120px circle at var(--btn-mouse-x, 50%) var(--btn-mouse-y, 50%), rgba(255, 255, 255, 0.3), transparent 70%);
 }
@@ -672,4 +463,25 @@ html.light .wizard-step-dot {
   }
   .site-loader { display: none; }
   .ticker-track { animation: none; }
+}
+
+/* Page change: logo curtain below the header, then the new page rises in */
+.page-curtain {
+  position: fixed;
+  inset: var(--office-header-height) 0 0 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: #fff;
+  pointer-events: none;
+  animation: page-curtain-out .3s ease .45s forwards;
+}
+.page-enter { animation: page-enter .6s cubic-bezier(.22, 1, .36, 1) .5s backwards; }
+@keyframes page-curtain-out { to { opacity: 0; visibility: hidden; } }
+@keyframes page-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-curtain { display: none; }
+  .page-enter { animation: none; }
 }

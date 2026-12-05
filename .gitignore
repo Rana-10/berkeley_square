@@ -5,6 +5,7 @@
 
 # Testing & build outputs
 /.next/
+/.next-*/
 /out/
 /.test-dist/
 build/

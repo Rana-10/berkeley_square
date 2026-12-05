@@ -6,7 +6,7 @@ import { company } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Contact London Office & Global Desks",
-  description: "Connect with Berkeley Square Capital's Mayfair trading office or international real estate and finance desks."
+  description: "Connect with Berkeley Square Capital's Mayfair office and international desks."
 };
 
 const primaryChannels = [
@@ -22,7 +22,7 @@ const primaryChannels = [
     label: company.email,
     href: `mailto:${company.email}`,
     icon: Mail,
-    note: "Submit transaction briefs, IMs, and loan packs"
+    note: "Send us your enquiry and the right person will reply"
   }
 ];
 
@@ -36,7 +36,7 @@ export default function ContactPage() {
             <p className="eyebrow mt-1 !text-white/90">Connect with our Mayfair Desk</p>
             <h1 className="display mt-2 text-3xl leading-tight sm:text-5xl">Speak with Berkeley Square Capital.</h1>
             <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-white/90">
-              Whether you are securing fast-track bridging finance, acquiring prime property, or structuring cross-border portfolios, our senior partners are ready to assist.
+              Whatever your enquiry, our senior team is ready to assist, from our Mayfair office or any of our international desks.
             </p>
           </div>
           <ButtonLink href="/appointment" variant="silver" className="border-white bg-white bg-none px-4 py-2 text-button shadow-none hover:bg-stone-100 hover:shadow-none">

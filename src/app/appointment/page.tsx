@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AppointmentPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
-  // Links such as /appointment?service=Property arrive with that service already chosen
+  // Links such as /appointment?service=General%20consultation arrive with that service already chosen
   const { service } = await searchParams;
   return (
     <main className="pt-32 [html.light_&]:bg-[#F7F5F2] min-h-screen">

@@ -18,7 +18,7 @@ export function ClickToLoadMap({ src, title, className }: { src: string; title: 
       onClick={() => setLoaded(true)}
       className="focus-ring group flex h-full w-full flex-col items-center justify-center gap-3 bg-theme-page-alt px-4 text-sm font-semibold text-theme-primary outline-offset-[-3px] transition-colors hover:text-button"
     >
-      <span className="grid size-12 place-items-center rounded-full border border-theme-border bg-theme-surface text-button group-hover:border-button">
+      <span className="grid size-12 place-items-center border border-theme-border bg-theme-surface text-button group-hover:border-button">
         <MapPin size={23} aria-hidden="true" />
       </span>
       Show interactive map

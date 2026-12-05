@@ -41,7 +41,7 @@ export default function PrivacyPage() {
               <span className="text-legacy-red">01.</span> Introduction & Data Controller
             </h2>
             <p>
-              This Privacy Notice explains how <strong className="text-white [html.light_&]:text-[#181818]">{company.legalName}</strong> (&ldquo;Berkeley Square Capital&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects, uses, stores, and protects personal data when you interact with our website (<a href="https://bsqcap.com/" className="text-legacy-red hover:underline font-mono">https://bsqcap.com/</a>), utilize our financial advisory services, submit loan applications, or communicate with our London Mayfair headquarters and international desks.
+              This Privacy Notice explains how <strong className="text-white [html.light_&]:text-[#181818]">{company.legalName}</strong> (&ldquo;Berkeley Square Capital&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects, uses, stores, and protects personal data when you interact with our website (<a href="https://bsqcap.com/" className="text-legacy-red hover:underline font-mono">https://bsqcap.com/</a>), book an appointment, or communicate with our London Mayfair headquarters and international desks.
             </p>
             <p>
               We operate in full compliance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
             <p>
               If you have any questions about this notice or how your personal information is handled, please contact our Data Governance Officer:
             </p>
-            <div className="rounded-2xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.03] p-5 font-mono text-xs text-slate-300 [html.light_&]:text-[#3D3A36] space-y-1.5">
+            <div className="border-l-2 border-button pl-4 font-mono text-xs text-slate-300 [html.light_&]:text-[#3D3A36] space-y-1.5">
               <p><strong className="text-white [html.light_&]:text-[#181818]">Entity:</strong> {company.legalName}</p>
               <p><strong className="text-white [html.light_&]:text-[#181818]">Trading HQ:</strong> {company.tradingAddress}</p>
               <p><strong className="text-white [html.light_&]:text-[#181818]">Registered Address:</strong> {company.registeredAddress}</p>
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
             <ul className="list-disc list-inside space-y-2 text-slate-300 [html.light_&]:text-[#3D3A36] pl-2">
               <li><strong className="text-white [html.light_&]:text-[#181818]">Identity Data:</strong> Full legal name, title, date of birth, proof of identity (passport, driver&apos;s licence).</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Contact Data:</strong> Residential address, corporate registered address, email address, and telephone numbers.</li>
-              <li><strong className="text-white [html.light_&]:text-[#181818]">Financial & Property Data:</strong> Loan requirements, property valuations, asset/liability statements, proof of funds, source of wealth, and project specifications submitted via our 3-step loan application.</li>
+              <li><strong className="text-white [html.light_&]:text-[#181818]">Enquiry Data:</strong> The details you share when booking an appointment or contacting us, such as the service you are interested in and any message you send.</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Technical & Usage Data:</strong> IP address, browser type, operating system, pages visited, and interaction telemetry collected via essential and analytics cookies.</li>
             </ul>
           </section>
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
             </h2>
             <p>We process your personal data under the following legal bases under UK GDPR Article 6:</p>
             <ul className="list-disc list-inside space-y-2 text-slate-300 [html.light_&]:text-[#3D3A36] pl-2">
-              <li><strong className="text-white [html.light_&]:text-[#181818]">Contractual Necessity:</strong> To assess loan eligibility, formulate indicative term sheets, and coordinate transaction structuring requested by you.</li>
+              <li><strong className="text-white [html.light_&]:text-[#181818]">Contractual Necessity:</strong> To respond to your enquiries and arrange the appointments you request.</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Legal & Regulatory Compliance:</strong> To satisfy statutory anti-money laundering (AML), Know Your Customer (KYC), and counter-terrorist financing obligations.</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Legitimate Interests:</strong> To operate, secure, and enhance our digital advisory platform and manage corporate communications.</li>
               <li><strong className="text-white [html.light_&]:text-[#181818]">Consent:</strong> Where you have explicitly opted in (e.g., non-essential cookies or direct marketing).</li>
@@ -100,12 +100,10 @@ export default function PrivacyPage() {
               <span className="text-legacy-red">05.</span> How We Share Information
             </h2>
             <p>
-              We treat all client financial affairs with absolute discretion. We do not sell or lease personal data. Personal information is only disclosed to trusted third parties when strictly necessary to execute your transaction:
+              We treat all client affairs with absolute discretion. We do not sell or lease personal data. Personal information is only disclosed to trusted third parties when strictly necessary to provide our services:
             </p>
             <ul className="list-disc list-inside space-y-2 text-slate-300 [html.light_&]:text-[#3D3A36] pl-2">
-              <li>Authorized institutional lenders, debt funds, and private family offices reviewing your facility.</li>
-              <li>RICS-qualified chartered surveyors and independent asset valuers.</li>
-              <li>Solicitors, legal counsel, and title conveyance partners coordinating transaction closing.</li>
+              <li>Professional advisers, such as solicitors and accountants, where needed to provide our services.</li>
               <li>Regulatory authorities and statutory law enforcement bodies where mandated by UK law.</li>
             </ul>
           </section>
@@ -129,7 +127,7 @@ export default function PrivacyPage() {
               We employ military-grade encryption (TLS 1.3 in transit and AES-256 at rest), strict role-based access governance, and continuous vulnerability monitoring.
             </p>
             <p>
-              Personal and financial records related to lending transactions are retained for 6 years following completion of the engagement to comply with UK statutory limitation periods and financial regulations, after which data is securely destroyed.
+              Personal records related to client engagements are retained for 6 years following completion of the engagement to comply with UK statutory limitation periods, after which data is securely destroyed.
             </p>
           </section>
 
@@ -149,7 +147,7 @@ export default function PrivacyPage() {
           </section>
 
           {/* Section 9 (Verbatim from User Document) */}
-          <section className="rounded-2xl border border-legacy-red/30 bg-gradient-to-br from-[#18080a]/90 via-[#10080a]/90 to-[#080808]/90 [html.light_&]:bg-none [html.light_&]:bg-white [html.light_&]:border-legacy-red/40 [html.light_&]:shadow-md p-6 md:p-8 space-y-3 shadow-lg">
+          <section className="space-y-3">
             <h2 className="text-xl font-bold text-white [html.light_&]:text-[#181818] uppercase tracking-wider font-mono flex items-center gap-2">
               <Cookie size={18} className="text-legacy-red" />
               <span>9. Cookies</span>
@@ -168,7 +166,7 @@ export default function PrivacyPage() {
           </section>
 
           {/* Section 10 (Verbatim from User Document) */}
-          <section className="rounded-2xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-white/[0.03] [html.light_&]:bg-white [html.light_&]:shadow-sm p-6 md:p-8 space-y-3">
+          <section className="space-y-3">
             <h2 className="text-xl font-bold text-white [html.light_&]:text-[#181818] uppercase tracking-wider font-mono flex items-center gap-2">
               <FileText size={18} className="text-legacy-red" />
               <span>10. Changes to this notice</span>

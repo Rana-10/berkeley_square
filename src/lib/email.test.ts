@@ -3,8 +3,8 @@ import test from "node:test";
 import { buildAdminNotification, buildApplicantConfirmation, sendEmail, type EmailClient } from "./email";
 
 const submission = {
-  kind: "property application",
-  reference: "APP-1",
+  kind: "appointment request",
+  reference: "BSQ-APT-1",
   applicantName: "Sam Taylor",
   applicantEmail: "sam@example.com",
   details: [
@@ -56,7 +56,7 @@ test("confirmation needs an applicant email and quotes the reference", () => {
   assert.equal(buildApplicantConfirmation({ ...submission, applicantEmail: null }), null);
   const confirmation = buildApplicantConfirmation(submission);
   assert.equal(confirmation?.to, "sam@example.com");
-  assert.match(confirmation?.text ?? "", /APP-1/);
+  assert.match(confirmation?.text ?? "", /BSQ-APT-1/);
 });
 
 test("admin alert leaves out empty details", () => {

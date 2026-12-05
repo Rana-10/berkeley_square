@@ -16,7 +16,7 @@ export function AdminLogoutButton() {
     <button
       type="button"
       onClick={logout}
-      className="flex w-full items-center justify-center gap-2 rounded-xl border border-theme-border px-3 py-2 text-xs font-bold uppercase text-theme-primary transition hover:border-legacy-red"
+      className="flex w-full items-center justify-center gap-2 border border-theme-border px-3 py-2 text-xs font-bold uppercase text-theme-primary transition hover:border-legacy-red"
     >
       <LogOut size={14} />
       Logout

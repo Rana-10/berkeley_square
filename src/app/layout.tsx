@@ -9,13 +9,13 @@ import "./office.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Berkeley Square Capital | Finance, Property and Asset & Portfolio Management",
+    default: "Berkeley Square Capital | Mayfair, London",
     template: "%s | Berkeley Square Capital"
   },
-  description: "Premium UK finance, property, and asset & portfolio management services with a modern customer application experience.",
+  description: "Berkeley Square Capital is a London firm serving private clients, investors and institutions worldwide from Berkeley Square House, Mayfair.",
   openGraph: {
     title: "Berkeley Square Capital",
-    description: "Finance, property, and asset & portfolio management expertise under one premium brand.",
+    description: "A London firm serving private clients, investors and institutions worldwide.",
     type: "website"
   },
   icons: {

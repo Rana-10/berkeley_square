@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.push("/admin/applications");
+      router.push("/admin/appointments");
       router.refresh();
     } finally {
       setSubmitting(false);
@@ -45,11 +45,11 @@ export default function AdminLoginPage() {
 
   return (
     <main suppressHydrationWarning className="container grid min-h-screen place-items-center py-16 text-theme-primary">
-      <form suppressHydrationWarning onSubmit={submitLogin} autoComplete="off" className="w-full max-w-md rounded-2xl border border-theme-border bg-theme-surface p-8 shadow-theme-card">
+      <form suppressHydrationWarning onSubmit={submitLogin} autoComplete="off" className="w-full max-w-md border-t-2 border-legacy-red pt-8">
         <div suppressHydrationWarning className="flex justify-center mb-6">
           <BSQLogo size="md" priority />
         </div>
-        <p className="eyebrow text-center">Admin Deal Desk</p>
+        <p className="eyebrow text-center">Admin Portal</p>
         <h1 className="mt-1 text-2xl font-bold text-center">Executive Portal Sign In</h1>
         <div className="mt-8 grid gap-4" suppressHydrationWarning>
           <label className="grid gap-2 text-sm" suppressHydrationWarning>
@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
               autoComplete="off"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="rounded-xl border border-theme-border bg-theme-surface px-4 py-3 text-theme-primary"
+              className="border border-theme-border bg-theme-surface px-4 py-3 text-theme-primary"
               required
             />
           </label>
@@ -73,14 +73,14 @@ export default function AdminLoginPage() {
                 autoComplete="new-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-xl border border-theme-border bg-theme-surface px-4 py-3 pr-12 text-theme-primary"
+                className="w-full border border-theme-border bg-theme-surface px-4 py-3 pr-12 text-theme-primary"
                 required
               />
               <button
                 suppressHydrationWarning
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
-                className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-theme-muted transition-colors hover:bg-theme-border hover:text-theme-primary"
+                className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center text-theme-muted transition-colors hover:bg-theme-border hover:text-theme-primary"
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 title={showPassword ? "Hide password" : "Show password"}
               >
@@ -94,7 +94,7 @@ export default function AdminLoginPage() {
           suppressHydrationWarning
           type="submit"
           disabled={submitting}
-          className="mt-6 w-full rounded-xl bg-legacy-red px-5 py-3 text-xs font-bold uppercase tracking-wider text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-6 w-full bg-legacy-red px-5 py-3 text-xs font-bold uppercase tracking-wider text-white disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Signing in" : "Enter admin panel"}
         </button>

@@ -1,20 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2, Cookie, Globe2, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Source_Sans_3 } from "next/font/google";
+import { ArrowUpRight, Building2, Cookie, Linkedin, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { BSQLogo } from "@/components/ui/BSQLogo";
-import { company, divisions } from "@/data/company";
+import { company } from "@/data/company";
+import { PROPERTY_SITE_URL } from "@/lib/site-links";
 
-const quickLinks = [
+// An item without an href is not built yet, so it shows as "Coming soon" instead of a link
+// Footer typeface: a clean sans-serif in the style of UK financial sites
+const footerFont = Source_Sans_3({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+
+const quickLinks: { label: string; href?: string }[] = [
   { label: "Home", href: "/" },
-  { label: "Financial Services", href: "/loans" },
-  { label: "Property Transactions", href: "/property" },
-  { label: "Property Listings", href: "/property/listings" },
-  { label: "Asset & Portfolio Management", href: "/construction" },
-  { label: "About Berkeley Square Capital", href: "/about" },
-  { label: "Loan Application", href: "/loan-application" },
-  { label: "Book Appointment", href: "/appointment" },
-  { label: "Contact London Office", href: "/contact" }
+  { label: "About", href: "/about" },
+  { label: "Advisory", href: `${PROPERTY_SITE_URL}/loans` },
+  { label: "Asset Management", href: `${PROPERTY_SITE_URL}/construction` },
+  { label: "Trade Finance", href: "/trade-finance" },
+  { label: "Contact", href: "/contact" }
 ];
 
 const legalLinks = [
@@ -31,8 +35,8 @@ export function Footer() {
   }
 
   return (
-    <footer className="site-footer relative overflow-hidden border-t border-white/20 bg-[var(--office-ink)] pt-20 pb-24 lg:pb-12 text-stone-200" suppressHydrationWarning>
-      <div className="container grid gap-12 lg:grid-cols-[1.3fr_0.85fr_0.85fr] relative z-10">
+    <footer className={`${footerFont.className} site-footer relative overflow-hidden border-t border-white/20 bg-[var(--office-ink)] pt-20 pb-24 lg:pb-12 text-stone-200`} suppressHydrationWarning>
+      <div className="container grid gap-12 lg:grid-cols-[1.4fr_1fr] relative z-10">
         {/* Brand, Tagline & London Addresses */}
         <div>
           <Link href="/" className="inline-flex items-center">
@@ -44,12 +48,50 @@ export function Footer() {
           </p>
 
           {/* Established Date & Legal Name */}
-          <div className="mt-5 text-xs text-stone-300 font-mono">
+          <div className="mt-5 text-xs text-stone-300">
             <span className="text-[#f1bfca] font-bold">Est. 2015</span> · {company.legalName}
           </div>
 
-          {/* Trading & Registered Addresses & Direct Contact */}
-          <div className="mt-6 space-y-3 text-xs text-stone-300 font-mono">
+          {/* Direct Contact */}
+          <ul className="mt-5 space-y-1 lg:space-y-2 text-xs">
+            <li className="flex items-center gap-2">
+              <Phone size={14} className="text-[#f1bfca] shrink-0" />
+              <a href={`tel:${company.phone}`} className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold">
+                {company.phoneDisplay}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <MessageCircle size={14} className="text-[#f1bfca] shrink-0" />
+              <a
+                href={company.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold"
+              >
+                WhatsApp: {company.phoneDisplay}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Mail size={14} className="text-[#f1bfca] shrink-0" />
+              <a href={`mailto:${company.email}`} className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold">
+                {company.email}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Linkedin size={14} className="text-[#f1bfca] shrink-0" aria-hidden="true" />
+              <a
+                href={company.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold"
+              >
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+
+          {/* Trading & Registered Addresses */}
+          <div className="mt-6 space-y-3 text-xs text-stone-300">
             <div className="flex items-start gap-2.5 text-stone-200">
               <MapPin size={15} className="text-[#f1bfca] shrink-0 mt-0.5" />
               <div>
@@ -82,65 +124,29 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 border-t border-white/20">
-              <div className="flex items-center gap-2">
-                <Phone size={14} className="text-[#f1bfca] shrink-0" />
-                <a href={`tel:${company.phone}`} className="inline-block py-3 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold">
-                  {company.phoneDisplay}
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <MessageCircle size={14} className="text-[#f1bfca] shrink-0" />
-                <a
-                  href={company.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block py-3 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold"
-                >
-                  WhatsApp: {company.phoneDisplay}
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Mail size={14} className="text-[#f1bfca] shrink-0" />
-                <a href={`mailto:${company.email}`} className="inline-block py-3 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold">
-                  {company.email}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Divisions */}
-        <div>
-          <p className="eyebrow mb-4 !text-[#f1bfca]">Divisions</p>
-          <div className="space-y-1 lg:space-y-3.5">
-            {divisions.map((division) => (
-              <Link
-                key={division.name}
-                href={division.href}
-                className="group flex items-center justify-between py-3 lg:py-0 text-sm text-stone-200 transition-colors hover:text-white"
-              >
-                <span>{division.name}</span>
-                <ArrowUpRight size={14} className="text-[#f1bfca] opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Global Footprint Hubs Badge */}
-          <div className="mt-8 border-t border-white/20 pt-4 text-xs text-stone-200">
-            <div className="flex items-center gap-2 text-white font-bold uppercase tracking-wider mb-2">
-              <Globe2 size={14} className="text-[#f1bfca]" />
-              <span>Global Footprint</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5 text-[11px] text-stone-300 font-mono">
-              {company.globalHubs.map((hub) => (
-                <span key={hub.country} className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/5 px-2 py-1 text-stone-200">
-                  <FlagImages country={hub.country} flags={hub.flags} />
-                  <span>{hub.country}</span>
+            {/* Registrations and memberships */}
+            <div className="pt-4 border-t border-white/20">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-white">Registered with</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex h-16 items-center bg-white p-1">
+                  <Image
+                    src="/branding/ico-logo.jpg"
+                    alt="Information Commissioner's Office"
+                    width={56}
+                    height={56}
+                    className="h-14 w-14"
+                  />
                 </span>
-              ))}
+                <span className="inline-flex h-16 items-center bg-white px-3">
+                  <Image
+                    src="/branding/prs-logo.jpg"
+                    alt="Property Redress Scheme"
+                    width={170}
+                    height={48}
+                    className="h-12 w-auto"
+                  />
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -149,15 +155,22 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-4 !text-[#f1bfca]">Navigation</p>
           <div className="grid grid-cols-1 gap-0 lg:gap-2 text-sm">
-            {quickLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="py-3 lg:py-0 text-stone-200 transition-colors hover:text-white text-xs font-medium"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {quickLinks.map((link) =>
+              link.href ? (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="py-3 lg:py-0 text-stone-200 transition-colors hover:text-white text-xs font-medium"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <span key={link.label} className="flex items-center gap-2 py-3 lg:py-0 text-xs font-medium text-stone-400">
+                  {link.label}
+                  <span className="text-[10px] uppercase tracking-wider text-stone-400">Coming soon</span>
+                </span>
+              )
+            )}
           </div>
 
           <p className="eyebrow mt-6 mb-3 !text-[#f1bfca]">Governance & Compliance</p>
@@ -189,7 +202,7 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
           <p>© 2026 {company.legalName}. All rights reserved.</p>
           <span className="hidden sm:inline text-stone-400">|</span>
-          <div className="flex items-center gap-3 font-mono text-[11px]">
+          <div className="flex items-center gap-3 text-[11px]">
             <Link href="/privacy" className="py-3 md:py-0 hover:text-white transition-colors">Privacy Notice</Link>
             <span>·</span>
             <Link href="/cookies" className="py-3 md:py-0 hover:text-white transition-colors">Cookie Policy</Link>
@@ -199,26 +212,9 @@ export function Footer() {
         </div>
 
         <p className="max-w-xl text-[11px] leading-relaxed text-stone-300 text-center md:text-right">
-          Berkeley Square Capital delivers integrated real estate acquisition, bridging finance, investment advisory, and property management solutions across the UK, Middle East, Europe, and South Asia.
+          Berkeley Square Capital serves private clients, investors and institutions across the UK, Middle East, Europe and South Asia.
         </p>
       </div>
     </footer>
-  );
-}
-
-function FlagImages({ country, flags }: { country: string; flags: string[] }) {
-  return (
-    <span className="inline-flex items-center -space-x-1">
-      {flags.map((flag) => (
-        <img
-          key={flag}
-          src={`https://flagcdn.com/w20/${flag}.png`}
-          srcSet={`https://flagcdn.com/w40/${flag}.png 2x`}
-          alt={`${country} flag`}
-          className="h-3 w-4 rounded-[1px] border border-black/10 object-cover"
-          loading="lazy"
-        />
-      ))}
-    </span>
   );
 }

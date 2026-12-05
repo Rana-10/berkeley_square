@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowDownRight, Mail, Phone } from "lucide-react";
-import styles from "../service-page.module.css";
+import styles from "../page-hero.module.css";
 
 export const metadata: Metadata = {
   title: "About Us | Berkeley Square Capital",
@@ -16,22 +16,10 @@ const leadership = {
     name: "Sardar Shafquat Khan",
     role: "CEO of Berkeley Square Capital"
   },
-  vicky: {
-    id: "vicky-tice",
-    name: "Vicky Tice",
-    role: "Head of Sales at Berkeley Square Capital (London) Ltd",
-    contact: { email: "Vicky@bsqcap.com", phone: "+447908161752", phoneLabel: "+44 7908 161 752" }
-  },
   pravin: {
     id: "pravin-shah",
     name: "Pravin Shah",
     role: "FCA Regulated Adviser"
-  },
-  harry: {
-    id: "harry",
-    name: "Harry",
-    role: "Lettings & Sales Director",
-    contact: { email: "harry@bsqcap.com", phone: "+447445866122", phoneLabel: "+44 7445866122" }
   }
 };
 
@@ -86,7 +74,7 @@ export default function AboutPage() {
           <p className={styles.heroLabel}>Mayfair, London</p>
           <h1 className="display mt-2 text-4xl leading-tight sm:text-5xl">About Us</h1>
           <p className="mt-3 max-w-[57ch] text-base leading-relaxed text-white/90">
-            Berkeley Square Capital is led by experienced professionals across finance, real estate, property development, investment, and capital advisory, operating from Berkeley Square House, Mayfair.
+            Berkeley Square Capital is led by experienced professionals in investment, capital raising and international business, operating from Berkeley Square House, Mayfair.
           </p>
         </div>
       </header>
@@ -109,7 +97,7 @@ export default function AboutPage() {
         <div className="divide-y divide-theme-border border-y border-theme-border [&>article:first-child]:pt-4">
           <LeadershipProfile leader={leadership.sardar}>
             <p>
-              Sardar Shafquat Khan is an accomplished entrepreneur, international finance expert and visionary business leader. A professional, he is the CEO of Berkeley Square Capital and spearheads a diverse portfolio of companies across finance, real estate, property development and investment.
+              Sardar Shafquat Khan is an accomplished entrepreneur, international finance expert and visionary business leader. A professional, he is the CEO of Berkeley Square Capital and spearheads a diverse group of companies across finance and investment.
             </p>
             <p>
               Having served as President of the UK Pakistan Chamber of Commerce and Industry, he brings considerable expertise in international trade, strategic partnerships and cross-border investments.
@@ -122,14 +110,6 @@ export default function AboutPage() {
             </p>
           </LeadershipProfile>
 
-          <LeadershipProfile leader={leadership.vicky}>
-            <p>
-              Vicky Tice is Head of Sales at Berkeley Square Capital (London) Ltd, leading the residential sales and investment acquisitions.
-            </p>
-            <p>
-              With extensive expertise across London&apos;s residential market, Vicky specializes in accurate property valuations, strategic sales marketing, and high-value negotiations to achieve best-in-market results for vendors and investors.
-            </p>
-          </LeadershipProfile>
 
           <LeadershipProfile leader={leadership.pravin}>
             <p>
@@ -143,31 +123,6 @@ export default function AboutPage() {
             </p>
           </LeadershipProfile>
 
-          <LeadershipProfile leader={leadership.harry}>
-            <p>
-              As Lettings &amp; Sales Director at Berkeley Square Capital (London) Ltd, Harry lead our residential lettings, sales, and investment division from our Mayfair base at Berkeley Square House W1J 6BD
-            </p>
-            <p>
-              Harry manage a growing portfolio across Greater London, with core focus on Central London. My role is to ensure landlords achieve maximum yield with minimum void periods, and buyers and investors secure high-performing assets.
-            </p>
-            <div>
-              <p className="font-semibold text-theme-primary">Expertise:</p>
-              <ul className="mt-3 space-y-3">
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Lettings &amp; Management:</strong> Full tenant sourcing, referencing, ASTs, deposit compliance, rent collection, maintenance coordination, and full legal compliance including EPC, EICR, Gas Safety, and HMO licensing.
-                </li>
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Sales &amp; Acquisitions:</strong> Accurate market valuations, strategic marketing on Rightmove &amp; Zoopla, off-market disposals, negotiation, and end-to-end sales progression working closely with solicitors and lenders to achieve fast exchanges.
-                </li>
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Investor Relations:</strong> Advising UK and international investors from the Middle East and Asia on buy-to-let, HMO conversion, and portfolio growth — consistently delivering 6-8% net yields.
-                </li>
-              </ul>
-            </div>
-            <p>
-              With a results-driven approach strong investor network, I am committed to making BSQCAP the trusted name for property investment and management in London.
-            </p>
-          </LeadershipProfile>
         </div>
       </div>
     </main>

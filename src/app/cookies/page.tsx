@@ -14,21 +14,21 @@ const cookieCategories = [
     name: "Essential & Security Cookies",
     required: true,
     description:
-      "Strictly necessary for the website to function properly, maintain secure SSL/TLS sessions, preserve loan application wizard state, and safeguard against cross-site scripting (CSRF). These cannot be disabled.",
+      "Strictly necessary for the website to function properly, maintain secure SSL/TLS sessions, remember your cookie choices, and safeguard against cross-site scripting (CSRF). These cannot be disabled.",
     examples: ["bsc_session", "bsc_csrf_token", "bsc_cookie_consent_v1"]
   },
   {
     name: "Performance & Telemetry Cookies",
     required: false,
     description:
-      "Allow us to measure visitor counts and traffic patterns across our advisory platforms to continually improve server speed, calculator responsiveness, and page navigation.",
+      "Allow us to measure visitor counts and traffic patterns across our advisory platforms to continually improve server speed and page navigation.",
     examples: ["_ga", "_gid", "bsc_perf_metrics"]
   },
   {
     name: "Functional & Preference Cookies",
     required: false,
     description:
-      "Enable enhanced functionality such as remembering your loan calculator parameters, currency choices, and user interface preferences.",
+      "Enable enhanced functionality such as remembering your user interface preferences.",
     examples: ["bsc_calc_state", "bsc_theme_pref"]
   }
 ];
@@ -71,10 +71,10 @@ export default function CookiesPage() {
               About This Cookie Policy
             </h2>
             <p>
-              When you visit the Berkeley Square Capital platform, we use cookies and related web tracking technologies to ensure secure operational functionality, facilitate client financing calculators, and understand advisory engagement patterns.
+              When you visit the Berkeley Square Capital platform, we use cookies and related web tracking technologies to ensure secure operational functionality and understand how visitors use the site.
             </p>
             <p>
-              Cookies are small, encrypted text files deposited on your browser or device. They allow our systems to recognize returning users, preserve security tokens across multi-step transaction forms, and guarantee seamless cross-device performance. You can manage or revoke cookie consent at any time using the interactive controls above or via your browser settings.
+              Cookies are small, encrypted text files deposited on your browser or device. They allow our systems to recognize returning users, preserve security tokens across multi-step forms, and guarantee seamless cross-device performance. You can manage or revoke cookie consent at any time using the interactive controls above or via your browser settings.
             </p>
           </section>
 
@@ -83,22 +83,17 @@ export default function CookiesPage() {
             <h2 className="text-xl font-bold text-white [html.light_&]:text-[#181818] uppercase tracking-wider font-mono">
               Types of Cookies We Use
             </h2>
-            <div className="space-y-4">
+            <div className="divide-y divide-[#E4DFD4] border-y border-[#E4DFD4]">
               {cookieCategories.map((category) => (
-                <div
-                  key={category.name}
-                  className="rounded-2xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.02] [html.light_&]:bg-white [html.light_&]:shadow-sm p-6 backdrop-blur-xl transition-all hover:border-white/20 [html.light_&]:hover:border-[#CFC9BC]"
-                >
+                <div key={category.name} className="py-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h3 className="font-bold text-base text-white [html.light_&]:text-[#181818] flex items-center gap-2.5">
-                      <span className="h-2 w-2 rounded-full bg-legacy-red shrink-0" />
+                      <span aria-hidden="true" className="h-px w-3 bg-legacy-red shrink-0" />
                       {category.name}
                     </h3>
                     <span
-                      className={`self-start sm:self-auto rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider border ${
-                        category.required
-                          ? "border-legacy-red/40 bg-legacy-red/10 text-legacy-red [html.light_&]:bg-legacy-red/10"
-                          : "border-white/15 [html.light_&]:border-[#D8D3C8] bg-black/60 [html.light_&]:bg-[#FAF8F5] text-slate-300 [html.light_&]:text-[#4A4844]"
+                      className={`font-mono text-[10px] font-bold uppercase tracking-wider ${
+                        category.required ? "text-legacy-red" : "text-[#4A4844]"
                       }`}
                     >
                       {category.required ? "Strictly Necessary" : "Optional"}
@@ -107,17 +102,10 @@ export default function CookiesPage() {
                   <p className="mt-3 text-xs leading-relaxed text-slate-300 [html.light_&]:text-[#4A4844]">
                     {category.description}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-400 [html.light_&]:text-[#666460]">
-                    <span className="text-white/60 [html.light_&]:text-[#666460]">Typical Cookies:</span>
-                    {category.examples.map((ex) => (
-                      <code
-                        key={ex}
-                        className="rounded bg-white/5 [html.light_&]:bg-[#ECE7DE] [html.light_&]:border [html.light_&]:border-[#D8D3C8] px-2.5 py-0.5 text-legacy-red font-semibold"
-                      >
-                        {ex}
-                      </code>
-                    ))}
-                  </div>
+                  <p className="mt-3 font-mono text-[11px] text-[#666460]">
+                    <span>Typical cookies: </span>
+                    <code className="font-semibold text-legacy-red">{category.examples.join(", ")}</code>
+                  </p>
                 </div>
               ))}
             </div>
@@ -129,22 +117,22 @@ export default function CookiesPage() {
               How to Control &amp; Delete Cookies
             </h2>
             <p>
-              Most web browsers automatically accept cookies, but you can usually modify your browser settings to decline cookies if you prefer. Please note that disabling essential cookies may impact the operation of our secure financial application forms.
+              Most web browsers automatically accept cookies, but you can usually modify your browser settings to decline cookies if you prefer. Please note that disabling essential cookies may impact the operation of our secure enquiry forms.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <div className="rounded-xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.02] [html.light_&]:bg-white p-4 text-xs font-mono">
+            <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 pt-2">
+              <div className="border-t border-[#E4DFD4] py-3 text-xs font-mono">
                 <span className="font-bold text-white [html.light_&]:text-[#181818] block mb-1">Google Chrome</span>
                 <span className="text-slate-400 [html.light_&]:text-[#666460]">Settings &rarr; Privacy and security &rarr; Third-party cookies</span>
               </div>
-              <div className="rounded-xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.02] [html.light_&]:bg-white p-4 text-xs font-mono">
+              <div className="border-t border-[#E4DFD4] py-3 text-xs font-mono">
                 <span className="font-bold text-white [html.light_&]:text-[#181818] block mb-1">Apple Safari</span>
                 <span className="text-slate-400 [html.light_&]:text-[#666460]">Preferences &rarr; Privacy &rarr; Manage Website Data</span>
               </div>
-              <div className="rounded-xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.02] [html.light_&]:bg-white p-4 text-xs font-mono">
+              <div className="border-t border-[#E4DFD4] py-3 text-xs font-mono">
                 <span className="font-bold text-white [html.light_&]:text-[#181818] block mb-1">Mozilla Firefox</span>
                 <span className="text-slate-400 [html.light_&]:text-[#666460]">Settings &rarr; Privacy &amp; Security &rarr; Enhanced Tracking</span>
               </div>
-              <div className="rounded-xl border border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.02] [html.light_&]:bg-white p-4 text-xs font-mono">
+              <div className="border-t border-[#E4DFD4] py-3 text-xs font-mono">
                 <span className="font-bold text-white [html.light_&]:text-[#181818] block mb-1">Microsoft Edge</span>
                 <span className="text-slate-400 [html.light_&]:text-[#666460]">Settings &rarr; Cookies and site permissions</span>
               </div>
@@ -152,7 +140,7 @@ export default function CookiesPage() {
           </section>
 
           {/* Contact Section */}
-          <section className="rounded-2xl border border-white/15 [html.light_&]:border-[#E4DFD4] bg-black/60 [html.light_&]:bg-white [html.light_&]:shadow-md p-6 sm:p-8 font-mono text-xs space-y-3 mt-10">
+          <section className="border-t-2 border-button pt-6 font-mono text-xs space-y-3 mt-10">
             <p className="text-white [html.light_&]:text-[#181818] font-bold uppercase text-sm">
               Questions Regarding Cookie Management &amp; Privacy?
             </p>
