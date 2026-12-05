@@ -112,6 +112,15 @@ export default function AboutPage() {
         </div>
       </header>
 
+      <section aria-labelledby="about-company-title" className="container pt-8 sm:pt-10">
+        <div className="grid gap-3 pb-3 sm:pb-5 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-7">
+          <h2 id="about-company-title" className="eyebrow text-button">Our company</h2>
+          <p className="max-w-[68ch] text-lg leading-relaxed text-theme-primary sm:text-xl">
+            Berkeley Square Capital is a premier global real estate and financial services company, dedicated to delivering bespoke solutions in property investment, financing, and mortgage services. With a strong international presence and a deep understanding of diverse markets, we cater to individuals, investors, and institutions seeking strategic real estate opportunities and innovative financial products.
+          </p>
+        </div>
+      </section>
+
       <div className="container grid gap-5 pb-8 pt-5 sm:pb-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-7">
         <nav aria-label="Leadership team" className="self-start lg:sticky lg:top-[calc(var(--office-header-height)+1rem)]">
           <p className="eyebrow mb-2 text-button">Leadership team</p>
