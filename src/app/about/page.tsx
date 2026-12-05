@@ -24,6 +24,12 @@ const leadership = {
   jawad: {
     id: "jawad-sardar",
     name: "Jawad Sardar"
+  },
+  harry: {
+    id: "harry",
+    name: "Harry",
+    role: "Lettings & Sales Director",
+    contact: { email: "harry@bsqcap.com", phone: "+447445866122", phoneLabel: "+44 7445866122" }
   }
 };
 
@@ -136,6 +142,32 @@ export default function AboutPage() {
             </p>
             <p>
               As an angel investor has invested into 8 of the fastest growing (top 15 by valuation) technology start-ups in Pakistan and holds advisory positions for start-ups in the UK and Pakistan.
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.harry}>
+            <p>
+              As Lettings &amp; Sales Director at Berkeley Square Capital (London) Ltd, Harry lead our residential lettings, sales, and investment division from our Mayfair base at Berkeley Square House W1J 6BD
+            </p>
+            <p>
+              Harry manage a growing portfolio across Greater London, with core focus on Central London. My role is to ensure landlords achieve maximum yield with minimum void periods, and buyers and investors secure high-performing assets.
+            </p>
+            <div>
+              <p className="font-semibold text-theme-primary">Expertise:</p>
+              <ul className="mt-3 space-y-3">
+                <li className="text-sm sm:text-base">
+                  <strong className="text-theme-primary">Lettings &amp; Management:</strong> Full tenant sourcing, referencing, ASTs, deposit compliance, rent collection, maintenance coordination, and full legal compliance including EPC, EICR, Gas Safety, and HMO licensing.
+                </li>
+                <li className="text-sm sm:text-base">
+                  <strong className="text-theme-primary">Sales &amp; Acquisitions:</strong> Accurate market valuations, strategic marketing on Rightmove &amp; Zoopla, off-market disposals, negotiation, and end-to-end sales progression working closely with solicitors and lenders to achieve fast exchanges.
+                </li>
+                <li className="text-sm sm:text-base">
+                  <strong className="text-theme-primary">Investor Relations:</strong> Advising UK and international investors from the Middle East and Asia on buy-to-let, HMO conversion, and portfolio growth — consistently delivering 6-8% net yields.
+                </li>
+              </ul>
+            </div>
+            <p>
+              With a results-driven approach strong investor network, I am committed to making BSQCAP the trusted name for property investment and management in London.
             </p>
           </LeadershipProfile>
 
