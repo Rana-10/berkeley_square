@@ -2,219 +2,137 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Source_Sans_3 } from "next/font/google";
-import { ArrowUpRight, Building2, Cookie, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BSQLogo } from "@/components/ui/BSQLogo";
 import { company, divisions } from "@/data/company";
 
-// Footer typeface: a clean sans-serif in the style of UK financial sites, matching the main site
-const footerFont = Source_Sans_3({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
-
-const quickLinks = [
+const exploreLinks = [
   { label: "Home", href: "/" },
-  { label: "Advisory", href: "/loans" },
-  { label: "Property Transactions", href: "/property" },
+  { label: "About", href: "/about" },
   { label: "Property Listings", href: "/property/listings" },
-  { label: "Asset & Portfolio Management", href: "/construction" },
-  { label: "About Berkeley Square Capital", href: "/about" },
   { label: "Loan Application", href: "/loan-application" },
   { label: "Book Appointment", href: "/appointment" },
-  { label: "Contact London Office", href: "/contact" }
+  { label: "Contact", href: "/contact" }
 ];
 
-const legalLinks = [
-  { label: "Privacy Notice", href: "/privacy" },
-  { label: "Cookie Policy", href: "/cookies" }
-];
+const headingClass = "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f1bfca]";
+const linkClass = "transition-colors hover:text-white";
 
 export function Footer() {
-  function handleOpenCookieSettings(e: React.MouseEvent) {
-    e.preventDefault();
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("bsc_open_cookie_preferences"));
-    }
+  function openCookieSettings() {
+    window.dispatchEvent(new CustomEvent("bsc_open_cookie_preferences"));
   }
 
   return (
-    <footer className={`${footerFont.className} site-footer relative overflow-hidden border-t border-white/20 bg-[var(--office-ink)] pt-20 pb-24 lg:pb-12 text-stone-200`} suppressHydrationWarning>
-      <div className="container grid gap-12 lg:grid-cols-[1.3fr_0.85fr_0.85fr] relative z-10">
-        {/* Brand, Tagline & London Addresses */}
-        <div>
-          <Link href="/" className="inline-flex items-center">
-            <BSQLogo size="lg" />
-          </Link>
-
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-stone-200">
-            {company.slogan}
-          </p>
-
-          {/* Established Date & Legal Name */}
-          <div className="mt-5 text-xs text-stone-300">
-            <span className="text-[#f1bfca] font-bold">Est. 2015</span> · {company.legalName}
+    <footer className="site-footer border-t border-white/15 bg-[var(--office-ink)] pb-24 pt-14 text-sm text-white/70 sm:pt-16 lg:pb-10">
+      <div className="container">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Company */}
+          <div className="sm:col-span-2 lg:col-span-3">
+            <Link href="/" aria-label={`${company.name} home`} className="inline-flex">
+              <BSQLogo size="md" />
+            </Link>
+            <p className="display mt-5 max-w-[30ch] text-lg leading-snug text-white">{company.slogan}</p>
+            <p className="mt-3 text-xs text-white/55">Established 2015 · {company.legalName}</p>
           </div>
 
-          {/* Direct Contact */}
-          <ul className="mt-5 space-y-1 lg:space-y-2 text-xs">
-            <li className="flex items-center gap-2">
-              <Phone size={14} className="text-[#f1bfca] shrink-0" />
-              <a href={`tel:${company.phone}`} className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold">
-                {company.phoneDisplay}
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <MessageCircle size={14} className="text-[#f1bfca] shrink-0" />
-              <a
-                href={company.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold"
-              >
-                WhatsApp: {company.phoneDisplay}
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail size={14} className="text-[#f1bfca] shrink-0" />
-              <a href={`mailto:${company.email}`} className="inline-block py-2 lg:py-0 hover:text-white transition-colors text-stone-200 font-bold">
-                {company.email}
-              </a>
+          {/* Services */}
+          <nav aria-label="Services" className="lg:col-span-2">
+            <h2 className={headingClass}>Services</h2>
+            <ul className="mt-4 space-y-2.5">
+              {divisions.map((division) => (
+                <li key={division.href}>
+                  <Link href={division.href} className={linkClass}>{division.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Explore */}
+          <nav aria-label="Footer" className="lg:col-span-2">
+            <h2 className={headingClass}>Explore</h2>
+            <ul className="mt-4 space-y-2.5">
+              {exploreLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Contact */}
+          <div className="lg:col-span-2">
+            <h2 className={headingClass}>Contact</h2>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <a href={`tel:${company.phone}`} className={linkClass}>{company.phoneDisplay}</a>
+              </li>
+              <li>
+                <a href={`mailto:${company.email}`} className={linkClass}>{company.email}</a>
+              </li>
+              <li>
+                <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp</a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Offices */}
+          <div className="lg:col-span-3">
+            <h2 className={headingClass}>Offices</h2>
+            <dl className="mt-4 space-y-4">
+              <div>
+                <dt className="text-xs text-white/50">Trading office (HQ)</dt>
+                <dd className="mt-1 leading-relaxed">
+                  <a href={company.mapsLink} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {company.tradingAddress}
+                  </a>
+                </dd>
+                <dd className="mt-1">
+                  <a
+                    href={company.mapsLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-[#f1bfca] transition-colors hover:text-white"
+                  >
+                    View on map <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-white/50">Registered office</dt>
+                <dd className="mt-1 leading-relaxed">{company.registeredAddress}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        {/* Registrations */}
+        <div className="mt-12 flex flex-col gap-5 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <p className={headingClass}>Registered with</p>
+            <span className="inline-flex h-11 items-center bg-white p-1">
+              <Image src="/branding/ico-logo.jpg" alt="Information Commissioner's Office" width={36} height={36} className="h-9 w-9" />
+            </span>
+            <span className="inline-flex h-11 items-center bg-white px-2">
+              <Image src="/branding/prs-logo.jpg" alt="Property Redress Scheme" width={120} height={34} className="h-8 w-auto" />
+            </span>
+          </div>
+          <p className="max-w-md text-xs leading-relaxed text-white/55 sm:text-right">
+            Real estate acquisition, bridging finance, investment advisory and property management across the UK, Middle East, Europe and South Asia.
+          </p>
+        </div>
+
+        {/* Legal */}
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {company.legalName}. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li><Link href="/privacy" className={linkClass}>Privacy Notice</Link></li>
+            <li><Link href="/cookies" className={linkClass}>Cookie Policy</Link></li>
+            <li>
+              <button type="button" onClick={openCookieSettings} className={linkClass}>Cookie settings</button>
             </li>
           </ul>
-
-          {/* Trading & Registered Addresses */}
-          <div className="mt-6 space-y-3 text-xs text-stone-300">
-            <div className="flex items-start gap-2.5 text-stone-200">
-              <MapPin size={15} className="text-[#f1bfca] shrink-0 mt-0.5" />
-              <div>
-                <span className="text-white font-bold block">Trading Office (HQ):</span>
-                <a
-                  href={company.mapsLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white hover:underline transition-colors block py-2 lg:py-0 text-stone-200"
-                >
-                  {company.tradingAddress}
-                </a>
-                <a
-                  href={company.mapsLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 py-3 lg:py-0 text-[11px] font-bold text-[#f1bfca] hover:underline"
-                >
-                  <span>Open in Google Maps</span>
-                  <ArrowUpRight size={11} />
-                </a>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5 text-stone-300">
-              <Building2 size={15} className="text-[#f1bfca] shrink-0 mt-0.5" />
-              <div>
-                <span className="text-white font-semibold block">Registered Office:</span>
-                <span>{company.registeredAddress}</span>
-              </div>
-            </div>
-
-            {/* Registrations and memberships */}
-            <div className="pt-4 border-t border-white/20">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-white">Registered with</p>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex h-16 items-center rounded-md bg-white p-1">
-                  <Image
-                    src="/branding/ico-logo.jpg"
-                    alt="Information Commissioner's Office"
-                    width={56}
-                    height={56}
-                    className="h-14 w-14 rounded-sm"
-                  />
-                </span>
-                <span className="inline-flex h-16 items-center rounded-md bg-white px-3">
-                  <Image
-                    src="/branding/prs-logo.jpg"
-                    alt="Property Redress Scheme"
-                    width={170}
-                    height={48}
-                    className="h-12 w-auto"
-                  />
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
-
-        {/* Divisions */}
-        <div>
-          <p className="eyebrow mb-4 !text-[#f1bfca]">Divisions</p>
-          <div className="space-y-1 lg:space-y-3.5">
-            {divisions.map((division) => (
-              <Link
-                key={division.name}
-                href={division.href}
-                className="group flex items-center justify-between py-3 lg:py-0 text-sm text-stone-200 transition-colors hover:text-white"
-              >
-                <span>{division.name}</span>
-                <ArrowUpRight size={14} className="text-[#f1bfca] opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            ))}
-          </div>
-
-        </div>
-
-        {/* Platform Navigation & Legal Links */}
-        <div>
-          <p className="eyebrow mb-4 !text-[#f1bfca]">Navigation</p>
-          <div className="grid grid-cols-1 gap-0 lg:gap-2 text-sm">
-            {quickLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="py-3 lg:py-0 text-stone-200 transition-colors hover:text-white text-xs font-medium"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          <p className="eyebrow mt-6 mb-3 !text-[#f1bfca]">Governance & Compliance</p>
-          <div className="flex flex-col gap-0 lg:gap-2 text-xs">
-            {legalLinks.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="py-3 lg:py-0 text-stone-200 transition-colors hover:text-white text-xs font-medium flex items-center gap-1.5"
-              >
-                <ShieldCheck size={12} className="text-[#f1bfca] shrink-0" />
-                <span>{item.label}</span>
-              </Link>
-            ))}
-            <button
-              type="button"
-              onClick={handleOpenCookieSettings}
-              className="py-3 lg:py-0 text-left text-stone-200 transition-colors hover:text-white text-xs font-medium flex items-center gap-1.5"
-            >
-              <Cookie size={12} className="text-[#f1bfca] shrink-0" />
-              <span>Cookie Settings & Preferences</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer Legal & Regulatory Footnote */}
-      <div className="container mt-16 border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-300">
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-          <p>© 2026 {company.legalName}. All rights reserved.</p>
-          <span className="hidden sm:inline text-stone-400">|</span>
-          <div className="flex items-center gap-3 text-[11px]">
-            <Link href="/privacy" className="py-3 md:py-0 hover:text-white transition-colors">Privacy Notice</Link>
-            <span>·</span>
-            <Link href="/cookies" className="py-3 md:py-0 hover:text-white transition-colors">Cookie Policy</Link>
-            <span>·</span>
-            <button type="button" onClick={handleOpenCookieSettings} className="py-3 md:py-0 hover:text-white transition-colors">Cookies</button>
-          </div>
-        </div>
-
-        <p className="max-w-xl text-[11px] leading-relaxed text-stone-300 text-center md:text-right">
-          Berkeley Square Capital delivers integrated real estate acquisition, bridging finance, investment advisory, and property management solutions across the UK, Middle East, Europe, and South Asia.
-        </p>
       </div>
     </footer>
   );
