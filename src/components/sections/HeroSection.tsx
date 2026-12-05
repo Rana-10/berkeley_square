@@ -10,7 +10,7 @@ export function HeroSection() {
       <div className="container landing-composition">
         <div className="landing-title">
           <h1 id="home-title">Berkeley Square <em>Capital</em></h1>
-          <p>{company.tagline}</p>
+          <p>{company.tagline}.</p>
           <Link href="/appointment" className="landing-enquiry">
             Book an Appointment <ArrowUpRight size={18} aria-hidden="true" />
           </Link>

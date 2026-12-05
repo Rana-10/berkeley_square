@@ -5,7 +5,7 @@ export const company = {
   legalName: "BERKELEY SQUARE CAPITAL (LONDON) LTD",
   companyNumber: "09543407",
   shortName: "BSQ",
-  tagline: "Trusted. Professional. Results-Driven.",
+  tagline: "Your Global Partner in Real Estate & Finance",
   slogan:
     "A London firm serving private clients, investors and institutions worldwide.",
   establishedYear: 2015,
