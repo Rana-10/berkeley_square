@@ -37,6 +37,12 @@ const leadership = {
     id: "matthew-goddard",
     name: "Matthew JP Goddard FLD",
     contact: { email: "matt@bsqcap.com" }
+  },
+  vicky: {
+    id: "vicky-tice",
+    name: "Vicky Tice",
+    role: "Head of Sales at Berkeley Square Capital (London) Ltd",
+    contact: { email: "Vicky@bsqcap.com", phone: "+447908161752", phoneLabel: "+44 7908 161 752" }
   }
 };
 
@@ -223,6 +229,15 @@ export default function AboutPage() {
               <a href="http://uk.linkedin.com/pub/matthew-goddard/2/791/93" target="_blank" rel="noopener noreferrer" className="text-button underline underline-offset-4 hover:no-underline">
                 http://uk.linkedin.com/pub/matthew-goddard/2/791/93
               </a>
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.vicky}>
+            <p>
+              Vicky Tice is Head of Sales at Berkeley Square Capital (London) Ltd, leading the residential sales and investment acquisitions.
+            </p>
+            <p>
+              With extensive expertise across London&apos;s residential market, Vicky specializes in accurate property valuations, strategic sales marketing, and high-value negotiations to achieve best-in-market results for vendors and investors.
             </p>
           </LeadershipProfile>
 
