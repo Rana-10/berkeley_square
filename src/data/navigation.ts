@@ -43,11 +43,14 @@ export function buildNavItems({ main, property }: SiteBases): NavItem[] {
       menu: {
         label: "Advisory",
         href: advisory,
+        columns: 2,
         items: [
-          { label: "Purchase Order Finance", description: "Fund suppliers to fulfil confirmed orders", href: `${advisory}#purchase-order-finance` },
-          { label: "Capital Raising", description: "Debt and equity for growth", href: `${advisory}#capital-raising` },
-          { label: "Investment Support", description: "Investor readiness and introductions", href: `${advisory}#investment-support` },
-          { label: "Corporate & Acquisition Finance", description: "Acquisitions, buy-outs and refinancing", href: `${advisory}#corporate-acquisition-finance` }
+          { label: "Investor Readiness", description: "Propositions investors can test", href: `${advisory}#investor-readiness` },
+          { label: "Fundraising Documentation", description: "IMs, valuation, data room, SEIS and EIS", href: `${advisory}#fundraising-documentation` },
+          { label: "Capital Introductions", description: "Investors, funders and strategic partners", href: `${advisory}#capital-introductions` },
+          { label: "General Business Finance", description: "The right mix of debt and equity", href: `${advisory}#general-business-finance` },
+          { label: "Trade Finance Access", description: "LCs, pre-export and commodity-backed facilities", href: `${advisory}#trade-finance-access` },
+          { label: "Export Credit & Development Finance", description: "UK Export Finance and DFI support", href: `${advisory}#export-credit-development-finance` }
         ]
       }
     },
