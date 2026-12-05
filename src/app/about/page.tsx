@@ -163,27 +163,13 @@ export default function AboutPage() {
 
           <LeadershipProfile leader={leadership.harry}>
             <p>
-              As Lettings &amp; Sales Director at Berkeley Square Capital (London) Ltd, Harry lead our residential lettings, sales, and investment division from our Mayfair base at Berkeley Square House W1J 6BD
+              Harry is Lettings &amp; Sales Director at Berkeley Square Capital (London) Ltd, leading the residential lettings, sales and investment division from Berkeley Square House, Mayfair.
             </p>
             <p>
-              Harry manage a growing portfolio across Greater London, with core focus on Central London. My role is to ensure landlords achieve maximum yield with minimum void periods, and buyers and investors secure high-performing assets.
+              He manages a growing portfolio across Greater London, with a focus on Central London, covering lettings and property management, full legal compliance, valuations, marketing and sales progression through to exchange.
             </p>
-            <div>
-              <p className="font-semibold text-theme-primary">Expertise:</p>
-              <ul className="mt-3 space-y-3">
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Lettings &amp; Management:</strong> Full tenant sourcing, referencing, ASTs, deposit compliance, rent collection, maintenance coordination, and full legal compliance including EPC, EICR, Gas Safety, and HMO licensing.
-                </li>
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Sales &amp; Acquisitions:</strong> Accurate market valuations, strategic marketing on Rightmove &amp; Zoopla, off-market disposals, negotiation, and end-to-end sales progression working closely with solicitors and lenders to achieve fast exchanges.
-                </li>
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Investor Relations:</strong> Advising UK and international investors from the Middle East and Asia on buy-to-let, HMO conversion, and portfolio growth — consistently delivering 6-8% net yields.
-                </li>
-              </ul>
-            </div>
             <p>
-              With a results-driven approach strong investor network, I am committed to making BSQCAP the trusted name for property investment and management in London.
+              Harry advises UK and international investors from the Middle East and Asia on buy-to-let, HMO conversion and portfolio growth, consistently delivering net yields of 6&ndash;8%.
             </p>
           </LeadershipProfile>
 
@@ -213,42 +199,14 @@ export default function AboutPage() {
 
           <LeadershipProfile leader={leadership.matthew}>
             <p>
-              Corporate Finance professional with 30+ years working in Trade &amp; Export Finance; Asset Finance &amp; Asset Based Lending sectors. Co-Founding MD of GMAC (UK) Asset Finance and Landsbanki Equipment Finance. Co-founding director of Ex Works Capital&rsquo;s London office, specialising in working capital bridges. Most recently Head of Origination for Scipion Capital, a Trade Finance private debt fund.
+              Matthew is a corporate finance professional with more than 30 years in trade and export finance, asset finance and asset-based lending. He was co-founding MD of GMAC (UK) Asset Finance and Landsbanki Equipment Finance, co-founded Ex Works Capital&rsquo;s London office and was most recently Head of Origination at Scipion Capital, a trade finance private debt fund.
             </p>
             <p>
-              Experience of International Asset Finance &amp; ABL funding of corporate assets; Structured &amp; Leverage Finance; Trade &amp; Export Finance global facilities, including non-domestic Receivables funding and Supply Chain Finance; Restructure &amp; Turnaround Finance; Project Finance; Corporate Auctioneering; Valuation &amp; Asset repatriation &amp; Disposals.
+              He has built and managed corporate finance businesses transacting across the UK, USA, EMEA and the Far East, with senior relationships throughout banking and industry, and holds several non-executive and advisory board positions in trade finance.
             </p>
             <p>
-              Experience in the establishment and management of corporate finance businesses and building their sales portfolios through transacting in the UK, USA, EMEA and Far Eastern regions, with extensive senior level relationships in the banking and industrial sectors.
+              Matthew is an FCA registered person and a member of the Turnaround Management Association, ITFA and the Institute of Export. He holds a Finance &amp; Leasing degree from London City University.
             </p>
-            <p>
-              Track record of sales &amp; management positions within respected global banks, financial institutions and industrial groups in the UK, Europe, USA, and Australia.
-            </p>
-            <p>
-              Member of the Turnaround Management Association; London Trade Roundtable; ITFA: Chartered Institute for Securities &amp; Investment; Institute of Export; British Exporters Association and the African Business Trade Association. FCA Registered person.
-            </p>
-            <p>
-              Educated at The Latymer Grammar School, London and gained a Finance &amp; Leasing Degree from London City University.
-            </p>
-            <div>
-              <p className="font-semibold text-theme-primary">Non-Executive Directorate &amp; Board Advisory Positions:</p>
-              <ul className="mt-3 space-y-2">
-                {[
-                  "Accu Holding AG, Switzerland – NED (Sep 2012 – April 2016)",
-                  "Overseas Development Corporation, USA – NED (Dec 2022 – Mar 2025)",
-                  "Saints International, Nigeria – NED/Trade Finance Advisor (from Jul 2024)",
-                  "Key Finance Ltd, UK – NED/Corporate Finance Advisor (from Jan 2025)",
-                  "African Business Trade Association, UK – Advisory Board (from Jun 2025)",
-                  "Waypoint Commodities, UK – NED/Trade Finance Advisor (from Jul 2025)",
-                  "Asset Arc, Lux – Advisor to the trade fund (from May 2026)"
-                ].map((position) => (
-                  <li key={position} className="flex gap-3 text-sm sm:text-base">
-                    <span aria-hidden="true" className="mt-[0.75em] h-px w-3 shrink-0 bg-legacy-red" />
-                    <span>{position}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </LeadershipProfile>
 
         </div>
