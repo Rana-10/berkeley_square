@@ -10,9 +10,9 @@ import styles from "./page-hero.module.css";
 const portfolio = [
   {
     icon: Database,
-    title: "Financial Services",
+    title: "Advisory",
     text: "Business finance for growing companies: purchase order finance, capital raising and investment support, structured with a wide panel of lenders and investors.",
-    href: "/financial-services"
+    href: "/advisory"
   },
   {
     icon: Layers,
@@ -70,7 +70,7 @@ const assetManagement = [
   }
 ];
 
-const financialServices = [
+const advisory = [
   { title: "Purchase Order Finance", text: "Funding to pay suppliers and fulfil confirmed customer orders." },
   { title: "Capital Raising", text: "Debt and equity raises, from growth capital to structured and leveraged finance." },
   { title: "Investment Support", text: "Investor readiness, business plans, due diligence preparation and introductions." },
@@ -175,11 +175,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Financial Services */}
+      {/* Advisory */}
       <section aria-labelledby="home-finance-title" className="border-y border-theme-border bg-theme-surface">
         <div className="container grid gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:gap-x-8">
           <div className="lg:col-span-5">
-            <p className="eyebrow mb-4">Financial services</p>
+            <p className="eyebrow mb-4">Advisory</p>
             <h2 id="home-finance-title" className="display text-3xl leading-tight text-theme-primary sm:text-4xl">
               Business finance for companies with ambition.
             </h2>
@@ -187,11 +187,11 @@ export default function HomePage() {
               Whether funding a large order, raising capital or preparing for investment, we structure the right finance and introduce the right funders.
             </p>
             <div className="mt-4">
-              <TextLink href="/appointment?service=Financial%20services">Speak to a business finance specialist</TextLink>
+              <TextLink href="/appointment?service=Advisory">Speak to a business finance specialist</TextLink>
             </div>
           </div>
           <ul className="border-t border-theme-border lg:col-span-6 lg:col-start-7">
-            {financialServices.map((item) => (
+            {advisory.map((item) => (
               <li key={item.title} className="border-b border-theme-border py-4">
                 <h3 className="text-base font-semibold text-theme-primary">{item.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-theme-secondary">{item.text}</p>

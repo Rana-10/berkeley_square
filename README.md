@@ -1,6 +1,6 @@
 # Berkeley Square Capital: main website
 
-Next.js 15 site for Berkeley Square Capital: home, about, trade finance, contact, appointment booking, legal pages and an appointments admin. Property, financial services and asset management live on the separate property site, which this site links to.
+Next.js 15 site for Berkeley Square Capital: home, Advisory, Asset Management and Trade Finance pages, about, contact, appointment booking, legal pages and an appointments admin. Property sales, lettings and property finance live on the separate property site (Berkeley Square Real Estate), which the menu links to.
 
 ## Run locally
 

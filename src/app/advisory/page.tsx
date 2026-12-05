@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ServiceLanding, type ServiceEntry } from "@/components/sections/ServiceLanding";
 
 export const metadata: Metadata = {
-  title: "Financial Services",
+  title: "Advisory",
   description:
-    "Financial services from Berkeley Square Capital: purchase order finance, capital raising, investment support, and corporate and acquisition finance."
+    "Advisory from Berkeley Square Capital: purchase order finance, capital raising, investment support, and corporate and acquisition finance."
 };
 
 const services: ServiceEntry[] = [
@@ -41,10 +41,10 @@ const steps = [
   { title: "Execution", text: "We manage terms, due diligence and documentation through to completion." }
 ];
 
-export default function FinancialServicesPage() {
+export default function AdvisoryPage() {
   return (
     <ServiceLanding
-      eyebrow="Financial Services"
+      eyebrow="Advisory"
       title="Funding for orders, growth and acquisitions."
       intro="We arrange the capital businesses need to fulfil orders, grow, bring in investors and complete acquisitions, working with banks, funds and private investors."
       servicesHeading="Four ways we fund businesses."
@@ -53,7 +53,7 @@ export default function FinancialServicesPage() {
       ctaTitle="Planning a raise or an acquisition?"
       ctaText="Share the outline and our team will come back with how it could be funded."
       ctaLabel="Speak to the team"
-      enquiryHref="/appointment?service=Financial%20services"
+      enquiryHref="/appointment?service=Advisory"
     />
   );
 }

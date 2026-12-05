@@ -21,6 +21,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/financial-services",
+        destination: "/advisory",
+        permanent: true
+      },
+      {
         source: "/reviews",
         destination: "/",
         permanent: true

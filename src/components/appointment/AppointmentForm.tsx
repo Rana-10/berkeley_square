@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export const serviceOptions = [
   "General consultation",
-  "Financial services",
+  "Advisory",
   "Asset management",
   "Trade finance",
   "Investment & capital raising",
