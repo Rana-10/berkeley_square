@@ -143,20 +143,20 @@ export default function TradeFinancePage() {
       <section
         id="special-situations"
         aria-labelledby="special-situations-title"
-        className="scroll-mt-[calc(var(--office-header-height)+1rem)] border-t border-theme-border"
+        className="scroll-mt-[calc(var(--office-header-height)+1rem)] bg-[var(--office-ink)] text-white"
       >
         <div className="container grid gap-10 py-14 sm:py-20 lg:grid-cols-[0.9fr_1.6fr] lg:gap-14">
           <div>
-            <p className="eyebrow !text-button">Special situations</p>
-            <h2 id="special-situations-title" className="display mt-3 text-3xl leading-tight text-theme-primary sm:text-4xl">
+            <p className="eyebrow !text-[#e4b8c2]">Special situations</p>
+            <h2 id="special-situations-title" className="display mt-3 text-3xl leading-tight sm:text-4xl">
               When a business needs to reset.
             </h2>
           </div>
           <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {specialSituations.map((item) => (
-              <li key={item.title} className="border-t border-theme-primary pt-5">
-                <h3 className="display text-xl leading-snug text-theme-primary sm:text-2xl">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-theme-secondary">{item.text}</p>
+              <li key={item.title} className="border-t border-white/25 pt-5">
+                <h3 className="display text-xl leading-snug sm:text-2xl">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/75">{item.text}</p>
               </li>
             ))}
           </ul>
