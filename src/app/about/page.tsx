@@ -20,13 +20,17 @@ const leadership = {
     id: "pravin-shah",
     name: "Pravin Shah",
     role: "FCA Regulated Adviser"
+  },
+  jawad: {
+    id: "jawad-sardar",
+    name: "Jawad Sardar"
   }
 };
 
 type Leader = {
   id: string;
   name: string;
-  role: string;
+  role?: string;
   contact?: { email: string; phone: string; phoneLabel: string };
 };
 
@@ -44,7 +48,7 @@ function LeadershipProfile({ leader, children }: { leader: Leader; children: Rea
       </div>
       <header className="self-center sm:self-start">
         <h2 id={`${id}-name`} className="display text-2xl leading-tight text-theme-primary sm:text-3xl">{name}</h2>
-        <p className="mt-1 text-sm font-semibold text-button">{role}</p>
+        {role && <p className="mt-1 text-sm font-semibold text-button">{role}</p>}
       </header>
       <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
         <div className="max-w-[68ch] space-y-3 text-base leading-relaxed text-theme-secondary">
@@ -120,6 +124,18 @@ export default function AboutPage() {
             </p>
             <p>
               Pravin is particularly effective in bringing the right investor, talent or resources to a company or a deal to make a successful outcome.
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.jawad}>
+            <p>
+              A Former UK Government Trade &amp; Investment specialist who over the last 10 years has advised national and local governments, C-level executives, ambassadors, trade commissioners, and ministers on private sector development, international trade Policy, FTA&apos;s, market capitalisation, G2G relations, B2G and B2B opportunities, ODI &amp; FDI, and market expansion. Having managed and overseen projects across 4 continents with collective worth over £500 million.
+            </p>
+            <p>
+              Jawad specialises in critical minerals and associated commodities, cross border trade, strategic advisory in frontier markets and supply chain constraints.
+            </p>
+            <p>
+              As an angel investor has invested into 8 of the fastest growing (top 15 by valuation) technology start-ups in Pakistan and holds advisory positions for start-ups in the UK and Pakistan.
             </p>
           </LeadershipProfile>
 
