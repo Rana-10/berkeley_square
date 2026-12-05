@@ -37,6 +37,7 @@ export function buildNavItems({ main, property }: SiteBases): NavItem[] {
 
   return [
     { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
     {
       label: "Advisory",
       menu: {
@@ -86,7 +87,6 @@ export function buildNavItems({ main, property }: SiteBases): NavItem[] {
         ]
       }
     },
-    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" }
   ];
 }
