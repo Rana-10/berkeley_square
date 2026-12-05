@@ -97,6 +97,12 @@ export function DesktopNavMenu({ menu, isLight, pathname }: { menu: NavMenu; isL
 
   const close = () => setOpen(false);
   const twoColumns = menu.columns === 2;
+  const labelClass = cn(
+    "focus-ring relative z-10 flex items-center gap-1 py-1 text-xs xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
+    isActive || open
+      ? isLight ? "text-[#181818]" : "text-white"
+      : isLight ? "text-[#232220] hover:text-black" : "text-white/70 hover:text-white"
+  );
 
   return (
     <div
@@ -108,24 +114,31 @@ export function DesktopNavMenu({ menu, isLight, pathname }: { menu: NavMenu; isL
         if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
       }}
     >
+      {/* The label opens the menu's page; the arrow beside it opens the list (hover also opens it) */}
+      {menu.href ? (
+        <MenuLink href={menu.href} onClick={close} className={cn(labelClass, "pl-2.5 xl:pl-3")}>
+          {isActive && (
+            <motion.span layoutId="activeNavPill" className="office-current" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+          )}
+          <span>{menu.label}</span>
+          {menu.isNew && <NewLabel className="ml-0.5" />}
+        </MenuLink>
+      ) : null}
       <button
         ref={toggleRef}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
+        aria-label={menu.href ? `Show ${menu.label} menu` : undefined}
         onClick={toggleMenu}
-        className={cn(
-          "focus-ring relative z-10 flex items-center gap-1 px-2.5 xl:px-3 py-1 text-xs xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
-          isActive || open
-            ? isLight ? "text-[#181818]" : "text-white"
-            : isLight ? "text-[#232220] hover:text-black" : "text-white/70 hover:text-white"
-        )}
+        className={cn(labelClass, menu.href ? "pl-1 pr-2.5 xl:pr-3" : "px-2.5 xl:px-3")}
       >
-        {isActive && (
-          <motion.span layoutId="activeNavPill" className="office-current" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+        {!menu.href && (
+          <>
+            <span>{menu.label}</span>
+            {menu.isNew && <NewLabel className="ml-0.5" />}
+          </>
         )}
-        <span>{menu.label}</span>
-        {menu.isNew && <NewLabel className="ml-0.5" />}
         <ChevronDown size={13} aria-hidden="true" className={cn("transition-transform duration-200", open && "rotate-180")} />
       </button>
 
