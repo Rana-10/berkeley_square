@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowDownRight, Mail, Phone } from "lucide-react";
+import { ArrowDownRight, Linkedin, Mail, Phone } from "lucide-react";
 import styles from "../page-hero.module.css";
 
 export const metadata: Metadata = {
@@ -15,17 +15,18 @@ const leadership = {
     id: "sardar-shafquat-khan",
     name: "Sardar Shafquat Khan",
     role: "CEO of Berkeley Square Capital",
-    contact: { email: "Sk@bsqcap.com" }
+    contact: { email: "Sk@bsqcap.com", linkedin: "https://www.linkedin.com/in/sardar-shafquat-khan-b36989201" }
   },
   pravin: {
     id: "pravin-shah",
     name: "Pravin Shah",
-    role: "FCA Regulated Adviser"
+    role: "FCA Regulated Adviser",
+    contact: { linkedin: "https://www.linkedin.com/in/pravin-shah-245359b" }
   },
   jawad: {
     id: "jawad-sardar",
     name: "Jawad Sardar",
-    contact: { email: "Js@bsqcap.com" }
+    contact: { email: "Js@bsqcap.com", linkedin: "https://www.linkedin.com/in/jawadsardar1" }
   },
   harry: {
     id: "harry",
@@ -36,7 +37,7 @@ const leadership = {
   matthew: {
     id: "matthew-goddard",
     name: "Matthew JP Goddard FLD",
-    contact: { email: "matt@bsqcap.com" }
+    contact: { email: "matt@bsqcap.com", linkedin: "https://www.linkedin.com/in/matthew-goddard-0937912" }
   },
   vicky: {
     id: "vicky-tice",
@@ -50,7 +51,7 @@ type Leader = {
   id: string;
   name: string;
   role?: string;
-  contact?: { email: string; phone?: string; phoneLabel?: string };
+  contact?: { email?: string; phone?: string; phoneLabel?: string; linkedin?: string };
 };
 
 function LeadershipProfile({ leader, children }: { leader: Leader; children: ReactNode }) {
@@ -75,12 +76,19 @@ function LeadershipProfile({ leader, children }: { leader: Leader; children: Rea
         </div>
         {contact && (
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-theme-border pt-1 text-sm">
-            <a href={`mailto:${contact.email}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
-              <Mail size={16} aria-hidden="true" /> {contact.email}
-            </a>
+            {contact.email && (
+              <a href={`mailto:${contact.email}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
+                <Mail size={16} aria-hidden="true" /> {contact.email}
+              </a>
+            )}
             {contact.phone && (
               <a href={`tel:${contact.phone}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
                 <Phone size={16} aria-hidden="true" /> {contact.phoneLabel}
+              </a>
+            )}
+            {contact.linkedin && (
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
+                <Linkedin size={16} aria-hidden="true" /> LinkedIn<span className="sr-only"> profile of {name} (opens in a new tab)</span>
               </a>
             )}
           </div>
@@ -224,12 +232,6 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-            <p>
-              <span className="font-semibold text-theme-primary">LinkedIn Profile:</span>{" "}
-              <a href="http://uk.linkedin.com/pub/matthew-goddard/2/791/93" target="_blank" rel="noopener noreferrer" className="text-button underline underline-offset-4 hover:no-underline">
-                http://uk.linkedin.com/pub/matthew-goddard/2/791/93
-              </a>
-            </p>
           </LeadershipProfile>
 
           <LeadershipProfile leader={leadership.vicky}>
