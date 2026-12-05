@@ -1,6 +1,6 @@
 # Berkeley Square Capital: property website
 
-Next.js 15 site for Berkeley Square Capital's property, financial services (loans) and asset management work, with its admin for properties, loan rules and applications. The main corporate website links here from Asset Management > Property and from its footer.
+Next.js 15 site for Berkeley Square Capital's property, advisory (loans) and asset management work, with its admin for properties, loan rules and applications. The main corporate website links here from Asset Management > Property and from its footer.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ On Windows PowerShell, use `npm.cmd run dev` if script execution is blocked.
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Yes | Property image uploads from the admin. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | For setup | Used only by `npm run seed:admin` to create the admin account (see below). Not needed on the host. |
 | `ADMIN_JWT_SECRET` | Yes | Long random string that signs the admin session cookie. |
-| `NEXT_PUBLIC_MAIN_SITE_URL` | Yes in production | Public address of the main site, e.g. `https://bsqcap.com`. The menu's Financial Services, Asset Management and Trade Finance items link there. Defaults to `http://localhost:3000`. Read at build time, so redeploy after changing it. |
+| `NEXT_PUBLIC_MAIN_SITE_URL` | Yes in production | Public address of the main site, e.g. `https://bsqcap.com`. The menu's Advisory, Asset Management and Trade Finance items link there. Defaults to `http://localhost:3000`. Read at build time, so redeploy after changing it. |
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `ADMIN_NOTIFICATION_EMAIL` | No | Email notifications for new applications and appointments. Without them, submissions are still saved. |
 
 ## Deploy

@@ -247,7 +247,7 @@ export const divisions = [
     ]
   },
   {
-    name: "Financial Services",
+    name: "Advisory",
     shortName: "BSQ Finance",
     badge: "Debt & Capital Stack",
     href: "/loans",

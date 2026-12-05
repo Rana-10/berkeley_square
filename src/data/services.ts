@@ -11,7 +11,7 @@ export type ServiceGroup = {
 
 export const serviceGroups: ServiceGroup[] = [
   {
-    division: "Financial Services",
+    division: "Advisory",
     href: "/loans",
     intro:
       "Fast, flexible, and tailor-made debt structuring for investors, developers, and private clients across the UK and selected international markets.",

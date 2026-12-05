@@ -12,7 +12,7 @@ const footerFont = Source_Sans_3({ subsets: ["latin"], weight: ["400", "500", "6
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Financial Services", href: "/loans" },
+  { label: "Advisory", href: "/loans" },
   { label: "Property Transactions", href: "/property" },
   { label: "Property Listings", href: "/property/listings" },
   { label: "Asset & Portfolio Management", href: "/construction" },

@@ -17,7 +17,7 @@ function isNavActive(pathname: string, href: string) {
   return pathname === href;
 }
 
-// Same menu as the main site; Financial Services, Asset Management and Trade Finance link to it
+// Same menu as the main site; Advisory, Asset Management and Trade Finance link to it
 const navItems = buildNavItems({ main: MAIN_SITE_URL, property: "" });
 
 export function Header() {

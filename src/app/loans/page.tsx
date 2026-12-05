@@ -54,7 +54,7 @@ export default function LoansPage() {
           className={styles.heroImage}
         />
         <div className="container relative py-8 sm:py-12 lg:py-14">
-          <p className={styles.heroLabel}>Financial Services · Est. 2015</p>
+          <p className={styles.heroLabel}>Advisory · Est. 2015</p>
           <h1 className="display mt-3 max-w-[18ch] text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
             Finance structured exactly to your requirements.
           </h1>

@@ -19,7 +19,7 @@ export function HomeFinanceHighlights() {
       <div className="container">
         <div className="grid items-center gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
           <div>
-            <p className="eyebrow text-button">Financial Services</p>
+            <p className="eyebrow text-button">Advisory</p>
             <h2 id="home-finance-title" className="display mt-2 max-w-[22ch] text-3xl leading-tight sm:text-4xl">
               Finance structured exactly to your requirements.
             </h2>
@@ -27,7 +27,7 @@ export function HomeFinanceHighlights() {
               href="/loans"
               className="focus-ring mt-3 inline-flex min-h-11 items-center gap-2 border-b-2 border-legacy-red text-sm font-semibold text-button hover:text-button-hover"
             >
-              Explore Financial Services <ArrowUpRight size={16} aria-hidden="true" />
+              Explore Advisory <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
 

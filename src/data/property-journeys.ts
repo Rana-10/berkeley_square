@@ -154,7 +154,7 @@ export const propertyJourneys: PropertyJourney[] = [
     ],
     includes: ["Purchase finance", "Refinancing", "Bridging finance", "Development finance", "Commercial property finance"],
     primaryAction: { label: "Start an application", href: "/loan-application" },
-    secondaryAction: { label: "View financial services", href: "/loans" }
+    secondaryAction: { label: "View advisory", href: "/loans" }
   }
 ];
 

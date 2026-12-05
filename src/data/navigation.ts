@@ -31,22 +31,22 @@ type SiteBases = {
 };
 
 export function buildNavItems({ main, property }: SiteBases): NavItem[] {
-  const financialServices = `${main}/financial-services`;
+  const advisory = `${main}/advisory`;
   const assetManagement = `${main}/asset-management`;
   const tradeFinance = `${main}/trade-finance`;
 
   return [
     { label: "Home", href: "/" },
     {
-      label: "Financial Services",
+      label: "Advisory",
       menu: {
-        label: "Financial Services",
-        href: financialServices,
+        label: "Advisory",
+        href: advisory,
         items: [
-          { label: "Purchase Order Finance", description: "Fund suppliers to fulfil confirmed orders", href: `${financialServices}#purchase-order-finance` },
-          { label: "Capital Raising", description: "Debt and equity for growth", href: `${financialServices}#capital-raising` },
-          { label: "Investment Support", description: "Investor readiness and introductions", href: `${financialServices}#investment-support` },
-          { label: "Corporate & Acquisition Finance", description: "Acquisitions, buy-outs and refinancing", href: `${financialServices}#corporate-acquisition-finance` }
+          { label: "Purchase Order Finance", description: "Fund suppliers to fulfil confirmed orders", href: `${advisory}#purchase-order-finance` },
+          { label: "Capital Raising", description: "Debt and equity for growth", href: `${advisory}#capital-raising` },
+          { label: "Investment Support", description: "Investor readiness and introductions", href: `${advisory}#investment-support` },
+          { label: "Corporate & Acquisition Finance", description: "Acquisitions, buy-outs and refinancing", href: `${advisory}#corporate-acquisition-finance` }
         ]
       }
     },
