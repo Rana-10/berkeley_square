@@ -17,6 +17,18 @@ const leadership = {
     role: "CEO of Berkeley Square Capital",
     contact: { email: "Sk@bsqcap.com", linkedin: "https://www.linkedin.com/in/sardar-shafquat-khan-b36989201" }
   },
+  vicky: {
+    id: "vicky-tice",
+    name: "Vicky Tice",
+    role: "Head of Sales at Berkeley Square Capital (London) Ltd",
+    contact: { email: "Vicky@bsqcap.com", phone: "+447908161752", phoneLabel: "+44 7908 161 752" }
+  },
+  harry: {
+    id: "harry",
+    name: "Harry",
+    role: "Lettings & Sales Director",
+    contact: { email: "harry@bsqcap.com", phone: "+447445866122", phoneLabel: "+44 7445866122" }
+  },
   pravin: {
     id: "pravin-shah",
     name: "Pravin Shah",
@@ -28,22 +40,10 @@ const leadership = {
     name: "Jawad Sardar",
     contact: { email: "Js@bsqcap.com", linkedin: "https://www.linkedin.com/in/jawadsardar1" }
   },
-  harry: {
-    id: "harry",
-    name: "Harry",
-    role: "Lettings & Sales Director",
-    contact: { email: "harry@bsqcap.com", phone: "+447445866122", phoneLabel: "+44 7445866122" }
-  },
   matthew: {
     id: "matthew-goddard",
     name: "Matthew JP Goddard FLD",
     contact: { email: "matt@bsqcap.com", linkedin: "https://www.linkedin.com/in/matthew-goddard-0937912" }
-  },
-  vicky: {
-    id: "vicky-tice",
-    name: "Vicky Tice",
-    role: "Head of Sales at Berkeley Square Capital (London) Ltd",
-    contact: { email: "Vicky@bsqcap.com", phone: "+447908161752", phoneLabel: "+44 7908 161 752" }
   }
 };
 
@@ -152,28 +152,12 @@ export default function AboutPage() {
             </p>
           </LeadershipProfile>
 
-
-          <LeadershipProfile leader={leadership.pravin}>
+          <LeadershipProfile leader={leadership.vicky}>
             <p>
-              Pravin is a FCA regulated Adviser with over 30 years + experience who helps entrepreneurs, shareholders, founders, raise capital and provide global JV opportunities for most businesses.
+              Vicky Tice is Head of Sales at Berkeley Square Capital (London) Ltd, leading the residential sales and investment acquisitions.
             </p>
             <p>
-              Pravin strategically advises &amp; positions large corporations on infrastructure and communications and has successfully partnered with a global Data Center EPC Contractor and facilitated the necessary support to commence the projects.
-            </p>
-            <p>
-              Pravin is particularly effective in bringing the right investor, talent or resources to a company or a deal to make a successful outcome.
-            </p>
-          </LeadershipProfile>
-
-          <LeadershipProfile leader={leadership.jawad}>
-            <p>
-              A Former UK Government Trade &amp; Investment specialist who over the last 10 years has advised national and local governments, C-level executives, ambassadors, trade commissioners, and ministers on private sector development, international trade Policy, FTA&apos;s, market capitalisation, G2G relations, B2G and B2B opportunities, ODI &amp; FDI, and market expansion. Having managed and overseen projects across 4 continents with collective worth over £500 million.
-            </p>
-            <p>
-              Jawad specialises in critical minerals and associated commodities, cross border trade, strategic advisory in frontier markets and supply chain constraints.
-            </p>
-            <p>
-              As an angel investor has invested into 8 of the fastest growing (top 15 by valuation) technology start-ups in Pakistan and holds advisory positions for start-ups in the UK and Pakistan.
+              With extensive expertise across London&apos;s residential market, Vicky specializes in accurate property valuations, strategic sales marketing, and high-value negotiations to achieve best-in-market results for vendors and investors.
             </p>
           </LeadershipProfile>
 
@@ -200,6 +184,30 @@ export default function AboutPage() {
             </div>
             <p>
               With a results-driven approach strong investor network, I am committed to making BSQCAP the trusted name for property investment and management in London.
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.pravin}>
+            <p>
+              Pravin is a FCA regulated Adviser with over 30 years + experience who helps entrepreneurs, shareholders, founders, raise capital and provide global JV opportunities for most businesses.
+            </p>
+            <p>
+              Pravin strategically advises &amp; positions large corporations on infrastructure and communications and has successfully partnered with a global Data Center EPC Contractor and facilitated the necessary support to commence the projects.
+            </p>
+            <p>
+              Pravin is particularly effective in bringing the right investor, talent or resources to a company or a deal to make a successful outcome.
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.jawad}>
+            <p>
+              A Former UK Government Trade &amp; Investment specialist who over the last 10 years has advised national and local governments, C-level executives, ambassadors, trade commissioners, and ministers on private sector development, international trade Policy, FTA&apos;s, market capitalisation, G2G relations, B2G and B2B opportunities, ODI &amp; FDI, and market expansion. Having managed and overseen projects across 4 continents with collective worth over £500 million.
+            </p>
+            <p>
+              Jawad specialises in critical minerals and associated commodities, cross border trade, strategic advisory in frontier markets and supply chain constraints.
+            </p>
+            <p>
+              As an angel investor has invested into 8 of the fastest growing (top 15 by valuation) technology start-ups in Pakistan and holds advisory positions for start-ups in the UK and Pakistan.
             </p>
           </LeadershipProfile>
 
@@ -241,15 +249,6 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-          </LeadershipProfile>
-
-          <LeadershipProfile leader={leadership.vicky}>
-            <p>
-              Vicky Tice is Head of Sales at Berkeley Square Capital (London) Ltd, leading the residential sales and investment acquisitions.
-            </p>
-            <p>
-              With extensive expertise across London&apos;s residential market, Vicky specializes in accurate property valuations, strategic sales marketing, and high-value negotiations to achieve best-in-market results for vendors and investors.
-            </p>
           </LeadershipProfile>
 
         </div>
