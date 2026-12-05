@@ -137,19 +137,29 @@ export default function TradeFinancePage() {
             </li>
           ))}
         </ol>
+      </section>
 
-        {/* Special situations */}
-        <div className="mt-16 grid gap-6 border-y border-theme-border py-8 lg:grid-cols-[1fr_1.2fr_1.2fr] lg:gap-10">
+      {/* Special situations */}
+      <section
+        id="special-situations"
+        aria-labelledby="special-situations-title"
+        className="scroll-mt-[calc(var(--office-header-height)+1rem)] border-t border-theme-border"
+      >
+        <div className="container grid gap-10 py-14 sm:py-20 lg:grid-cols-[0.9fr_1.6fr] lg:gap-14">
           <div>
             <p className="eyebrow !text-button">Special situations</p>
-            <h2 className="display mt-2 text-2xl leading-tight text-theme-primary">When a business needs to reset.</h2>
+            <h2 id="special-situations-title" className="display mt-3 text-3xl leading-tight text-theme-primary sm:text-4xl">
+              When a business needs to reset.
+            </h2>
           </div>
-          {specialSituations.map((item) => (
-            <div key={item.title}>
-              <h3 className="text-base font-semibold text-theme-primary">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-theme-secondary">{item.text}</p>
-            </div>
-          ))}
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {specialSituations.map((item) => (
+              <li key={item.title} className="border-t border-theme-primary pt-5">
+                <h3 className="display text-xl leading-snug text-theme-primary sm:text-2xl">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-theme-secondary">{item.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
