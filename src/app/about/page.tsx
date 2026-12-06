@@ -26,6 +26,8 @@ const leadership = {
   vicky: {
     id: "vicky-tice",
     name: "Vicky Tice",
+    // Close-up portrait: centre it in the square phone frame so the face is not cut off
+    photoPosition: "object-center sm:object-top",
     role: "Head of Sales",
     contact: { email: "Vicky@bsqcap.com", phone: "+447908161752", phoneLabel: "+44 7908 161 752" }
   },
@@ -53,11 +55,13 @@ type Leader = {
   id: string;
   name: string;
   role?: string;
+  /** Image crop for this photo; defaults to keeping the top of the photo */
+  photoPosition?: string;
   contact?: { email?: string; phone?: string; phoneLabel?: string; linkedin?: string };
 };
 
 function LeadershipProfile({ leader, children }: { leader: Leader; children: ReactNode }) {
-  const { id, name, role, contact } = leader;
+  const { id, name, role, contact, photoPosition = "object-top" } = leader;
   return (
     <article
       id={id}
@@ -66,7 +70,7 @@ function LeadershipProfile({ leader, children }: { leader: Leader; children: Rea
       className="grid scroll-mt-[calc(var(--office-header-height)+1rem)] grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-3 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-5 sm:py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-7"
     >
       <div className="relative aspect-square overflow-hidden bg-theme-subtle sm:row-span-2 sm:aspect-[4/5]">
-        <Image src={`/images/team/${id}.jpg`} alt={name} fill unoptimized className="object-cover object-top" />
+        <Image src={`/images/team/${id}.jpg`} alt={name} fill unoptimized className={`object-cover ${photoPosition}`} />
       </div>
       <header className="self-center sm:self-start">
         <h2 id={`${id}-name`} className="display text-2xl leading-tight text-theme-primary sm:text-3xl">{name}</h2>
