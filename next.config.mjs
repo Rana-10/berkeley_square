@@ -20,6 +20,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // One address for the site: www.bsqcap.com goes to bsqcap.com
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.bsqcap.com" }],
+        destination: "https://bsqcap.com/:path*",
+        permanent: true
+      },
       {
         source: "/financial-services",
         destination: "/advisory",
