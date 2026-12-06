@@ -14,36 +14,38 @@ const leadership = {
   sardar: {
     id: "sardar-shafquat-khan",
     name: "Sardar Shafquat Khan",
-    role: "CEO of Berkeley Square Capital",
+    role: "CEO",
     contact: { email: "Sk@bsqcap.com", linkedin: "https://www.linkedin.com/in/sardar-shafquat-khan-b36989201" }
+  },
+  jawad: {
+    id: "jawad-sardar",
+    name: "Jawad Sardar",
+    role: "Director of International Trade & Finance",
+    contact: { email: "Js@bsqcap.com", linkedin: "https://www.linkedin.com/in/jawadsardar1" }
   },
   vicky: {
     id: "vicky-tice",
     name: "Vicky Tice",
-    role: "Head of Sales at Berkeley Square Capital (London) Ltd",
+    role: "Head of Sales",
     contact: { email: "Vicky@bsqcap.com", phone: "+447908161752", phoneLabel: "+44 7908 161 752" }
+  },
+  matthew: {
+    id: "matthew-goddard",
+    name: "Matthew JP Goddard FLD",
+    role: "Head of Trade Finance",
+    contact: { email: "matt@bsqcap.com", linkedin: "https://www.linkedin.com/in/matthew-goddard-0937912" }
   },
   harry: {
     id: "harry",
     name: "Harry",
-    role: "Lettings & Sales Director",
+    role: "Head of Business Development",
     contact: { email: "harry@bsqcap.com", phone: "+447445866122", phoneLabel: "+44 7445866122" }
   },
   pravin: {
     id: "pravin-shah",
     name: "Pravin Shah",
-    role: "FCA Regulated Adviser",
+    role: "Senior Advisor",
     contact: { linkedin: "https://www.linkedin.com/in/pravin-shah-245359b" }
-  },
-  jawad: {
-    id: "jawad-sardar",
-    name: "Jawad Sardar",
-    contact: { email: "Js@bsqcap.com", linkedin: "https://www.linkedin.com/in/jawadsardar1" }
-  },
-  matthew: {
-    id: "matthew-goddard",
-    name: "Matthew JP Goddard FLD",
-    contact: { email: "matt@bsqcap.com", linkedin: "https://www.linkedin.com/in/matthew-goddard-0937912" }
   }
 };
 
@@ -152,6 +154,18 @@ export default function AboutPage() {
             </p>
           </LeadershipProfile>
 
+          <LeadershipProfile leader={leadership.jawad}>
+            <p>
+              A Former UK Government Trade &amp; Investment specialist who over the last 10 years has advised national and local governments, C-level executives, ambassadors, trade commissioners, and ministers on private sector development, international trade Policy, FTA&apos;s, market capitalisation, G2G relations, B2G and B2B opportunities, ODI &amp; FDI, and market expansion. Having managed and overseen projects across 4 continents with collective worth over £500 million.
+            </p>
+            <p>
+              Jawad specialises in critical minerals and associated commodities, cross border trade, strategic advisory in frontier markets and supply chain constraints.
+            </p>
+            <p>
+              As an angel investor has invested into 8 of the fastest growing (top 15 by valuation) technology start-ups in Pakistan and holds advisory positions for start-ups in the UK and Pakistan.
+            </p>
+          </LeadershipProfile>
+
           <LeadershipProfile leader={leadership.vicky}>
             <p>
               Vicky Tice is Head of Sales at Berkeley Square Capital (London) Ltd, leading the residential sales and investment acquisitions.
@@ -161,9 +175,21 @@ export default function AboutPage() {
             </p>
           </LeadershipProfile>
 
+          <LeadershipProfile leader={leadership.matthew}>
+            <p>
+              Matthew is a corporate finance professional with more than 30 years in trade and export finance, asset finance and asset-based lending. He was co-founding MD of GMAC (UK) Asset Finance and Landsbanki Equipment Finance, co-founded Ex Works Capital&rsquo;s London office and was most recently Head of Origination at Scipion Capital, a trade finance private debt fund.
+            </p>
+            <p>
+              He has built and managed corporate finance businesses transacting across the UK, USA, EMEA and the Far East, with senior relationships throughout banking and industry, and holds several non-executive and advisory board positions in trade finance.
+            </p>
+            <p>
+              Matthew is an FCA registered person and a member of the Turnaround Management Association, ITFA and the Institute of Export. He holds a Finance &amp; Leasing degree from London City University.
+            </p>
+          </LeadershipProfile>
+
           <LeadershipProfile leader={leadership.harry}>
             <p>
-              Harry is Lettings &amp; Sales Director at Berkeley Square Capital (London) Ltd, leading the residential lettings, sales and investment division from Berkeley Square House, Mayfair.
+              Harry is Head of Business Development at Berkeley Square Capital (London) Ltd, leading the residential lettings, sales and investment division from Berkeley Square House, Mayfair.
             </p>
             <p>
               He manages a growing portfolio across Greater London, with a focus on Central London, covering lettings and property management, full legal compliance, valuations, marketing and sales progression through to exchange.
@@ -182,30 +208,6 @@ export default function AboutPage() {
             </p>
             <p>
               Pravin is particularly effective in bringing the right investor, talent or resources to a company or a deal to make a successful outcome.
-            </p>
-          </LeadershipProfile>
-
-          <LeadershipProfile leader={leadership.jawad}>
-            <p>
-              A Former UK Government Trade &amp; Investment specialist who over the last 10 years has advised national and local governments, C-level executives, ambassadors, trade commissioners, and ministers on private sector development, international trade Policy, FTA&apos;s, market capitalisation, G2G relations, B2G and B2B opportunities, ODI &amp; FDI, and market expansion. Having managed and overseen projects across 4 continents with collective worth over £500 million.
-            </p>
-            <p>
-              Jawad specialises in critical minerals and associated commodities, cross border trade, strategic advisory in frontier markets and supply chain constraints.
-            </p>
-            <p>
-              As an angel investor has invested into 8 of the fastest growing (top 15 by valuation) technology start-ups in Pakistan and holds advisory positions for start-ups in the UK and Pakistan.
-            </p>
-          </LeadershipProfile>
-
-          <LeadershipProfile leader={leadership.matthew}>
-            <p>
-              Matthew is a corporate finance professional with more than 30 years in trade and export finance, asset finance and asset-based lending. He was co-founding MD of GMAC (UK) Asset Finance and Landsbanki Equipment Finance, co-founded Ex Works Capital&rsquo;s London office and was most recently Head of Origination at Scipion Capital, a trade finance private debt fund.
-            </p>
-            <p>
-              He has built and managed corporate finance businesses transacting across the UK, USA, EMEA and the Far East, with senior relationships throughout banking and industry, and holds several non-executive and advisory board positions in trade finance.
-            </p>
-            <p>
-              Matthew is an FCA registered person and a member of the Turnaround Management Association, ITFA and the Institute of Export. He holds a Finance &amp; Leasing degree from London City University.
             </p>
           </LeadershipProfile>
 
