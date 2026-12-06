@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowDownRight, Mail, Phone } from "lucide-react";
+import { ArrowDownRight, Linkedin, Mail, Phone } from "lucide-react";
 import styles from "../service-page.module.css";
 
 export const metadata: Metadata = {
@@ -14,33 +14,46 @@ const leadership = {
   sardar: {
     id: "sardar-shafquat-khan",
     name: "Sardar Shafquat Khan",
-    role: "CEO of Berkeley Square Capital",
-    contact: { email: "Sk@bsqcap.com" }
+    role: "CEO",
+    contact: { email: "Sk@bsqcap.com", linkedin: "https://www.linkedin.com/in/sardar-shafquat-khan-b36989201" }
+  },
+  jawad: {
+    id: "jawad-sardar",
+    name: "Jawad Sardar",
+    role: "Director of International Trade & Finance",
+    contact: { email: "Js@bsqcap.com", linkedin: "https://www.linkedin.com/in/jawadsardar1" }
   },
   vicky: {
     id: "vicky-tice",
     name: "Vicky Tice",
-    role: "Head of Sales at Berkeley Square Capital (London) Ltd",
+    role: "Head of Sales",
     contact: { email: "Vicky@bsqcap.com", phone: "+447908161752", phoneLabel: "+44 7908 161 752" }
   },
-  pravin: {
-    id: "pravin-shah",
-    name: "Pravin Shah",
-    role: "FCA Regulated Adviser"
+  matthew: {
+    id: "matthew-goddard",
+    name: "Matthew JP Goddard FLD",
+    role: "Head of Trade Finance",
+    contact: { email: "matt@bsqcap.com", linkedin: "https://www.linkedin.com/in/matthew-goddard-0937912" }
   },
   harry: {
     id: "harry",
     name: "Harry",
-    role: "Lettings & Sales Director",
+    role: "Head of Business Development",
     contact: { email: "harry@bsqcap.com", phone: "+447445866122", phoneLabel: "+44 7445866122" }
+  },
+  pravin: {
+    id: "pravin-shah",
+    name: "Pravin Shah",
+    role: "Senior Advisor",
+    contact: { linkedin: "https://www.linkedin.com/in/pravin-shah-245359b" }
   }
 };
 
 type Leader = {
   id: string;
   name: string;
-  role: string;
-  contact?: { email: string; phone?: string; phoneLabel?: string };
+  role?: string;
+  contact?: { email?: string; phone?: string; phoneLabel?: string; linkedin?: string };
 };
 
 function LeadershipProfile({ leader, children }: { leader: Leader; children: ReactNode }) {
@@ -57,7 +70,7 @@ function LeadershipProfile({ leader, children }: { leader: Leader; children: Rea
       </div>
       <header className="self-center sm:self-start">
         <h2 id={`${id}-name`} className="display text-2xl leading-tight text-theme-primary sm:text-3xl">{name}</h2>
-        <p className="mt-1 text-sm font-semibold text-button">{role}</p>
+        {role && <p className="mt-1 text-sm font-semibold text-button">{role}</p>}
       </header>
       <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
         <div className="max-w-[68ch] space-y-3 text-base leading-relaxed text-theme-secondary">
@@ -65,12 +78,19 @@ function LeadershipProfile({ leader, children }: { leader: Leader; children: Rea
         </div>
         {contact && (
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-theme-border pt-1 text-sm">
-            <a href={`mailto:${contact.email}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
-              <Mail size={16} aria-hidden="true" /> {contact.email}
-            </a>
+            {contact.email && (
+              <a href={`mailto:${contact.email}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
+                <Mail size={16} aria-hidden="true" /> {contact.email}
+              </a>
+            )}
             {contact.phone && (
               <a href={`tel:${contact.phone}`} className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
                 <Phone size={16} aria-hidden="true" /> {contact.phoneLabel}
+              </a>
+            )}
+            {contact.linkedin && (
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex min-h-11 items-center gap-2 font-semibold text-button hover:underline">
+                <Linkedin size={16} aria-hidden="true" /> LinkedIn<span className="sr-only"> profile of {name} (opens in a new tab)</span>
               </a>
             )}
           </div>
@@ -93,6 +113,15 @@ export default function AboutPage() {
           </p>
         </div>
       </header>
+
+      <section aria-labelledby="about-company-title" className="container pt-8 sm:pt-10">
+        <div className="pb-4 sm:pb-6">
+          <h2 id="about-company-title" className="eyebrow mb-2 text-button">Our company</h2>
+          <p className="max-w-[68ch] border-t-2 border-button pt-4 text-base leading-relaxed text-theme-secondary">
+            Berkeley Square Capital is a premier global real estate and financial services company, dedicated to delivering bespoke solutions in property investment, financing, and mortgage services. With a strong international presence and a deep understanding of diverse markets, we cater to individuals, investors, and institutions seeking strategic real estate opportunities and innovative financial products.
+          </p>
+        </div>
+      </section>
 
       <div className="container grid gap-5 pb-8 pt-5 sm:pb-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-7">
         <nav aria-label="Leadership team" className="self-start lg:sticky lg:top-[calc(var(--office-header-height)+1rem)]">
@@ -125,12 +154,48 @@ export default function AboutPage() {
             </p>
           </LeadershipProfile>
 
+          <LeadershipProfile leader={leadership.jawad}>
+            <p>
+              A Former UK Government Trade &amp; Investment specialist who over the last 10 years has advised national and local governments, C-level executives, ambassadors, trade commissioners, and ministers on private sector development, international trade Policy, FTA&apos;s, market capitalisation, G2G relations, B2G and B2B opportunities, ODI &amp; FDI, and market expansion. Having managed and overseen projects across 4 continents with collective worth over £500 million.
+            </p>
+            <p>
+              Jawad specialises in critical minerals and associated commodities, cross border trade, strategic advisory in frontier markets and supply chain constraints.
+            </p>
+            <p>
+              As an angel investor has invested into 8 of the fastest growing (top 15 by valuation) technology start-ups in Pakistan and holds advisory positions for start-ups in the UK and Pakistan.
+            </p>
+          </LeadershipProfile>
+
           <LeadershipProfile leader={leadership.vicky}>
             <p>
               Vicky Tice is Head of Sales at Berkeley Square Capital (London) Ltd, leading the residential sales and investment acquisitions.
             </p>
             <p>
               With extensive expertise across London&apos;s residential market, Vicky specializes in accurate property valuations, strategic sales marketing, and high-value negotiations to achieve best-in-market results for vendors and investors.
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.matthew}>
+            <p>
+              Matthew is a corporate finance professional with more than 30 years in trade and export finance, asset finance and asset-based lending. He was co-founding MD of GMAC (UK) Asset Finance and Landsbanki Equipment Finance, co-founded Ex Works Capital&rsquo;s London office and was most recently Head of Origination at Scipion Capital, a trade finance private debt fund.
+            </p>
+            <p>
+              He has built and managed corporate finance businesses transacting across the UK, USA, EMEA and the Far East, with senior relationships throughout banking and industry, and holds several non-executive and advisory board positions in trade finance.
+            </p>
+            <p>
+              Matthew is an FCA registered person and a member of the Turnaround Management Association, ITFA and the Institute of Export. He holds a Finance &amp; Leasing degree from London City University.
+            </p>
+          </LeadershipProfile>
+
+          <LeadershipProfile leader={leadership.harry}>
+            <p>
+              Harry is Head of Business Development at Berkeley Square Capital (London) Ltd, leading the residential lettings, sales and investment division from Berkeley Square House, Mayfair.
+            </p>
+            <p>
+              He manages a growing portfolio across Greater London, with a focus on Central London, covering lettings and property management, full legal compliance, valuations, marketing and sales progression through to exchange.
+            </p>
+            <p>
+              Harry advises UK and international investors from the Middle East and Asia on buy-to-let, HMO conversion and portfolio growth, consistently delivering net yields of 6&ndash;8%.
             </p>
           </LeadershipProfile>
 
@@ -146,31 +211,6 @@ export default function AboutPage() {
             </p>
           </LeadershipProfile>
 
-          <LeadershipProfile leader={leadership.harry}>
-            <p>
-              As Lettings &amp; Sales Director at Berkeley Square Capital (London) Ltd, Harry lead our residential lettings, sales, and investment division from our Mayfair base at Berkeley Square House W1J 6BD
-            </p>
-            <p>
-              Harry manage a growing portfolio across Greater London, with core focus on Central London. My role is to ensure landlords achieve maximum yield with minimum void periods, and buyers and investors secure high-performing assets.
-            </p>
-            <div>
-              <p className="font-semibold text-theme-primary">Expertise:</p>
-              <ul className="mt-3 space-y-3">
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Lettings &amp; Management:</strong> Full tenant sourcing, referencing, ASTs, deposit compliance, rent collection, maintenance coordination, and full legal compliance including EPC, EICR, Gas Safety, and HMO licensing.
-                </li>
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Sales &amp; Acquisitions:</strong> Accurate market valuations, strategic marketing on Rightmove &amp; Zoopla, off-market disposals, negotiation, and end-to-end sales progression working closely with solicitors and lenders to achieve fast exchanges.
-                </li>
-                <li className="text-sm sm:text-base">
-                  <strong className="text-theme-primary">Investor Relations:</strong> Advising UK and international investors from the Middle East and Asia on buy-to-let, HMO conversion, and portfolio growth — consistently delivering 6-8% net yields.
-                </li>
-              </ul>
-            </div>
-            <p>
-              With a results-driven approach strong investor network, I am committed to making BSQCAP the trusted name for property investment and management in London.
-            </p>
-          </LeadershipProfile>
         </div>
       </div>
     </main>
