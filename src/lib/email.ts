@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 
-// Email is optional: without RESEND_API_KEY and RESEND_FROM_EMAIL nothing is sent, and a failed
-// send never blocks a submission, because the record in the database is what matters.
+// Without RESEND_API_KEY and RESEND_FROM_EMAIL nothing is sent. Sending never throws: callers check
+// the returned ids, because without a database the team alert is the only record of a submission.
 
 type OutgoingEmail = { to: string; subject: string; text: string };
 
@@ -84,15 +84,15 @@ export function buildAdminNotification(submission: Submission, adminEmail: strin
   };
 }
 
-/** Sends the applicant confirmation and the admin alert. Returns the confirmation's message id. */
+/** Sends the applicant confirmation and the admin alert. Returns each message's id, or null if it was not sent. */
 export async function notifySubmission(submission: Submission) {
   const confirmation = buildApplicantConfirmation(submission);
   const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
 
-  const [confirmationId] = await Promise.all([
+  const [confirmationId, adminNotificationId] = await Promise.all([
     confirmation ? sendEmail(confirmation) : Promise.resolve(null),
     adminEmail ? sendEmail(buildAdminNotification(submission, adminEmail)) : Promise.resolve(null)
   ]);
 
-  return confirmationId;
+  return { confirmationId, adminNotificationId };
 }

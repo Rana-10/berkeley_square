@@ -55,7 +55,7 @@ export function AppointmentForm({ defaultService = "" }: { defaultService?: stri
     } catch (submitError) {
       setError(
         submitError instanceof DOMException && submitError.name === "AbortError"
-          ? "The appointment request timed out. Please check that the database is running and try again."
+          ? "The appointment request timed out. Please try again, or call us."
           : "We could not send your appointment request. Please try again.",
       );
     } finally {

@@ -22,24 +22,28 @@ export async function POST(request: Request) {
 
     const receivedAt = new Date();
     const reference = `BSQ-APT-${randomUUID().slice(0, 8).toUpperCase()}`;
-    const pool = await ensureAppointmentTable();
+    // The database is optional: without DATABASE_URL the email to the team is the record
+    const saveToDatabase = Boolean(process.env.DATABASE_URL);
 
-    await pool.query(
-      `
-        insert into appointment (reference, name, email, phone, service, received_at)
-        values ($1, $2, $3, $4, $5, $6)
-      `,
-      [
-        reference,
-        parsed.data.name,
-        parsed.data.email,
-        parsed.data.phone,
-        parsed.data.service,
-        receivedAt,
-      ],
-    );
+    if (saveToDatabase) {
+      const pool = await ensureAppointmentTable();
+      await pool.query(
+        `
+          insert into appointment (reference, name, email, phone, service, received_at)
+          values ($1, $2, $3, $4, $5, $6)
+        `,
+        [
+          reference,
+          parsed.data.name,
+          parsed.data.email,
+          parsed.data.phone,
+          parsed.data.service,
+          receivedAt,
+        ],
+      );
+    }
 
-    await notifySubmission({
+    const { adminNotificationId } = await notifySubmission({
       kind: "appointment request",
       reference,
       applicantName: parsed.data.name,
@@ -51,6 +55,11 @@ export async function POST(request: Request) {
         ["Service", parsed.data.service],
       ],
     });
+
+    // With nowhere to keep the request, report a failure so the visitor can try again or call us
+    if (!saveToDatabase && !adminNotificationId) {
+      throw new Error("No database is configured and the team notification email was not sent.");
+    }
 
     return NextResponse.json({
       reference,
