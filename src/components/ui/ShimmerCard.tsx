@@ -44,7 +44,7 @@ export function ShimmerCard({
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(400px circle at var(--card-mouse-x, 50%) var(--card-mouse-y, 50%), rgba(225, 18, 45, 0.14), transparent 65%)"
+            "radial-gradient(400px circle at var(--card-mouse-x, 50%) var(--card-mouse-y, 50%), rgba(229, 9, 21, 0.14), transparent 65%)"
         }}
       />
 

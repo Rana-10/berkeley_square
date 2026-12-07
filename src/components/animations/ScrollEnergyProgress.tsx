@@ -36,11 +36,11 @@ export function ScrollEnergyProgress() {
 
       {/* Glowing Energy Beam Fill */}
       <motion.div
-        className="relative h-full origin-left bg-gradient-to-r from-legacy-deepRed via-legacy-red to-[#ff385c]"
+        className="relative h-full origin-left bg-gradient-to-r from-legacy-deepRed via-legacy-red to-[#e50915]"
         style={{
           scaleX,
           willChange: "transform",
-          boxShadow: "0 0 14px rgba(225, 18, 45, 0.9), 0 0 28px rgba(225, 18, 45, 0.45)"
+          boxShadow: "0 0 14px rgba(229, 9, 21, 0.9), 0 0 28px rgba(229, 9, 21, 0.45)"
         }}
       />
 
@@ -56,7 +56,7 @@ export function ScrollEnergyProgress() {
         <div className="h-4 w-4 rounded-full bg-legacy-red/40 blur-[3px]" />
         
         {/* Core Hot-White Light Point */}
-        <div className="absolute inset-0 m-auto h-2 w-2 rounded-full border border-white/80 bg-white shadow-[0_0_10px_#ffffff,0_0_20px_#e1122d]" />
+        <div className="absolute inset-0 m-auto h-2 w-2 rounded-full border border-white/80 bg-white shadow-[0_0_10px_#ffffff,0_0_20px_#e50915]" />
       </motion.div>
     </div>
   );

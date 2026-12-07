@@ -142,7 +142,7 @@ html.light .chapter-cover .eyebrow { color: #e4c6a8; }
 .enquiry-layout form input:not([type="radio"]):not([type="checkbox"]), .enquiry-layout select, .enquiry-layout textarea { border-radius: 3px; }
 .enquiry-layout .surface, .enquiry-fields > form { border-radius: 4px; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-:where(a,button,input,select,textarea):focus-visible { outline: 2px solid #9e586a; outline-offset: 3px; }
+:where(a,button,input,select,textarea):focus-visible { outline: 2px solid #e50915; outline-offset: 3px; }
 .estate-hero :focus-visible { outline-color: white; }
 @media (max-width: 1139px) {
   .estate-title h1 { font-size: 3.6rem; }

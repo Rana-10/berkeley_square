@@ -15,7 +15,7 @@ const exploreLinks = [
   { label: "Contact", href: "/contact" }
 ];
 
-const headingClass = "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f1bfca]";
+const headingClass = "text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e50915]";
 const linkClass = "transition-colors hover:text-white";
 
 export function Footer() {
@@ -92,7 +92,7 @@ export function Footer() {
                     href={company.mapsLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-[#f1bfca] transition-colors hover:text-white"
+                    className="inline-flex items-center gap-1 text-xs text-[#e50915] transition-colors hover:text-white"
                   >
                     View on map <ArrowUpRight size={12} aria-hidden="true" />
                   </a>

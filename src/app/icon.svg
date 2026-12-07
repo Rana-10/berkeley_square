@@ -18,7 +18,7 @@
   <!-- Central Badge -->
   <rect x="18" y="17" width="28" height="30" rx="6" fill="#F0F0F0"/>
   <!-- Red Circle -->
-  <circle cx="32" cy="32" r="11" stroke="#E1122D" stroke-width="2" fill="none"/>
+  <circle cx="32" cy="32" r="11" stroke="#E50915" stroke-width="2" fill="none"/>
   <!-- Red "B" Lettermark -->
-  <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="17" fill="#E1122D" text-anchor="middle">B</text>
+  <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="17" fill="#E50915" text-anchor="middle">B</text>
 </svg>

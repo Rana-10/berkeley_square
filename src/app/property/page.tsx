@@ -67,7 +67,7 @@ export default function PropertyPage() {
               <ShimmerCard key={item.title} className="p-6">
                 <div className="flex items-center justify-between">
                   <span className="eyebrow">0{index + 1}</span>
-                  <span className="h-2 w-2 rounded-full bg-legacy-red shadow-[0_0_8px_#e1122d]" />
+                  <span className="h-2 w-2 rounded-full bg-legacy-red shadow-[0_0_8px_#e50915]" />
                 </div>
                 <h3 className="mt-3 text-lg font-semibold text-white [html.light_&]:text-[#121316]">{item.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-legacy-muted">{item.text}</p>

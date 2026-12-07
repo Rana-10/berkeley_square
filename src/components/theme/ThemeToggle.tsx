@@ -50,7 +50,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
             {isDark ? (
               <Moon size={14} className="text-legacy-red" />
             ) : (
-              <Sun size={14} className="text-[#e1122d]" />
+              <Sun size={14} className="text-[#e50915]" />
             )}
           </motion.div>
         ) : (

@@ -27,7 +27,7 @@ export function FundingCompletionsSection() {
           <TiltCard key={stat.label} className="p-7">
             <div className="flex items-center justify-between">
               <span className="eyebrow">Metric</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-legacy-red shadow-[0_0_6px_#e1122d]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-legacy-red shadow-[0_0_6px_#e50915]" />
             </div>
             <p className="display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-white [html.light_&]:text-[#121316]">
               <AnimatedCounter

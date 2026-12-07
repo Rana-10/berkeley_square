@@ -315,7 +315,7 @@ export function AdvisoryChatbot() {
             transition={{ duration: 0.25, ease: "easeOut" }}
             suppressHydrationWarning
             style={fittedStyle}
-            className="fixed inset-x-3 bottom-3 sm:static sm:inset-auto flex flex-col w-auto sm:w-[410px] h-[520px] max-h-[85vh] rounded-3xl border border-white/15 [html.light_&]:border-[#D8D3C8] bg-black/95 [html.light_&]:bg-[#FAF8F5]/98 shadow-[0_25px_70px_rgba(0,0,0,0.95),0_0_40px_rgba(225,18,45,0.2)] [html.light_&]:shadow-[0_25px_60px_rgba(0,0,0,0.12),0_0_25px_rgba(225,18,45,0.08)] backdrop-blur-2xl overflow-hidden z-50"
+            className="fixed inset-x-3 bottom-3 sm:static sm:inset-auto flex flex-col w-auto sm:w-[410px] h-[520px] max-h-[85vh] rounded-3xl border border-white/15 [html.light_&]:border-[#D8D3C8] bg-black/95 [html.light_&]:bg-[#FAF8F5]/98 shadow-[0_25px_70px_rgba(0,0,0,0.95),0_0_40px_rgba(229, 9, 21, 0.2)] [html.light_&]:shadow-[0_25px_60px_rgba(0,0,0,0.12),0_0_25px_rgba(229, 9, 21, 0.08)] backdrop-blur-2xl overflow-hidden z-50"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-white/10 [html.light_&]:border-[#E4DFD4] bg-white/[0.03] [html.light_&]:bg-white/80 pl-4 pr-2 sm:pl-5 py-1">

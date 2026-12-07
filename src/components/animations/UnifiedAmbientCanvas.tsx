@@ -235,8 +235,8 @@ export function UnifiedAmbientCanvas() {
         speed,
         length: isHeroTrail ? 0.34 + Math.random() * 0.12 : 0.22 + Math.random() * 0.1,
         width: isHeroTrail ? 2.4 + Math.random() * 1.4 : 1.3 + Math.random() * 1.2,
-        color: isHeroTrail ? "rgba(255, 95, 115, 0.95)" : "rgba(225, 18, 45, 0.85)",
-        glowColor: isHeroTrail ? "rgba(225, 18, 45, 0.5)" : "rgba(180, 10, 30, 0.3)",
+        color: isHeroTrail ? "rgba(229, 9, 21, 0.95)" : "rgba(229, 9, 21, 0.85)",
+        glowColor: isHeroTrail ? "rgba(229, 9, 21, 0.5)" : "rgba(229, 9, 21, 0.3)",
         opacity: isHeroTrail ? 0.85 : 0.5,
         trailHistory: [],
         maxHistory: 30,
@@ -368,7 +368,7 @@ export function UnifiedAmbientCanvas() {
           }
         }
       }
-      ctx.strokeStyle = "rgba(225, 18, 45, 0.14)";
+      ctx.strokeStyle = "rgba(229, 9, 21, 0.14)";
       ctx.lineWidth = 0.75;
       ctx.stroke();
 
@@ -379,7 +379,7 @@ export function UnifiedAmbientCanvas() {
         ctx.moveTo(pn.projX + pn.radius, pn.projY);
         ctx.arc(pn.projX, pn.projY, pn.radius, 0, Math.PI * 2);
       }
-      ctx.fillStyle = "rgba(255, 150, 170, 0.75)";
+      ctx.fillStyle = "rgba(229, 9, 21, 0.75)";
       ctx.fill();
 
       // ==========================================

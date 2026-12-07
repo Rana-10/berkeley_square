@@ -108,7 +108,7 @@ export function AdminHeader({ title = "Deal Desk Overview", subtitle = "Berkeley
           >
             <Bell size={16} />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-legacy-red font-mono text-[9px] font-bold text-white shadow-[0_0_8px_#e1122d] animate-pulse">
+              <span className="absolute -top-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-legacy-red font-mono text-[9px] font-bold text-white shadow-[0_0_8px_#e50915] animate-pulse">
                 {unreadCount}
               </span>
             )}
@@ -116,7 +116,7 @@ export function AdminHeader({ title = "Deal Desk Overview", subtitle = "Berkeley
 
           {/* Notifications Dropdown Panel */}
           {showDropdown && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-white/15 bg-[#0c0c12] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(225,18,45,0.15)] backdrop-blur-2xl z-50">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-white/15 bg-[#0c0c12] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(229, 9, 21, 0.15)] backdrop-blur-2xl z-50">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
                   <Bell size={14} className="text-legacy-red" />
@@ -153,7 +153,7 @@ export function AdminHeader({ title = "Deal Desk Overview", subtitle = "Berkeley
                         "block rounded-xl border p-3 text-xs transition-all",
                         notif.isRead
                           ? "border-white/5 bg-white/[0.02] text-slate-400 hover:bg-white/5 hover:text-white"
-                          : "border-legacy-red/40 bg-legacy-red/10 text-slate-200 shadow-[0_0_12px_rgba(225,18,45,0.15)]"
+                          : "border-legacy-red/40 bg-legacy-red/10 text-slate-200 shadow-[0_0_12px_rgba(229, 9, 21, 0.15)]"
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -161,7 +161,7 @@ export function AdminHeader({ title = "Deal Desk Overview", subtitle = "Berkeley
                           {notif.title}
                         </span>
                         {!notif.isRead && (
-                          <span className="h-2 w-2 rounded-full bg-legacy-red shrink-0 shadow-[0_0_6px_#e1122d]" />
+                          <span className="h-2 w-2 rounded-full bg-legacy-red shrink-0 shadow-[0_0_6px_#e50915]" />
                         )}
                       </div>
                       <p className="mt-1 text-[11px] leading-relaxed text-slate-300 line-clamp-2">

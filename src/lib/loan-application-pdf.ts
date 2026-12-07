@@ -28,8 +28,8 @@ const currency = (value: string | undefined): string => {
 function sectionTitle(doc: PDFKit.PDFDocument, text: string) {
   if (doc.y > doc.page.height - 140) doc.addPage();
   doc.moveDown(1);
-  doc.fillColor("#e1122d").fontSize(12).font("Helvetica-Bold").text(text.toUpperCase());
-  doc.moveTo(doc.page.margins.left, doc.y).lineTo(doc.page.width - doc.page.margins.right, doc.y).lineWidth(1.4).strokeColor("#e1122d").stroke();
+  doc.fillColor("#e50915").fontSize(12).font("Helvetica-Bold").text(text.toUpperCase());
+  doc.moveTo(doc.page.margins.left, doc.y).lineTo(doc.page.width - doc.page.margins.right, doc.y).lineWidth(1.4).strokeColor("#e50915").stroke();
   doc.moveDown(0.5);
 }
 
@@ -74,10 +74,10 @@ export function createLoanApplicationPdf(input: LoanPdfInput): Promise<Buffer> {
     const emblemPath = path.join(process.cwd(), "public", "branding", "bsq-emblem-dark.png");
     if (fs.existsSync(emblemPath)) {
       doc.image(emblemPath, MARGIN, 20, { width: 50, height: 50 });
-      doc.fillColor("#e1122d").fontSize(18).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", MARGIN + 60, 32);
+      doc.fillColor("#e50915").fontSize(18).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", MARGIN + 60, 32);
       doc.fillColor("#ffffff").fontSize(10).font("Helvetica").text("Loan Application", MARGIN + 60, 54);
     } else {
-      doc.fillColor("#e1122d").fontSize(20).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", MARGIN, 34);
+      doc.fillColor("#e50915").fontSize(20).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", MARGIN, 34);
       doc.fillColor("#ffffff").fontSize(11).font("Helvetica").text("Loan Application", MARGIN, 62);
     }
 

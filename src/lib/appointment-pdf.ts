@@ -27,15 +27,15 @@ export function createAppointmentPdf(input: AppointmentPdfInput): Promise<Buffer
     const emblemPath = path.join(process.cwd(), "public", "branding", "bsq-emblem-dark.png");
     if (fs.existsSync(emblemPath)) {
       doc.image(emblemPath, 48, 20, { width: 50, height: 50 });
-      doc.fillColor("#e1122d").fontSize(18).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", 108, 32);
+      doc.fillColor("#e50915").fontSize(18).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", 108, 32);
       doc.fillColor("#ffffff").fontSize(10).font("Helvetica").text("Appointment Request", 108, 54);
     } else {
-      doc.fillColor("#e1122d").fontSize(22).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", 48, 34);
+      doc.fillColor("#e50915").fontSize(22).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", 48, 34);
       doc.fillColor("#ffffff").fontSize(11).font("Helvetica").text("Appointment Request", 48, 62);
     }
 
     doc.y = 130;
-    doc.fillColor("#e1122d").fontSize(10).text("CONFIRMATION DETAILS", doc.page.width - doc.page.margins.right, doc.y, { align: "right" });
+    doc.fillColor("#e50915").fontSize(10).text("CONFIRMATION DETAILS", doc.page.width - doc.page.margins.right, doc.y, { align: "right" });
 
     doc.moveDown(1.5);
 

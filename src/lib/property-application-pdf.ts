@@ -12,7 +12,7 @@ export function createPropertyApplicationPdf(application: Application): Promise<
     doc.on("error", reject);
 
     doc.rect(0, 0, doc.page.width, 90).fill("#0a0a0f");
-    doc.fillColor("#e1122d").fontSize(22).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", 48, 34);
+    doc.fillColor("#e50915").fontSize(22).font("Helvetica-Bold").text("BERKELEY SQUARE CAPITAL", 48, 34);
     doc.fillColor("#ffffff").fontSize(11).font("Helvetica").text("Property Application", 48, 62);
 
     doc.y = 120;
